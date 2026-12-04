@@ -9,11 +9,16 @@ import { PbfReader as Pbf } from "pbf";
 import { PMTiles, zxyToTileId, type RangeResponse, type Source } from "pmtiles";
 
 import {
+  ARCHIVO_CAPAS,
   ARCHIVO_EQUIPAMIENTOS,
   ARCHIVO_VERDE,
+  BIT_AMENAZA,
   BIT_CATEGORIA,
+  CAPA_AGUA,
+  CAPA_AMENAZA,
   CAPA_ARBOLES,
   CAPA_ESTRUCTURA,
+  CAPA_METRO,
   CAPA_PARQUES,
   CARPETA_CIUDAD_LIVIANA,
   SUBTIPOS,
@@ -23,7 +28,8 @@ import {
 } from "../src/ciudad-liviana";
 import { cargarCatalogo, RAIZ } from "../src/datos";
 import { categoriaDeCapa, CATEGORIAS_EQUIPAMIENTO, describirEquipamiento } from "../src/edificios";
-import { aMercator, areaConSigno, cortarPoligonos, escribirCapas, escribirTesela, recortarAnillo } from "../scripts/ciudad-liviana/mvt";
+import { aMercator, areaConSigno, cortarLineas, cortarPoligonos, escribirCapas, escribirTesela, recortarAnillo, recortarLinea } from "../scripts/ciudad-liviana/mvt";
+import { AMENAZAS, categoriaAmenaza, IndicePoligonos, puntoEnHuella } from "../scripts/ciudad-liviana/capas";
 import { CAPAS_EQUIPAMIENTO } from "../scripts/ciudad-liviana/lugares";
 import { aligerarPuntos, alturaDeArbol, propiedadesVerde, textoVerde } from "../scripts/ciudad-liviana/verde";
 import { escribirPmtiles, numeroDeTesela } from "../scripts/ciudad-liviana/pmtiles";
@@ -320,6 +326,77 @@ test("una tesela de lo verde lleva sus tres capas: árboles como puntos y parque
   assert.throws(() => escribirCapas([{ nombre: CAPA_ARBOLES, elementos: [{ puntos: [1.5, 2], propiedades: {} }] }]), /enteras/);
 });
 
+test("el agua lleva su nombre, y sin la tabla de sus códigos no lleva tipo", () => {
+  assert.deepEqual(propiedadesVerde("cuerpos-de-agua", { NOMBRE: " Humedal  de prueba ", TIPO: 603 }), { n: "Humedal de prueba" });
+  assert.deepEqual(propiedadesVerde("cuerpos-de-agua", { NOMBRE: null, TIPO: 602 }), {});
+});
+
+test("una línea se recorta contra la tesela en pedazos, y se escribe como línea", async () => {
+  // Entra, sale y vuelve a entrar: dos pedazos.
+  const pedazos = recortarLinea([-10, 50, 50, 50, 50, 150, 50, 50, 150, 50], 0, 100);
+  assert.equal(pedazos.length, 2);
+  assert.deepEqual(pedazos[0], [0, 50, 50, 50, 50, 100]);
+  assert.deepEqual(pedazos[1], [50, 100, 50, 50, 100, 50]);
+  assert.deepEqual(recortarLinea([200, 200, 300, 300], 0, 100), [], "afuera no queda nada");
+  // En Mercator del mundo, de lado a lado de una tesela del nivel 15.
+  const z = 15;
+  const [x, y] = aMercator(-74.0762, 4.5975);
+  const tx = Math.floor(x * 2 ** z);
+  const ty = Math.floor(y * 2 ** z);
+  const lado = 1 / 2 ** z;
+  const linea = [(tx - 1) * lado, (ty + 0.5) * lado, (tx + 0.5) * lado, (ty + 0.5) * lado + 1e-12, (tx + 2) * lado, (ty + 0.5) * lado];
+  const lineas = cortarLineas([linea], z, tx, ty, { extension: 4096, margen: 64, tolerancia: 1 });
+  assert.equal(lineas.length, 1);
+  assert.deepEqual(lineas[0], [-64, 2048, 4160, 2048], "el punto del medio, alineado, se simplifica");
+  const tesela = escribirTesela(CAPA_METRO, [{ lineas, propiedades: { n: "Línea de prueba" } }]);
+  const capa = new VectorTile(new Pbf(tesela)).layers[CAPA_METRO]!;
+  assert.equal(capa.feature(0).type, 2, "LINESTRING");
+  assert.deepEqual({ ...capa.feature(0).properties }, { n: "Línea de prueba" });
+  assert.equal(capa.feature(0).loadGeometry()[0]!.length, 2);
+});
+
+test("la categoría de amenaza es 1, 2 o 3; lo demás (13, «Área no zonificable») queda fuera", () => {
+  assert.equal(categoriaAmenaza(1), 1);
+  assert.equal(categoriaAmenaza(3), 3);
+  assert.equal(categoriaAmenaza("2"), 2);
+  assert.equal(categoriaAmenaza(13), null);
+  assert.equal(categoriaAmenaza(null), null);
+  assert.equal(categoriaAmenaza(0), null);
+  assert.deepEqual(AMENAZAS.map((a) => a.id).sort(), Object.keys(BIT_AMENAZA).sort(), "una capa por cada bit del contrato");
+});
+
+test("un punto cae en la amenaza si está adentro, no en sus huecos, aunque haya dos polígonos pegados", () => {
+  const cuadro = (x0: number, y0: number, x1: number, y1: number) => [
+    [x0, y0],
+    [x1, y0],
+    [x1, y1],
+    [x0, y1],
+    [x0, y0],
+  ];
+  // Un cuadro de 1 × 1 grado con un hueco en el centro, y otro pegado a su derecha.
+  const indice = new IndicePoligonos([[cuadro(0, 0, 1, 1), cuadro(0.4, 0.4, 0.6, 0.6)], [cuadro(1, 0, 2, 1)]], 0.05);
+  assert.equal(indice.contiene(0.2, 0.2), true);
+  assert.equal(indice.contiene(0.5, 0.5), false, "en el hueco");
+  assert.equal(indice.contiene(1.5, 0.5), true, "en el polígono de al lado");
+  assert.equal(indice.contiene(2.5, 0.5), false);
+  assert.equal(indice.contiene(0.5, 1.5), false);
+  assert.equal(new IndicePoligonos([]).contiene(0, 0), false);
+});
+
+test("el punto de una huella cae adentro aunque el centro de su caja quede afuera", () => {
+  // Una L: el centro de su caja (5, 5) está afuera.
+  const ele = [0, 0, 10, 0, 10, 2, 2, 2, 2, 10, 0, 10];
+  const [x, y] = puntoEnHuella([ele]);
+  assert.equal(y, 5);
+  assert.ok(x > 0 && x < 2, `x = ${x}`);
+  // Con un hueco en el medio de la línea, gana el tramo más ancho.
+  const [hx] = puntoEnHuella([
+    [0, 0, 10, 0, 10, 10, 0, 10],
+    [2, 4, 8, 4, 8, 6, 2, 6],
+  ]);
+  assert.ok(hx < 2 || hx > 8, `x = ${hx}, no en el hueco`);
+});
+
 // ───────────────────────────── v1: los archivos de muestras/toda-bogota ─────────────────────────────
 
 const CARPETA = join(RAIZ, CARPETA_CIUDAD_LIVIANA);
@@ -344,7 +421,20 @@ test("equipamientos.json es la versión 2: cada lugar con su subtipo, sin teléf
   for (const f of a.fuentes) assert.ok(f.licencia.length > 0 && f.bajada.length === 10, f.id);
 });
 
-test("verde.pmtiles está bajo el tope y se lee con la librería pmtiles, con sus tres capas", { skip: !existsSync(join(CARPETA, ARCHIVO_VERDE)) }, async () => {
+/** Las ids de `fuentes` en los metadatos de un PMTiles, comprobando su forma (la de `ArchivoEquipamientos.fuentes`) y que cada una tenga ficha. */
+async function idsDeFuentes(md: { fuentes?: unknown }): Promise<string[]> {
+  assert.ok(Array.isArray(md.fuentes) && md.fuentes.length > 0, "los metadatos traen fuentes");
+  const catalogo = new Set((await cargarCatalogo()).fuentes.map((f) => f.id));
+  return (md.fuentes as ArchivoEquipamientos["fuentes"]).map((f) => {
+    assert.deepEqual(Object.keys(f).sort(), ["bajada", "id", "licencia", "nombre", "url"]);
+    assert.match(f.bajada, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(f.licencia.length > 0 && f.nombre.length > 0 && /^https:\/\//.test(f.url), f.id);
+    assert.ok(catalogo.has(f.id), `${f.id} tiene ficha en el catálogo`);
+    return f.id;
+  });
+}
+
+test("verde.pmtiles está bajo el tope y se lee con la librería pmtiles, con sus cuatro capas", { skip: !existsSync(join(CARPETA, ARCHIVO_VERDE)) }, async () => {
   const bytes = new Uint8Array(readFileSync(join(CARPETA, ARCHIVO_VERDE)));
   assert.ok(bytes.length / 1024 / 1024 <= TOPE_TESELAS_MB, `pesa ${(bytes.length / 1024 / 1024).toFixed(1)} MiB`);
   const p = new PMTiles(new FuenteEnMemoria(bytes));
@@ -352,9 +442,10 @@ test("verde.pmtiles está bajo el tope y se lee con la librería pmtiles, con su
   assert.equal(h.specVersion, 3);
   assert.equal(h.minZoom, 11, "los parques y la estructura ecológica, desde el 11");
   assert.equal(h.maxZoom, 15);
-  const md = (await p.getMetadata()) as { vector_layers: { id: string; minzoom: number; maxzoom: number }[] };
+  const md = (await p.getMetadata()) as { vector_layers: { id: string; minzoom: number; maxzoom: number }[]; fuentes?: unknown };
   const capas = Object.fromEntries(md.vector_layers.map((l) => [l.id, l]));
-  assert.deepEqual(Object.keys(capas).sort(), [CAPA_ARBOLES, CAPA_ESTRUCTURA, CAPA_PARQUES].sort());
+  assert.deepEqual(Object.keys(capas).sort(), [CAPA_AGUA, CAPA_ARBOLES, CAPA_ESTRUCTURA, CAPA_PARQUES].sort());
+  assert.deepEqual((await idsDeFuentes(md)).sort(), ["eaab-cuerpos-de-agua", "idrd-parques", "jbb-arbolado-urbano", "sdp-estructura-ecologica-principal"]);
   assert.ok(capas[CAPA_ARBOLES]!.minzoom <= 15, "los árboles están desde el nivel con que abre el visor");
   // En el Centro, donde abre el visor (nivel 15), hay árboles con altura y parques.
   const z = 15;
@@ -366,9 +457,71 @@ test("verde.pmtiles está bajo el tope y se lee con la librería pmtiles, con su
   assert.ok(arboles && arboles.length > 100, "con árboles");
   assert.equal(arboles.feature(0).type, 1);
   assert.ok(vt.layers[CAPA_PARQUES] && vt.layers[CAPA_PARQUES].length > 0, "con parques");
-  const resumen = JSON.parse(readFileSync(join(CARPETA, "resumen.json"), "utf8")) as { verde: { bytes: number; arboles: { total: number }; niveles: { z: number; arboles: number }[] } };
+  const resumen = JSON.parse(readFileSync(join(CARPETA, "resumen.json"), "utf8")) as { verde: { bytes: number; arboles: { total: number }; agua: { total: number; con_tipo: number }; niveles: { z: number; arboles: number }[] } };
   assert.equal(resumen.verde.bytes, bytes.length, "el resumen habla de este archivo");
   assert.equal(resumen.verde.niveles.find((n) => n.z === 15)!.arboles, resumen.verde.arboles.total, "en el 15 están todos los árboles");
+  assert.ok(resumen.verde.agua.total > 600, "los cuerpos de agua del Acueducto");
+  assert.equal(resumen.verde.agua.con_tipo, 0, "sin la tabla de códigos, el agua no lleva tipo");
+  // El humedal Juan Amarillo (Tibabuya), en el nivel 14: el agua está con su nombre.
+  const [ax, ay] = aMercator(-74.0955, 4.7285);
+  const ra = await p.getZxy(14, Math.floor(ax * 2 ** 14), Math.floor(ay * 2 ** 14));
+  assert.ok(ra, "hay tesela en el humedal");
+  const agua = new VectorTile(new Pbf(new Uint8Array(ra.data))).layers[CAPA_AGUA];
+  assert.ok(agua && agua.length > 0, "con agua");
+  assert.equal(agua.feature(0).type, 3);
+  assert.ok(typeof agua.feature(0).properties.n === "string" && !("t" in agua.feature(0).properties));
+});
+
+test("capas.pmtiles: las cuatro amenazas con su categoría y el metro como línea, bajo el tope", { skip: !existsSync(join(CARPETA, ARCHIVO_CAPAS)) }, async () => {
+  const bytes = new Uint8Array(readFileSync(join(CARPETA, ARCHIVO_CAPAS)));
+  assert.ok(bytes.length / 1024 / 1024 <= TOPE_TESELAS_MB, `pesa ${(bytes.length / 1024 / 1024).toFixed(1)} MiB`);
+  const p = new PMTiles(new FuenteEnMemoria(bytes));
+  const h = await p.getHeader();
+  assert.equal(h.specVersion, 3);
+  assert.equal(h.minZoom, 11);
+  assert.equal(h.maxZoom, 15);
+  const md = (await p.getMetadata()) as { vector_layers: { id: string; fields: Record<string, string> }[]; fuentes?: unknown };
+  const nombres = [...Object.values(CAPA_AMENAZA), CAPA_METRO].sort();
+  assert.deepEqual(md.vector_layers.map((l) => l.id).sort(), nombres);
+  assert.deepEqual((await idsDeFuentes(md)).sort(), [
+    "metro-linea1-trazado",
+    "pot-amenaza-incendio-forestal-urbano",
+    "pot-amenaza-inundacion-desbordamiento",
+    "pot-amenaza-inundacion-rompimiento-jarillon",
+    "pot-amenaza-movimiento-masa-urbano",
+  ]);
+  // Todas las teselas del nivel 11: cada capa aparece, cada zona trae g de 1 a 3 y el metro es una línea con nombre.
+  const vistas = new Set<string>();
+  const categorias = new Set<number>();
+  const [x0, y1] = aMercator(h.minLon, h.minLat);
+  const [x1, y0] = aMercator(h.maxLon, h.maxLat);
+  for (let tx = Math.floor(x0 * 2 ** 11); tx <= Math.floor(x1 * 2 ** 11); tx++)
+    for (let ty = Math.floor(y0 * 2 ** 11); ty <= Math.floor(y1 * 2 ** 11); ty++) {
+      const r = await p.getZxy(11, tx, ty);
+      if (!r) continue;
+      const vt = new VectorTile(new Pbf(new Uint8Array(r.data)));
+      for (const [nombre, capa] of Object.entries(vt.layers)) {
+        assert.ok(nombres.includes(nombre), nombre);
+        vistas.add(nombre);
+        for (let i = 0; i < capa.length; i++) {
+          const f = capa.feature(i);
+          if (nombre === CAPA_METRO) {
+            assert.equal(f.type, 2, "el metro es una línea");
+            assert.equal(typeof f.properties.n, "string");
+          } else {
+            assert.equal(f.type, 3);
+            assert.deepEqual(Object.keys(f.properties), ["g"]);
+            assert.ok([1, 2, 3].includes(f.properties.g as number), `${nombre}: g = ${f.properties.g}`);
+            categorias.add(f.properties.g as number);
+          }
+        }
+      }
+    }
+  assert.deepEqual([...vistas].sort(), nombres, "todas las capas tienen algo");
+  assert.deepEqual([...categorias].sort(), [1, 2, 3]);
+  const resumen = JSON.parse(readFileSync(join(CARPETA, "resumen.json"), "utf8")) as { capas: { bytes: number; amenazas: Record<string, { fuera: number; valores_fuera: Record<string, number> }> } };
+  assert.equal(resumen.capas.bytes, bytes.length, "el resumen habla de este archivo");
+  for (const [id, a] of Object.entries(resumen.capas.amenazas)) for (const v of Object.keys(a.valores_fuera)) assert.equal(categoriaAmenaza(v), null, `${id}: ${v} quedó fuera por no ser 1, 2 o 3`);
 });
 
 test("bogota.pmtiles: toda construcción en una manzana lleva su código, el mismo de sus lugares", { skip: !existsSync(join(CARPETA, "bogota.pmtiles")) || !existsSync(join(CARPETA, ARCHIVO_EQUIPAMIENTOS)) }, async () => {
@@ -402,4 +555,72 @@ test("bogota.pmtiles: toda construcción en una manzana lleva su código, el mis
       revisados += 1;
     }
   assert.ok(revisados > 0, "hay lugares en la tesela del Centro");
+});
+
+test("bogota.pmtiles (v1.1): el estrato de 0 a 6 y las amenazas altas en bits, con sus fuentes", { skip: !existsSync(join(CARPETA, "bogota.pmtiles")) }, async () => {
+  const bytes = new Uint8Array(readFileSync(join(CARPETA, "bogota.pmtiles")));
+  const p = new PMTiles(new FuenteEnMemoria(bytes));
+  const md = (await p.getMetadata()) as { vector_layers: { id: string; fields: Record<string, string> }[]; fuentes?: unknown };
+  assert.equal(md.vector_layers[0]!.fields.s, "Number");
+  assert.equal(md.vector_layers[0]!.fields.x, "Number");
+  const ids = await idsDeFuentes(md);
+  for (const id of [
+    "catastro-construccion",
+    "catastro-predios",
+    "catastro-manzana",
+    "sdp-estratificacion-manzana",
+    "pot-amenaza-inundacion-desbordamiento",
+    "pot-amenaza-inundacion-rompimiento-jarillon",
+    "pot-amenaza-movimiento-masa-urbano",
+    "pot-amenaza-incendio-forestal-urbano",
+    ...CAPAS_EQUIPAMIENTO.map((c) => c.fuente),
+  ])
+    assert.ok(ids.includes(id), `las fuentes traen ${id}`);
+  const todosLosBits = Object.values(BIT_AMENAZA).reduce((a, b) => a | b, 0);
+  const revisar = (f: Record<string, unknown>) => {
+    if (f.s !== undefined) assert.ok(Number.isInteger(f.s) && (f.s as number) >= 0 && (f.s as number) <= 6, `s = ${f.s}`);
+    if (f.x !== undefined) assert.ok(Number.isInteger(f.x) && (f.x as number) > 0 && ((f.x as number) & ~todosLosBits) === 0, `x = ${f.x}`);
+    if (f.s !== undefined) assert.notEqual(f.m, undefined, "sin manzana no hay estrato");
+  };
+  // En el Centro (nivel 15): casi todas con estrato.
+  const z = 15;
+  const [x, y] = aMercator(-74.0762, 4.5975);
+  const r = await p.getZxy(z, Math.floor(x * 2 ** z), Math.floor(y * 2 ** z));
+  assert.ok(r);
+  const capa = new VectorTile(new Pbf(new Uint8Array(r.data))).layers.construcciones!;
+  let conEstrato = 0;
+  for (let i = 0; i < capa.length; i++) {
+    const f = capa.feature(i).properties;
+    revisar(f);
+    if (f.s !== undefined) conEstrato += 1;
+  }
+  assert.ok(conEstrato / capa.length > 0.8, `${conEstrato} de ${capa.length} con estrato`);
+  // En el nivel 11 (las construcciones grandes de toda la ciudad) aparecen todos los estratos y todas las amenazas altas.
+  const h = await p.getHeader();
+  const estratos = new Set<number>();
+  let bits = 0;
+  const [x0, y1] = aMercator(h.minLon, h.minLat);
+  const [x1, y0] = aMercator(h.maxLon, h.maxLat);
+  for (let tx = Math.floor(x0 * 2 ** 11); tx <= Math.floor(x1 * 2 ** 11); tx++)
+    for (let ty = Math.floor(y0 * 2 ** 11); ty <= Math.floor(y1 * 2 ** 11); ty++) {
+      const t = await p.getZxy(11, tx, ty);
+      if (!t) continue;
+      const c = new VectorTile(new Pbf(new Uint8Array(t.data))).layers.construcciones!;
+      for (let i = 0; i < c.length; i++) {
+        const f = c.feature(i).properties;
+        revisar(f);
+        if (typeof f.s === "number") estratos.add(f.s);
+        if (typeof f.x === "number") bits |= f.x;
+      }
+    }
+  assert.deepEqual([...estratos].sort(), [0, 1, 2, 3, 4, 5, 6]);
+  assert.equal(bits, todosLosBits, "cada amenaza alta tiene construcciones");
+  // El resumen cuadra: cada construcción casó con un estrato o se dice por qué no.
+  const resumen = JSON.parse(readFileSync(join(CARPETA, "resumen.json"), "utf8")) as {
+    teselas: { bytes: number; construcciones: number; estrato: { casaron: number; no_casaron: number; codigo_raro: number; sin_manzana: number; por_estrato: Record<string, number> } };
+  };
+  const e = resumen.teselas.estrato;
+  assert.equal(resumen.teselas.bytes, bytes.length, "el resumen habla de este archivo");
+  assert.equal(e.casaron + e.no_casaron + e.codigo_raro + e.sin_manzana, resumen.teselas.construcciones);
+  assert.equal(Object.values(e.por_estrato).reduce((a, b) => a + b, 0), e.casaron);
 });

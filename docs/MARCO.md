@@ -2,7 +2,7 @@
 
 Un gemelo digital no es un mapa con muchas capas. Es la ciudad entendida como un conjunto de **sistemas** que se tocan: el suelo y lo construido, los servicios que llegan a cada casa, la forma de moverse, el ambiente, los riesgos, los equipamientos y la gente. Este marco ordena el repositorio así, para que cada fuente nueva tenga un lugar y cada pregunta sepa qué sistemas cruza.
 
-El marco es más grande que la versión 1.0. Aquí está, sistema por sistema, lo que la v1 cubre de verdad y lo que no.
+El marco es más grande que la versión 1.1. Aquí está, sistema por sistema, lo que la v1.1 cubre de verdad y lo que no.
 
 ## Niveles de madurez
 
@@ -18,7 +18,7 @@ Cada sistema puede avanzar por cinco niveles. Pasar de uno a otro tiene un crite
 
 En la v1 la madurez no se calcula sola. Las versiones de prueba la calculaban contando las capas de sus zonas de muestra, y esas zonas ya no están en el repositorio. El cuadro de abajo dice lo que hay, sin ponerle número.
 
-## Qué cubre la versión 1.0
+## Qué cubre la versión 1.1
 
 Las fuentes de cada sistema, y cuántas están verificadas (responden y tienen la licencia confirmada en su ficha), salen de `npm run catalogo` en [`CATALOGO.md`](CATALOGO.md). Las cifras de lo que se ve salen de [`muestras/toda-bogota/LEEME.md`](../muestras/toda-bogota/LEEME.md).
 
@@ -26,13 +26,13 @@ Las fuentes de cada sistema, y cuántas están verificadas (responden y tienen l
 | --- | --- | --- | --- |
 | Suelo y construcción | 12 (12) | Las construcciones de toda la ciudad en 3D, con su altura, su uso y su manzana; el relieve de los cerros | La manzana de cada lugar |
 | Servicios públicos y redes | 7 (5) | — | Solo el catálogo |
-| Movilidad | 16 (13) | Las estaciones troncales de TransMilenio y las de la Línea 1 del Metro | Las mismas estaciones, y los buses de TransMilenio en vivo |
-| Ambiente y estructura ecológica | 8 (7) | Los árboles y la estructura ecológica, siempre a la vista | Solo el catálogo |
-| Riesgo | 7 (7) | — | La lluvia y el nivel de las quebradas, en vivo |
+| Movilidad | 16 (13) | Las estaciones troncales de TransMilenio y las de la Línea 1 del Metro, y el trazado del metro para encender | Las mismas estaciones, y los buses de TransMilenio en vivo |
+| Ambiente y estructura ecológica | 8 (7) | Los árboles, la estructura ecológica y los cuerpos de agua, siempre a la vista | Solo el catálogo |
+| Riesgo | 7 (7) | Las cuatro amenazas del POT con su categoría, y las construcciones en amenaza alta, cada amenaza con su interruptor | La lluvia y el nivel de las quebradas, en vivo |
 | Equipamientos y espacio público | 7 (7) | Colegios, IPS, estaciones de policía, CAI, bomberos y cultura; los parques, siempre a la vista | Los mismos lugares, por bloque, por manzana y cerca de un punto |
-| Población y economía | 4 (4) | — | Solo el catálogo |
+| Población y economía | 4 (4) | El estrato de cada manzana según Planeación, pintado en sus construcciones, para encender | Solo el catálogo |
 
-En pocas palabras: la v1 cubre **equipamientos, movilidad y ambiente en el visor**, sobre lo construido de toda la ciudad, y **los servicios en vivo (buses y sensores) en el conector**. Servicios públicos, riesgo en el mapa y población se quedan, por ahora, en el catálogo.
+En pocas palabras: la v1.1 cubre **equipamientos, movilidad y ambiente en el visor**, sobre lo construido de toda la ciudad, con **el estrato y el riesgo del POT** para encender, y **los servicios en vivo (buses y sensores) en el conector**. Los servicios públicos se quedan, por ahora, en el catálogo.
 
 ## Los siete sistemas
 
@@ -58,8 +58,8 @@ En pocas palabras: la v1 cubre **equipamientos, movilidad y ambiente en el visor
 
 - **Preguntas:** ¿qué pasa por aquí? ¿qué tan conectado está este lugar? ¿dónde hay siniestros?
 - **Fuentes (16):** TransMilenio (GTFS estático y en tiempo real, estaciones troncales, paraderos zonales, estaciones y pilonas de TransMiCable), Metro (trazado y estaciones de la Línea 1), Secretaría de Movilidad (siniestralidad, red semafórica, cicloparqueaderos, sensores de conteo de bicicletas y vehículos, velocidades), ciclorrutas de IDECA y red vial arterial del POT.
-- **En la v1:** el bloque Movilidad del visor y del conector, con las 152 estaciones troncales de TransMilenio y las 16 de la Línea 1 del Metro. Sus fuentes no publican dirección. En el conector, los buses de TransMilenio en vivo (`buses_en_vivo`), con la regla de Paradero: un reporte de más de cinco minutos no se presenta como en vivo ([`EN_VIVO.md`](EN_VIVO.md)).
-- **No está:** los paraderos del SITP (son más de 7.000 puntos y llenarían el mapa; está pendiente cómo mostrarlos), las ciclorrutas, el trazado del metro y lo en vivo en el visor.
+- **En la v1:** el bloque Movilidad del visor y del conector, con las 152 estaciones troncales de TransMilenio y las 16 de la Línea 1 del Metro. Sus fuentes no publican dirección. Desde la v1.1, el trazado de la Línea 1 del Metro se enciende en «Capas de la ciudad». En el conector, los buses de TransMilenio en vivo (`buses_en_vivo`), con la regla de Paradero: un reporte de más de cinco minutos no se presenta como en vivo ([`EN_VIVO.md`](EN_VIVO.md)).
+- **No está:** los paraderos del SITP (son más de 7.000 puntos y llenarían el mapa; está pendiente cómo mostrarlos), las ciclorrutas y lo en vivo en el visor.
 - **Límite:** la siniestralidad describe a personas lesionadas: se queda en el catálogo.
 - **Estándar:** GTFS y GTFS-Realtime.
 
@@ -67,16 +67,16 @@ En pocas palabras: la v1 cubre **equipamientos, movilidad y ambiente en el visor
 
 - **Preguntas:** ¿cuánto verde hay? ¿cuántos árboles? ¿por dónde corre el agua?
 - **Fuentes:** `jbb-arbolado-urbano`, `sdp-estructura-ecologica-principal`, `eaab-cuerpos-de-agua`, `eaab-corrientes-de-agua`, `sda-mapa-ruido-diurno-ordinario`, `sda-estaciones-calidad-aire`, `ideam-sisaire-calidad-aire` y `rmcab-datos-calidad-aire`.
-- **En la v1:** lo verde va siempre encendido en el visor: los 1.472.670 árboles del censo del Jardín Botánico, con su altura, y las 4.553 zonas de la estructura ecológica principal del POT, casi todas ríos, quebradas y lagunas. Los parques del IDRD se ven con ellos (su ficha es del sistema de equipamientos).
-- **No está:** el ruido, la calidad del aire (ni en vivo ni guardada) y los cuerpos de agua de la EAAB como capa aparte.
+- **En la v1:** lo verde va siempre encendido en el visor: los 1.472.670 árboles del censo del Jardín Botánico, con su altura, y las 4.553 zonas de la estructura ecológica principal del POT, casi todas ríos, quebradas y lagunas. Los parques del IDRD se ven con ellos (su ficha es del sistema de equipamientos). Desde la v1.1, también los 677 cuerpos de agua del Acueducto; su tipo viene en un código sin tabla, así que no se muestra.
+- **No está:** el ruido y la calidad del aire (ni en vivo ni guardada).
 - **Estándar:** OGC SensorThings para las mediciones en vivo; Smart Data Models para la calidad del aire.
 
 ### 5. Riesgo
 
 - **Preguntas:** ¿qué amenaza hay aquí? ¿qué queda expuesto? ¿está lloviendo o subiendo una quebrada ahora?
 - **Fuentes:** amenaza por movimiento en masa, por inundación por desbordamiento, por rompimiento de jarillón, por incendio forestal y por encharcamiento (POT, Decreto 555 de 2021), zonas de respuesta sísmica del IDIGER y los sensores del Sistema de Alerta de Bogotá.
-- **En la v1:** solo en el conector: la lluvia y el nivel de las quebradas en vivo (`sensores_en_vivo`). Por la licencia no comercial de la ficha de lluvia minutal, el gemelo los lee al momento, dice su licencia y no los guarda ni los redistribuye.
-- **No está:** las amenazas del POT y la respuesta sísmica en el visor.
+- **En la v1:** desde la v1.1, en el visor, las cuatro amenazas del POT (inundación por desbordamiento, rompimiento de jarillón, movimiento en masa e incendio forestal) con su categoría baja, media o alta, cada una con su interruptor en «Capas de la ciudad», y las construcciones que caen en una amenaza alta resaltadas: 229.249 en alguna (570 por inundación, 198.428 por jarillón, 27.943 por movimiento en masa y 2.553 por incendio forestal). En el conector, la lluvia y el nivel de las quebradas en vivo (`sensores_en_vivo`). Por la licencia no comercial de la ficha de lluvia minutal, el gemelo los lee al momento, dice su licencia y no los guarda ni los redistribuye.
+- **No está:** la amenaza por encharcamiento y la respuesta sísmica en el visor.
 - **Límites:** la amenaza por encharcamiento solo se publica como un archivo de 1,56 GB que no se bajó. El gemelo no dice qué tan peligrosa es cada zona sísmica.
 - **Estándar:** OGC SensorThings para los sensores.
 
@@ -92,12 +92,12 @@ En pocas palabras: la v1 cubre **equipamientos, movilidad y ambiente en el visor
 
 - **Preguntas:** ¿cuánta gente vive aquí? ¿cómo es el estrato de las manzanas? ¿qué actividad económica hay?
 - **Fuentes:** `dane-mgn-manzana-censal` (Censo 2018 por manzana), `sdp-proyecciones-poblacion` (por UPZ), `sdp-estratificacion-manzana` y `sdde-dinamica-empresarial`.
-- **En la v1:** solo el catálogo.
+- **En la v1:** desde la v1.1, el estrato socioeconómico de cada manzana según Planeación, pintado en sus construcciones al encenderlo en «Capas de la ciudad». Lo traen 2.360.463 construcciones (97,4 %), en 39.600 manzanas; el 0 quiere decir sin estrato asignado. Lo demás, solo en el catálogo.
 - **Regla:** si llega al mapa, solo cifras agregadas por manzana, UPL o localidad; nunca datos de personas.
 
 ## Cruces que ya hace la v1
 
-El valor de un gemelo aparece cuando dos sistemas se cruzan. Estos cruces corren en `scripts/ciudad-liviana.ts`, cuando se arman los archivos, y se leen en el visor y en el conector.
+El valor de un gemelo aparece cuando dos sistemas se cruzan. Estos cruces corren en `scripts/ciudad-liviana.ts`, cuando se arman los archivos, y se leen en el visor y en el conector (el estrato y el riesgo, por ahora solo en el visor).
 
 | Pregunta | Sistemas | Cómo |
 | --- | --- | --- |
@@ -105,6 +105,8 @@ El valor de un gemelo aparece cuando dos sistemas se cruzan. Estos cruces corren
 | ¿Qué hay en esta manzana y en las vecinas? | Suelo × Equipamientos × Movilidad | Cada lugar lleva el código de su manzana catastral. El visor lista los de la misma manzana y los que quedan a 250 m o menos; el conector, los de una manzana (`lugares_en_manzana`) |
 | ¿Esta dirección es la de Catastro? | Equipamientos × Suelo | La dirección de la fuente se compara con las placas de Catastro del mismo lote o a 30 m o menos: 1.734 casan, 684 no casan y 3.229 no tienen dirección para revisar |
 | ¿Qué hay cerca de este punto? | Equipamientos × Movilidad | `lugares_cerca` en el conector, en línea recta, no por calles |
+| ¿Esta construcción está en una amenaza alta del POT? | Suelo × Riesgo | Desde la v1.1, cada construcción lleva las amenazas altas en las que cae, mirando un punto que siempre queda dentro de su huella. 229.249 caen en alguna |
+| ¿Qué estrato tiene esta construcción? | Suelo × Población | Desde la v1.1, cada construcción lleva el estrato de su manzana según Planeación. Lo traen 2.360.463 (97,4 %) |
 
 ## Cruces que faltan
 
@@ -112,7 +114,6 @@ El valor de un gemelo aparece cuando dos sistemas se cruzan. Estos cruces corren
 | --- | --- | --- |
 | ¿Qué tan lejos queda el paradero más cercano de cada manzana? | Suelo × Movilidad | Los paraderos del SITP en el gemelo |
 | ¿Qué tan lejos queda la salud, el colegio y el parque, caminando? | Suelo × Equipamientos | Distancias por las calles (urbanity y city2graph son las referencias) |
-| ¿Cuántas construcciones quedan en zona de amenaza? | Suelo × Riesgo | Las amenazas del POT en el gemelo |
 | ¿Cuánto verde y cuántos árboles hay por persona? | Ambiente × Población | La población por manzana en el gemelo |
 | ¿Qué redes de servicios pasan por zonas de amenaza? | Servicios × Riesgo | Las redes de agua, gas y energía no están abiertas como capas |
 | ¿Cómo cambia la ciudad alrededor de la Línea 1 del Metro? | Suelo × Movilidad | Nivel 5: un escenario con supuestos escritos |

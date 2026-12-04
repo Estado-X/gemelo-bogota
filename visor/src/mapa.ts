@@ -4,8 +4,8 @@ import urlDelTrabajador from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { PMTiles, Protocol } from "pmtiles";
 import type { Feature as FeatureGeo, GeoJSON as GeoJsonDatos, Geometry, Position } from "geojson";
 
-import { CAPA_ARBOLES, CAPA_CONSTRUCCIONES, CAPA_ESTRUCTURA, CAPA_PARQUES, type Equipamiento, type IdCategoriaLiviana, type Subtipo } from "../../src/ciudad-liviana";
-import { CATEGORIAS, TIPOS, categoria, filtroDePuntos, filtroDelBloque } from "./logica";
+import { CAPA_AGUA, CAPA_AMENAZA, CAPA_ARBOLES, CAPA_CONSTRUCCIONES, CAPA_ESTRUCTURA, CAPA_METRO, CAPA_PARQUES, type Equipamiento, type IdAmenaza, type IdCategoriaLiviana, type Subtipo } from "../../src/ciudad-liviana";
+import { AMENAZAS, CATEGORIAS, ESTRATOS, NADA_DISPONIBLE, TIPOS, capasDisponibles, categoria, colorDeConstrucciones, colorDeZona, filtroDePuntos, filtroDelBloque, pintanLasCapas, type Disponibles, type IdCapa } from "./logica";
 import { conMovimiento, variable } from "./dom";
 import { imagenDelSigno, marcaPara } from "./signos";
 
@@ -14,6 +14,10 @@ import { imagenDelSigno, marcaPara } from "./signos";
  * el relieve de los cerros en gris, lo verde (estructura ecológica, parques y árboles, siempre a la vista) y
  * las construcciones de toda la ciudad en un solo gris. Encima van los lugares como puntos de color, con el
  * signo de su tipo, y las construcciones de los bloques encendidos en su color.
+ *
+ * Las capas de la ciudad (v1.1) arrancan apagadas: las zonas de amenaza y el metro van en el suelo, debajo de las
+ * construcciones; el estrato y la amenaza alta cambian el color de las construcciones (ver `colorDeConstrucciones`
+ * en logica.ts) y, mientras lo hacen, los bloques dejan de pintar sus edificios y quedan como puntos.
  */
 
 setWorkerUrl(urlDelTrabajador);
@@ -54,6 +58,15 @@ const PARQUES = "verde-parques";
 const PARQUES_BORDE = "verde-parques-borde";
 const ARBOLES = "arboles";
 const COLUMNAS = "arboles-columnas";
+const AGUA = "agua";
+const AGUA_BORDE = "agua-borde";
+const AGUA_LINEA = "agua-linea";
+const METRO = "metro";
+const METRO_BORDE = "metro-borde";
+const zonaDe = (id: IdAmenaza) => `zona-${id}`;
+const bordeDeZona = (id: IdAmenaza) => `zona-${id}-borde`;
+const POLIGONOS: ExpressionSpecification = ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false];
+const LINEAS: ExpressionSpecification = ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false];
 const capaDe = (id: IdCategoriaLiviana) => `encendido-${id}`;
 const imagenDe = (s: Subtipo) => `signo-${s}`;
 
@@ -87,6 +100,10 @@ export interface EdificioTocado {
   a: number;
   c: number;
   u: number | undefined;
+  /** El estrato de su manzana (`s`, v1.1), si la tesela lo trae. */
+  s: number | undefined;
+  /** Las amenazas altas en que cae (`x`, v1.1), como suma de bits. */
+  x: number | undefined;
   e: number | null;
   /** El código de su manzana catastral (`m` en la tesela), si cae en una. */
   m: string | undefined;
@@ -137,6 +154,14 @@ export class Mapa {
   private animaciones = new Map<IdCategoriaLiviana, number>();
   private conRelieve = false;
   private conVerde = false;
+  private conAgua = false;
+  private conCapas = false;
+  /** Qué capas de la ciudad se pueden encender con los archivos que hay. */
+  disponibles: Disponibles = NADA_DISPONIBLE;
+  /** Las capas de la ciudad encendidas. */
+  private capas: IdCapa[] = [];
+  /** Lo último que se encendió en el panel de lugares, para volver a pintar los bloques si cambian las capas. */
+  private ultimo: { encendidos: readonly Subtipo[]; todos: readonly Equipamiento[] } = { encendidos: [], todos: [] };
   /** El id `e` de la construcción elegida, o null. */
   private elegida: number | null = null;
   /** La vista con que se armaron las columnas de los árboles, para no rehacerlas si no cambió. */
@@ -155,11 +180,11 @@ export class Mapa {
    */
   static async abrir(
     contenedor: HTMLElement,
-    urls: { teselas: string; verde: string },
+    urls: { teselas: string; verde: string; capas: string },
     relieve: Relieve | null,
     margenIzquierdo: number,
-  ): Promise<{ mapa: Mapa; cabecera: CabeceraDeTeselas | null; problema: string | null; cabeceraVerde: CabeceraDeTeselas | null; problemaVerde: string | null }> {
-    const [ciudad, verde] = await Promise.all([leerCabecera(urls.teselas), leerCabecera(urls.verde)]);
+  ): Promise<{ mapa: Mapa; cabecera: CabeceraDeTeselas | null; problema: string | null; cabeceraVerde: CabeceraDeTeselas | null; problemaVerde: string | null; cabeceraCapas: CabeceraDeTeselas | null }> {
+    const [ciudad, verde, capas] = await Promise.all([leerCabecera(urls.teselas), leerCabecera(urls.verde), leerCabecera(urls.capas)]);
 
     const estilo: StyleSpecification = {
       version: 8,
@@ -181,14 +206,17 @@ export class Mapa {
     } as ConstructorParameters<typeof MapaGL>[0]);
     const mapa = new Mapa(gl);
     mapa.margen(margenIzquierdo, false);
+    // Sin el archivo de las construcciones no hay estrato ni amenaza por construcción, aunque los metadatos lo digan.
+    mapa.disponibles = capasDisponibles(ciudad.cabecera?.metadatos, capas.cabecera?.metadatos, capas.cabecera !== null);
     await new Promise<void>((listo) => gl.once("load", () => listo()));
     if (relieve) mapa.ponerRelieve(relieve);
     if (verde.cabecera) mapa.ponerVerde(urls.verde, verde.cabecera);
+    if (capas.cabecera) mapa.ponerCapas(urls.capas, capas.cabecera);
     if (ciudad.cabecera) mapa.ponerConstrucciones(urls.teselas, ciudad.cabecera);
     if (verde.cabecera) mapa.ponerArboles();
     mapa.ponerPuntos();
     mapa.ponerElegido();
-    return { mapa, cabecera: ciudad.cabecera, problema: ciudad.problema, cabeceraVerde: verde.cabecera, problemaVerde: verde.problema };
+    return { mapa, cabecera: ciudad.cabecera, problema: ciudad.problema, cabeceraVerde: verde.cabecera, problemaVerde: verde.problema, cabeceraCapas: capas.cabecera };
   }
 
   /** Deja libre a la izquierda el ancho del panel: el centro del mapa queda en el espacio que se ve. */
@@ -239,8 +267,66 @@ export class Mapa {
     this.gl.addLayer({ id: ESTRUCTURA, type: "fill", source: "verde", "source-layer": CAPA_ESTRUCTURA, paint: { "fill-color": variable("--verde-eco") } });
     this.gl.addLayer({ id: ESTRUCTURA_BORDE, type: "line", source: "verde", "source-layer": CAPA_ESTRUCTURA, layout: { "line-join": "round" }, paint: { "line-color": variable("--verde-borde"), "line-width": ancho(0.5, 1.2), "line-dasharray": [3, 2], "line-opacity": 0.7 } });
     this.gl.addLayer({ id: PARQUES, type: "fill", source: "verde", "source-layer": CAPA_PARQUES, paint: { "fill-color": variable("--verde-parque") } });
+    // El agua va encima de los parques (un lago dentro de un parque se ve como lago), pero solo en su forma: el resto
+    // del parque sigue a la vista. Los cuerpos de agua pueden venir como polígonos o, los canales, como líneas.
+    this.gl.addLayer({ id: AGUA, type: "fill", source: "verde", "source-layer": CAPA_AGUA, filter: POLIGONOS, paint: { "fill-color": variable("--agua") } });
+    this.gl.addLayer({ id: AGUA_BORDE, type: "line", source: "verde", "source-layer": CAPA_AGUA, filter: POLIGONOS, layout: { "line-join": "round" }, paint: { "line-color": variable("--agua-borde"), "line-width": ancho(0.4, 1.2), "line-opacity": 0.8 } });
+    this.gl.addLayer({ id: AGUA_LINEA, type: "line", source: "verde", "source-layer": CAPA_AGUA, filter: LINEAS, layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": variable("--agua-borde"), "line-width": ancho(0.8, 3) } });
     this.gl.addLayer({ id: PARQUES_BORDE, type: "line", source: "verde", "source-layer": CAPA_PARQUES, layout: { "line-join": "round" }, paint: { "line-color": variable("--verde-borde"), "line-width": ancho(0.4, 1.4), "line-opacity": 0.8 } });
     this.conVerde = true;
+    this.conAgua = true;
+  }
+
+  /**
+   * Las capas de la ciudad que van en el suelo, apagadas al abrir: las zonas de cada amenaza del POT, pintadas por
+   * su categoría, y el trazado de la Línea 1 del Metro. Quedan debajo de las construcciones.
+   */
+  private ponerCapas(url: string, cabecera: CabeceraDeTeselas): void {
+    this.gl.addSource("capas", { type: "vector", url: `pmtiles://${url}`, minzoom: cabecera.minzoom, maxzoom: cabecera.maxzoom });
+    const ancho = (fino: number, grueso: number): ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], 11, fino, 17, grueso];
+    for (const a of AMENAZAS) {
+      if (!this.disponibles.zonas[a]) continue;
+      this.gl.addLayer({ id: zonaDe(a), type: "fill", source: "capas", "source-layer": CAPA_AMENAZA[a], layout: { visibility: "none" }, paint: { "fill-color": this.colorDeZonas(), "fill-opacity": 0.5 } });
+      this.gl.addLayer({ id: bordeDeZona(a), type: "line", source: "capas", "source-layer": CAPA_AMENAZA[a], layout: { visibility: "none", "line-join": "round" }, paint: { "line-color": this.colorDeZonas(), "line-width": ancho(0.4, 1.2) } });
+    }
+    if (this.disponibles.metro) {
+      this.gl.addLayer({ id: METRO_BORDE, type: "line", source: "capas", "source-layer": CAPA_METRO, layout: { visibility: "none", "line-join": "round", "line-cap": "round" }, paint: { "line-color": variable("--metro-borde"), "line-width": ancho(4, 10) } });
+      this.gl.addLayer({ id: METRO, type: "line", source: "capas", "source-layer": CAPA_METRO, layout: { visibility: "none", "line-join": "round", "line-cap": "round" }, paint: { "line-color": variable("--metro"), "line-width": ancho(2, 5) } });
+    }
+    this.conCapas = true;
+  }
+
+  private colorDeZonas(): ExpressionSpecification {
+    return colorDeZona([variable("--amenaza-baja"), variable("--amenaza-media"), variable("--amenaza-alta")]) as ExpressionSpecification;
+  }
+
+  /** El color de las construcciones grises según las capas encendidas (logica.ts, `colorDeConstrucciones`). */
+  private colorDeLaCiudad(): ExpressionSpecification {
+    return colorDeConstrucciones(this.capas, this.disponibles, {
+      gris: variable("--edif-gris"),
+      seleccion: variable("--seleccion"),
+      amenaza: variable("--amenaza-edif"),
+      estratos: ESTRATOS.map((s) => variable(`--estrato-${s}`)),
+    }) as ExpressionSpecification;
+  }
+
+  /**
+   * Enciende y apaga las capas de la ciudad. Las que no están disponibles se ignoran. Si el estrato o una amenaza
+   * pintan las construcciones, los bloques dejan de pintar las suyas (sus puntos siguen).
+   */
+  ponerCapasEncendidas(capas: readonly IdCapa[]): void {
+    this.capas = [...capas];
+    const ver = (id: string, si: boolean) => {
+      if (this.gl.getLayer(id)) this.gl.setLayoutProperty(id, "visibility", si ? "visible" : "none");
+    };
+    for (const a of AMENAZAS) {
+      ver(zonaDe(a), capas.includes(a));
+      ver(bordeDeZona(a), capas.includes(a));
+    }
+    ver(METRO, capas.includes("metro"));
+    ver(METRO_BORDE, capas.includes("metro"));
+    if (this.gl.getLayer(GRIS)) this.gl.setPaintProperty(GRIS, "fill-extrusion-color", this.colorDeLaCiudad());
+    this.encender(this.ultimo.encendidos, this.ultimo.todos);
   }
 
   /**
@@ -336,7 +422,7 @@ export class Mapa {
       type: "fill-extrusion",
       source: "ciudad",
       "source-layer": CAPA_CONSTRUCCIONES,
-      paint: { "fill-extrusion-color": this.colorCon("--edif-gris"), "fill-extrusion-height": altura, "fill-extrusion-base": 0, "fill-extrusion-vertical-gradient": true },
+      paint: { "fill-extrusion-color": this.colorDeLaCiudad(), "fill-extrusion-height": altura, "fill-extrusion-base": 0, "fill-extrusion-vertical-gradient": true },
     });
     // Una capa por bloque, encima del gris y con la misma forma. La de más arriba gana cuando una
     // construcción tiene dos encendidos: se ponen al revés para que gane el primero del panel.
@@ -430,10 +516,13 @@ export class Mapa {
    * aparece y se va con el ritmo de Paradero (o de una vez, con «Reducir movimiento»).
    */
   encender(encendidos: readonly Subtipo[], todos: readonly Equipamiento[]): void {
+    this.ultimo = { encendidos, todos };
     if (this.gl.getLayer(PUNTOS)) this.gl.setFilter(PUNTOS, filtroDePuntos(encendidos) as FilterSpecification);
     if (!this.gl.getSource("ciudad")) return;
+    // Con el estrato o una amenaza encendidos, ellos pintan las construcciones: los bloques quedan como puntos.
+    const apartados = pintanLasCapas(this.capas, this.disponibles);
     for (const c of CATEGORIAS) {
-      const filtro = filtroDelBloque(c.id, encendidos, todos);
+      const filtro = apartados ? null : filtroDelBloque(c.id, encendidos, todos);
       if (filtro) this.gl.setFilter(capaDe(c.id), filtro as FilterSpecification);
       const quiere = filtro !== null;
       if (quiere === this.visibles.has(c.id)) continue;
@@ -493,17 +582,17 @@ export class Mapa {
     if (!f) return null;
     const p = f.properties as Record<string, unknown>;
     const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
-    return { a: num(p["a"]) ?? 3, c: num(p["c"]) ?? 0, u: num(p["u"]), e: num(p["e"]) ?? null, m: texto(p["m"]), forma: f.geometry, donde: this.gl.unproject([punto.x, punto.y]).toArray() as [number, number] };
+    return { a: num(p["a"]) ?? 3, c: num(p["c"]) ?? 0, u: num(p["u"]), s: num(p["s"]), x: num(p["x"]), e: num(p["e"]) ?? null, m: texto(p["m"]), forma: f.geometry, donde: this.gl.unproject([punto.x, punto.y]).toArray() as [number, number] };
   }
 
   /** Los datos de una construcción por su id `e`, si su tesela ya está cargada. */
-  construccion(e: number): { a: number; c: number; u: number | undefined; m: string | undefined } | null {
+  construccion(e: number): { a: number; c: number; u: number | undefined; s: number | undefined; x: number | undefined; m: string | undefined } | null {
     if (!this.gl.getSource("ciudad")) return null;
     const f = this.gl.querySourceFeatures("ciudad", { sourceLayer: CAPA_CONSTRUCCIONES, filter: ["==", ["get", "e"], e] })[0];
     if (!f) return null;
     const p = f.properties as Record<string, unknown>;
     const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
-    return { a: num(p["a"]) ?? 3, c: num(p["c"]) ?? 0, u: num(p["u"]), m: texto(p["m"]) };
+    return { a: num(p["a"]) ?? 3, c: num(p["c"]) ?? 0, u: num(p["u"]), s: num(p["s"]), x: num(p["x"]), m: texto(p["m"]) };
   }
 
   /** Resalta lo elegido: la construcción por su id `e` (la forma entera) o por la huella tocada, y el punto con un anillo. */
@@ -574,12 +663,27 @@ export class Mapa {
       this.gl.setPaintProperty(PARQUES, "fill-color", variable("--verde-parque"));
       for (const borde of [ESTRUCTURA_BORDE, PARQUES_BORDE]) this.gl.setPaintProperty(borde, "line-color", variable("--verde-borde"));
     }
+    if (this.conAgua) {
+      this.gl.setPaintProperty(AGUA, "fill-color", variable("--agua"));
+      for (const borde of [AGUA_BORDE, AGUA_LINEA]) this.gl.setPaintProperty(borde, "line-color", variable("--agua-borde"));
+    }
+    if (this.conCapas) {
+      for (const a of AMENAZAS) {
+        if (!this.gl.getLayer(zonaDe(a))) continue;
+        this.gl.setPaintProperty(zonaDe(a), "fill-color", this.colorDeZonas());
+        this.gl.setPaintProperty(bordeDeZona(a), "line-color", this.colorDeZonas());
+      }
+      if (this.gl.getLayer(METRO)) {
+        this.gl.setPaintProperty(METRO, "line-color", variable("--metro"));
+        this.gl.setPaintProperty(METRO_BORDE, "line-color", variable("--metro-borde"));
+      }
+    }
     if (this.gl.getLayer(ARBOLES)) {
       this.gl.setPaintProperty(ARBOLES, "circle-color", variable("--arbol"));
       this.gl.setPaintProperty(COLUMNAS, "fill-extrusion-color", variable("--arbol"));
     }
     if (this.gl.getLayer(GRIS)) {
-      this.gl.setPaintProperty(GRIS, "fill-extrusion-color", this.colorCon("--edif-gris"));
+      this.gl.setPaintProperty(GRIS, "fill-extrusion-color", this.colorDeLaCiudad());
       for (const c of CATEGORIAS) this.gl.setPaintProperty(capaDe(c.id), "fill-extrusion-color", this.colorCon(c.color));
     }
     this.ponerSignos();

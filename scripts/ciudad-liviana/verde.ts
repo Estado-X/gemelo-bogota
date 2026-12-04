@@ -1,22 +1,24 @@
 /**
- * Lo verde de toda Bogotá en `verde.pmtiles` (contrato en `src/ciudad-liviana.ts`): los árboles del Jardín Botánico,
- * los parques del IDRD y la estructura ecológica principal del POT, en tres capas de teselas vectoriales.
+ * Lo verde y el agua de toda Bogotá en `verde.pmtiles` (contrato en `src/ciudad-liviana.ts`): los árboles del Jardín
+ * Botánico, los parques del IDRD, la estructura ecológica principal del POT y, desde la v1.1, los cuerpos de agua del
+ * Acueducto, en cuatro capas de teselas vectoriales.
  *
  * El visor muestra lo verde siempre. Abre en el Centro en el nivel 15 e inclinado, así que a lo lejos pide teselas
  * de niveles más bajos: los árboles están del 13 al 15 (en el 13 y el 14, aligerados: el más alto de cada cuadrito)
- * y los parques y la estructura ecológica, del 11 al 15, con los bordes simplificados como las construcciones.
+ * y los parques, la estructura ecológica y el agua, del 11 al 15, con los bordes simplificados como las construcciones.
  */
 import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
 
 import type { CapaBajada } from "../../src/ciudad/esquema";
 import { leerCapa, recorrerCapa } from "../../src/ciudad/lectura";
-import { CAPA_ARBOLES, CAPA_ESTRUCTURA, CAPA_PARQUES, type PropiedadesArbol, type PropiedadesVerde } from "../../src/ciudad-liviana";
+import { CAPA_AGUA, CAPA_ARBOLES, CAPA_ESTRUCTURA, CAPA_PARQUES, type PropiedadesArbol, type PropiedadesVerde } from "../../src/ciudad-liviana";
 import { numero, type Feature } from "../../src/geometria";
 import { CENTRO } from "../../src/zona";
 import { ListaF64, ListaI32 } from "./memoria";
-import { aMercator, cortarPoligonos, escribirCapas, type CapaDeTesela, type ElementoDeTesela, type Poligono } from "./mvt";
+import { aMercator, cortarPoligonos, escribirCapas, type CapaDeTesela, type ElementoDeTesela, type Poligono, type ValorDeTesela } from "./mvt";
 import { escribirPmtiles, type TeselaParaArchivo } from "./pmtiles";
+import { fuentesDeCapas, type FuenteDeArchivo } from "./fuentes";
 
 const EXTENSION = 4096;
 const MARGEN = 64;
@@ -31,7 +33,7 @@ export const NIVELES_ARBOLES = [
   { z: 15, celda: 0 },
 ] as const;
 
-/** Los parques y la estructura ecológica por nivel: la tolerancia de simplificación, en unidades de la tesela. */
+/** Los parques, la estructura ecológica y el agua por nivel (y las capas de `capas.pmtiles`): la tolerancia de simplificación, en unidades de la tesela. */
 export const NIVELES_POLIGONOS = [
   { z: 11, tolerancia: 1 },
   { z: 12, tolerancia: 1 },
@@ -59,9 +61,18 @@ export function textoVerde(v: unknown, comoFrase = false): string | undefined {
   return t;
 }
 
-/** Las propiedades de un parque o de una zona de la estructura ecológica, según la capa de la copia de la ciudad. */
-export function propiedadesVerde(capa: "parques" | "estructura-ecologica", p: Record<string, unknown>): PropiedadesVerde {
-  const r: PropiedadesVerde = capa === "parques" ? { n: textoVerde(p.NOMBRE_PARQ), t: textoVerde(p.TIPOPARQUE, true) } : { n: textoVerde(p.NOMBRE_TOTAL), t: textoVerde(p.ELEMENTO, true) };
+/**
+ * Las propiedades de un parque, de una zona de la estructura ecológica o de un cuerpo de agua, según la capa de la
+ * copia de la ciudad. El agua lleva solo su nombre: la fuente da el tipo como un código (601 a 607) y su tabla de
+ * valores no está en el catálogo ni en la copia de la ciudad, así que `t` va ausente en vez de adivinarlo.
+ */
+export function propiedadesVerde(capa: "parques" | "estructura-ecologica" | "cuerpos-de-agua", p: Record<string, unknown>): PropiedadesVerde {
+  const r: PropiedadesVerde =
+    capa === "parques"
+      ? { n: textoVerde(p.NOMBRE_PARQ), t: textoVerde(p.TIPOPARQUE, true) }
+      : capa === "cuerpos-de-agua"
+        ? { n: textoVerde(p.NOMBRE) }
+        : { n: textoVerde(p.NOMBRE_TOTAL), t: textoVerde(p.ELEMENTO, true) };
   if (r.n === undefined) delete r.n;
   if (r.t === undefined) delete r.t;
   return r;
@@ -88,6 +99,7 @@ export interface NivelVerde {
   arboles: number;
   parques: number;
   estructura: number;
+  agua: number;
   teselas: number;
   bytes: number;
   tesela_mayor_kb: number;
@@ -99,29 +111,43 @@ export interface ResumenVerde {
   arboles: { total: number; con_altura: number; sin_altura: number; sin_punto: number; altura_max: number };
   parques: { total: number; sin_forma: number; con_nombre: number; con_tipo: number };
   estructura: { total: number; sin_forma: number; con_nombre: number; con_tipo: number };
+  /** v1.1: los cuerpos de agua del Acueducto. `por_codigo_tipo`: cuántos de cada código TIPO de la fuente (sin traducir). */
+  agua: { total: number; sin_forma: number; con_nombre: number; con_tipo: number; por_codigo_tipo: Record<string, number> };
   niveles: NivelVerde[];
   arboles_minzoom: number;
   poligonos_minzoom: number;
   caja: [number, number, number, number];
 }
 
-interface FiguraVerde {
+/** Un elemento con forma de polígono, en Mercator del mundo, con su caja y lo que lleva a la tesela. */
+export interface FiguraVerde<P extends object = Readonly<Record<string, ValorDeTesela | undefined>>> {
   poligonos: Poligono[];
   caja: [number, number, number, number];
-  propiedades: PropiedadesVerde;
+  propiedades: P;
 }
 
 const columna = (x: number, z: number) => Math.min(2 ** z - 1, Math.max(0, Math.floor(x * 2 ** z)));
 
-/** Lleva los polígonos de un elemento a Mercator del mundo, como listas planas, con su caja. */
-function figurasDe(lista: readonly Feature[], capa: "parques" | "estructura-ecologica", caja: number[]): { figuras: FiguraVerde[]; sinForma: number } {
-  const figuras: FiguraVerde[] = [];
+/**
+ * Lleva los polígonos de cada elemento a Mercator del mundo, como listas planas, con su caja (y agranda `caja`, en
+ * grados). Con `separar`, cada polígono de un multipolígono va como figura aparte, con su propia caja: así un
+ * multipolígono que cubre media ciudad no se corta entero en cada tesela.
+ */
+export function figurasDe<P extends object>(
+  lista: readonly Feature[],
+  propiedades: (p: Record<string, unknown>) => P,
+  caja: number[],
+  separar = false,
+): { figuras: FiguraVerde<P>[]; sinForma: number } {
+  const figuras: FiguraVerde<P>[] = [];
   let sinForma = 0;
   for (const f of lista) {
     const g = f.geometry;
     const crudos = g?.type === "Polygon" ? [g.coordinates] : g?.type === "MultiPolygon" ? g.coordinates : [];
-    const poligonos: Poligono[] = [];
+    const props = propiedades(f.properties ?? {});
+    let poligonos: Poligono[] = [];
     let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+    let algunaForma = false;
     for (const pol of crudos) {
       const nuevo: Poligono = [];
       for (const anillo of pol) {
@@ -144,18 +170,24 @@ function figurasDe(lista: readonly Feature[], capa: "parques" | "estructura-ecol
         if (plano.length >= 6) nuevo.push(plano);
       }
       if (nuevo.length > 0) poligonos.push(nuevo);
+      if (separar && poligonos.length > 0) {
+        figuras.push({ poligonos, caja: [x0, y0, x1, y1], propiedades: props });
+        algunaForma = true;
+        poligonos = [];
+        [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+      }
     }
-    if (poligonos.length === 0) {
-      sinForma += 1;
-      continue;
+    if (poligonos.length > 0) {
+      figuras.push({ poligonos, caja: [x0, y0, x1, y1], propiedades: props });
+      algunaForma = true;
     }
-    figuras.push({ poligonos, caja: [x0, y0, x1, y1], propiedades: propiedadesVerde(capa, f.properties ?? {}) });
+    if (!algunaForma) sinForma += 1;
   }
   return { figuras, sinForma };
 }
 
 /** Reparte figuras por tesela en el nivel `z` (por su caja, con el margen) y las corta. */
-function poligonosPorTesela(figuras: readonly FiguraVerde[], z: number, tolerancia: number): Map<number, ElementoDeTesela[]> {
+export function poligonosPorTesela(figuras: readonly FiguraVerde<object>[], z: number, tolerancia: number): Map<number, ElementoDeTesela[]> {
   const salida = new Map<number, ElementoDeTesela[]>();
   const m = MARGEN / EXTENSION / 2 ** z;
   for (const fig of figuras)
@@ -164,7 +196,7 @@ function poligonosPorTesela(figuras: readonly FiguraVerde[], z: number, toleranc
         const poligonos = cortarPoligonos(fig.poligonos, z, x, y, { extension: EXTENSION, margen: MARGEN, tolerancia, nuncaQuitar: false });
         if (poligonos.length === 0) continue;
         const k = x * 2 ** z + y;
-        const el: ElementoDeTesela = { poligonos, propiedades: { ...fig.propiedades } };
+        const el: ElementoDeTesela = { poligonos, propiedades: { ...(fig.propiedades as ElementoDeTesela["propiedades"]) } };
         const l = salida.get(k);
         if (l) l.push(el);
         else salida.set(k, [el]);
@@ -173,7 +205,7 @@ function poligonosPorTesela(figuras: readonly FiguraVerde[], z: number, toleranc
 }
 
 /** Arma `verde.pmtiles` con la copia de la ciudad. No hace tráfico. */
-export async function armarVerde(capaDe: (id: string) => CapaBajada, log: (t: string) => void): Promise<{ archivo: Uint8Array; resumen: ResumenVerde }> {
+export async function armarVerde(capaDe: (id: string) => CapaBajada, log: (t: string) => void): Promise<{ archivo: Uint8Array; resumen: ResumenVerde; fuentes: FuenteDeArchivo[] }> {
   const miles = (n: number) => n.toLocaleString("es-CO");
   const caja = [Infinity, Infinity, -Infinity, -Infinity];
 
@@ -210,16 +242,24 @@ export async function armarVerde(capaDe: (id: string) => CapaBajada, log: (t: st
   const AA = aa.final();
   log(`árboles: ${miles(cuentaArboles.total)} (${miles(cuentaArboles.sin_altura)} sin altura, ${miles(cuentaArboles.sin_punto)} sin punto)`);
 
-  // ───────── Los parques y la estructura ecológica ─────────
-  const parques = figurasDe(await leerCapa(capaDe("parques")), "parques", caja);
-  const estructura = figurasDe(await leerCapa(capaDe("estructura-ecologica")), "estructura-ecologica", caja);
-  const cuenta = (figs: readonly FiguraVerde[], sinForma: number) => ({
+  // ───────── Los parques, la estructura ecológica y el agua ─────────
+  const parques = figurasDe(await leerCapa(capaDe("parques")), (p) => propiedadesVerde("parques", p), caja);
+  const estructura = figurasDe(await leerCapa(capaDe("estructura-ecologica")), (p) => propiedadesVerde("estructura-ecologica", p), caja);
+  const crudosAgua = await leerCapa(capaDe("cuerpos-de-agua"));
+  const agua = figurasDe(crudosAgua, (p) => propiedadesVerde("cuerpos-de-agua", p), caja);
+  const porCodigoTipo: Record<string, number> = {};
+  for (const f of crudosAgua) {
+    const v = f.properties?.TIPO;
+    const k = v === undefined || v === null ? "sin dato" : String(v);
+    porCodigoTipo[k] = (porCodigoTipo[k] ?? 0) + 1;
+  }
+  const cuenta = (figs: readonly FiguraVerde<PropiedadesVerde>[], sinForma: number) => ({
     total: figs.length + sinForma,
     sin_forma: sinForma,
     con_nombre: figs.filter((f) => f.propiedades.n !== undefined).length,
     con_tipo: figs.filter((f) => f.propiedades.t !== undefined).length,
   });
-  log(`parques: ${miles(parques.figuras.length)}; estructura ecológica: ${miles(estructura.figuras.length)}`);
+  log(`parques: ${miles(parques.figuras.length)}; estructura ecológica: ${miles(estructura.figuras.length)}; agua: ${miles(agua.figuras.length)}`);
 
   // ───────── Las teselas, nivel por nivel ─────────
   const teselas: TeselaParaArchivo[] = [];
@@ -240,8 +280,9 @@ export async function armarVerde(capaDe: (id: string) => CapaBajada, log: (t: st
       }
     const parquesPorTesela = nivelPoligonos ? poligonosPorTesela(parques.figuras, z, nivelPoligonos.tolerancia) : new Map<number, ElementoDeTesela[]>();
     const estructuraPorTesela = nivelPoligonos ? poligonosPorTesela(estructura.figuras, z, nivelPoligonos.tolerancia) : new Map<number, ElementoDeTesela[]>();
-    const claves = new Set([...arbolesPorTesela.keys(), ...parquesPorTesela.keys(), ...estructuraPorTesela.keys()]);
-    const nivel: NivelVerde = { z, arboles: 0, parques: 0, estructura: 0, teselas: 0, bytes: 0, tesela_mayor_kb: 0 };
+    const aguaPorTesela = nivelPoligonos ? poligonosPorTesela(agua.figuras, z, nivelPoligonos.tolerancia) : new Map<number, ElementoDeTesela[]>();
+    const claves = new Set([...arbolesPorTesela.keys(), ...parquesPorTesela.keys(), ...estructuraPorTesela.keys(), ...aguaPorTesela.keys()]);
+    const nivel: NivelVerde = { z, arboles: 0, parques: 0, estructura: 0, agua: 0, teselas: 0, bytes: 0, tesela_mayor_kb: 0 };
     let mayor = 0;
     for (const k of claves) {
       const tx = Math.floor(k / lado);
@@ -262,6 +303,7 @@ export async function armarVerde(capaDe: (id: string) => CapaBajada, log: (t: st
       }
       const capas: CapaDeTesela[] = [
         { nombre: CAPA_ESTRUCTURA, elementos: estructuraPorTesela.get(k) ?? [] },
+        { nombre: CAPA_AGUA, elementos: aguaPorTesela.get(k) ?? [] },
         { nombre: CAPA_PARQUES, elementos: parquesPorTesela.get(k) ?? [] },
         { nombre: CAPA_ARBOLES, elementos: arboles },
       ];
@@ -271,35 +313,41 @@ export async function armarVerde(capaDe: (id: string) => CapaBajada, log: (t: st
       nivel.arboles += arboles.length;
       nivel.parques += parquesPorTesela.get(k)?.length ?? 0;
       nivel.estructura += estructuraPorTesela.get(k)?.length ?? 0;
+      nivel.agua += aguaPorTesela.get(k)?.length ?? 0;
       nivel.teselas += 1;
       nivel.bytes += datos.length;
       mayor = Math.max(mayor, datos.length);
     }
     nivel.tesela_mayor_kb = Math.round(mayor / 1024);
     niveles.push(nivel);
-    log(`verde, nivel ${z}: ${miles(nivel.arboles)} árboles; ${miles(nivel.parques)} pedazos de parque y ${miles(nivel.estructura)} de estructura ecológica; ${miles(nivel.teselas)} teselas, ${(nivel.bytes / 1e6).toFixed(1)} MB (la mayor, ${nivel.tesela_mayor_kb} KB)`);
+    log(`verde, nivel ${z}: ${miles(nivel.arboles)} árboles; ${miles(nivel.parques)} pedazos de parque, ${miles(nivel.estructura)} de estructura ecológica y ${miles(nivel.agua)} de agua; ${miles(nivel.teselas)} teselas, ${(nivel.bytes / 1e6).toFixed(1)} MB (la mayor, ${nivel.tesela_mayor_kb} KB)`);
   }
 
   const arbolado = capaDe("arbolado");
+  const fuentes = await fuentesDeCapas([arbolado, capaDe("parques"), capaDe("estructura-ecologica"), capaDe("cuerpos-de-agua")]);
   const minArboles = Math.min(...NIVELES_ARBOLES.map((n) => n.z));
   const maxArboles = Math.max(...NIVELES_ARBOLES.map((n) => n.z));
   const minPoligonos = Math.min(...NIVELES_POLIGONOS.map((n) => n.z));
   const maxPoligonos = Math.max(...NIVELES_POLIGONOS.map((n) => n.z));
   const metadatos = {
-    name: "Bogotá: lo verde",
+    name: "Bogotá: lo verde y el agua",
     description:
-      "Lo verde de Bogotá para el gemelo digital, en tres capas. arboles: cada árbol del censo del Jardín Botánico, con a = altura en metros (entera; ausente = sin dato); en los niveles 13 y 14 solo el más alto de cada cuadrito. parques: los parques del IDRD; estructura-ecologica: la estructura ecológica principal del POT; las dos con n = nombre y t = tipo según la fuente, si los trae.",
-    attribution: "Jardín Botánico de Bogotá (arbolado urbano), IDRD (parques) y Secretaría Distrital de Planeación (estructura ecológica principal), datos abiertos",
-    version: "1",
+      "Lo verde y el agua de Bogotá para el gemelo digital, en cuatro capas. arboles: cada árbol del censo del Jardín Botánico, con a = altura en metros (entera; ausente = sin dato); en los niveles 13 y 14 solo el más alto de cada cuadrito. parques: los parques del IDRD; estructura-ecologica: la estructura ecológica principal del POT; las dos con n = nombre y t = tipo según la fuente, si los trae. agua: los cuerpos de agua del Acueducto, con n = nombre (sin t: la fuente da el tipo como un código sin su tabla de valores).",
+    attribution:
+      "Jardín Botánico de Bogotá (arbolado urbano), IDRD (parques), Secretaría Distrital de Planeación (estructura ecológica principal) y Empresa de Acueducto y Alcantarillado de Bogotá (cuerpos de agua), datos abiertos",
+    version: "1.1",
     type: "overlay",
     format: "pbf",
     generado: new Date().toISOString(),
     arboles: { fuente: "jbb-arbolado-urbano", publicado: arbolado.origen.publicado ?? arbolado.bajada.slice(0, 10), total: cuentaArboles.total },
     parques: { fuente: "idrd-parques", bajada: capaDe("parques").bajada.slice(0, 10), total: parques.figuras.length },
     estructura_ecologica: { fuente: "sdp-estructura-ecologica-principal", bajada: capaDe("estructura-ecologica").bajada.slice(0, 10), total: estructura.figuras.length },
+    agua: { fuente: "eaab-cuerpos-de-agua", bajada: capaDe("cuerpos-de-agua").bajada.slice(0, 10), total: agua.figuras.length },
+    fuentes,
     niveles,
     vector_layers: [
       { id: CAPA_ESTRUCTURA, description: "Estructura ecológica principal (POT)", minzoom: minPoligonos, maxzoom: maxPoligonos, fields: { n: "String", t: "String" } },
+      { id: CAPA_AGUA, description: "Cuerpos de agua del Acueducto", minzoom: minPoligonos, maxzoom: maxPoligonos, fields: { n: "String" } },
       { id: CAPA_PARQUES, description: "Parques del IDRD", minzoom: minPoligonos, maxzoom: maxPoligonos, fields: { n: "String", t: "String" } },
       { id: CAPA_ARBOLES, description: "Árboles del Jardín Botánico", minzoom: minArboles, maxzoom: maxArboles, fields: { a: "Number" } },
     ],
@@ -320,10 +368,12 @@ export async function armarVerde(capaDe: (id: string) => CapaBajada, log: (t: st
       arboles: cuentaArboles,
       parques: cuenta(parques.figuras, parques.sinForma),
       estructura: cuenta(estructura.figuras, estructura.sinForma),
+      agua: { ...cuenta(agua.figuras, agua.sinForma), por_codigo_tipo: porCodigoTipo },
       niveles,
       arboles_minzoom: minArboles,
       poligonos_minzoom: minPoligonos,
       caja: cajaFinal,
     },
+    fuentes,
   };
 }

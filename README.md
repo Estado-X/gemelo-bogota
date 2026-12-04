@@ -1,10 +1,10 @@
 # Gemelo de Bogotá
 
-**La ciudad, en datos, como es.** Toda Bogotá en 3D, abierta y liviana: cada construcción de Catastro; los colegios, la salud, la seguridad y las emergencias, la movilidad y la cultura con su nombre oficial y su dirección revisada; los árboles y los parques siempre a la vista. Y un conector para que los asistentes de IA le pregunten a la ciudad citando de dónde sale cada dato.
+**La ciudad, en datos, como es.** Toda Bogotá en 3D, abierta y liviana: cada construcción de Catastro, con el estrato de su manzana; los colegios, la salud, la seguridad y las emergencias, la movilidad y la cultura con su nombre oficial y su dirección revisada; el riesgo del POT y la Línea 1 del Metro para encender cuando quieras; los árboles, los parques y el agua siempre a la vista. Y un conector para que los asistentes de IA le pregunten a la ciudad citando de dónde sale cada dato.
 
 **[Míralo en la web](https://estado-x.github.io/gemelo-bogota/)**, sin instalar nada.
 
-Versión 1.0 · Bien público digital propuesto · Datos abiertos de Bogotá · Licencia MIT · Propuesta de Estado X para Croma · no es un producto de Croma.
+Versión 1.1 · Bien público digital propuesto · Datos abiertos de Bogotá · Licencia MIT · Propuesta de Estado X para Croma · no es un producto de Croma.
 
 ![Toda Bogotá en gris desde el Centro hacia Monserrate, con los lugares como puntos de color por bloque y el panel de bloques a la izquierda](docs/v1-inicio.jpg)
 
@@ -36,7 +36,7 @@ La visión completa está en [`docs/VISION.md`](docs/VISION.md), y el marco de l
 - **Honestidad con el dato.** Cada lugar dice de dónde viene, bajo qué licencia y de qué fecha es. Cada dirección dice si casó con una placa de Catastro, si no casó o si la fuente no la trae. Una copia fechada nunca se presenta como dato en vivo, y un bus con un reporte de más de cinco minutos no pasa por actual.
 - **Sin datos personales.** El gemelo es de la ciudad, no de la gente. Las fuentes que traen teléfonos o correos de contacto se bajan sin ellos.
 - **Para todas las personas.** Español claro, como hablaría un vecino, lista alternativa al mapa, teclado, tema claro y oscuro, y pantallas desde 400 px. La meta es WCAG 2.2 AA, como pide la Resolución 1519 de 2020 a los servicios digitales del Estado. Todavía no la hemos medido, así que no decimos que se cumple.
-- **Cuida tus datos.** Toda Bogotá cabe en tres archivos dentro del repositorio, y el visor los lee por pedazos, solo lo que se ve. No hace falta bajar la copia completa de la ciudad para verla.
+- **Cuida tus datos.** Toda Bogotá cabe en cuatro archivos dentro del repositorio, y el visor los lee por pedazos, solo lo que se ve. No hace falta bajar la copia completa de la ciudad para verla.
 - **Cuida la fuente.** Si la entidad publica el archivo completo, se pide ese archivo una vez; si no, por páginas y con pausas.
 
 ## Estándar de Bienes Públicos Digitales
@@ -70,7 +70,7 @@ npm install
 npm run visor      # toda Bogotá en 3D: abre la dirección que muestra la terminal
 ```
 
-El visor abre en el Centro, hacia Monserrate, con toda la ciudad en gris y los lugares encendidos como puntos de color, cada uno con el signo de su tipo. Los árboles, los parques y la estructura ecológica están siempre a la vista. En el panel de la izquierda apagas o enciendes cada bloque o cada tipo; al encender un bloque, también se pintan sus edificios. Toca un edificio o un punto y verás su ficha.
+El visor abre en el Centro, hacia Monserrate, con toda la ciudad en gris y los lugares encendidos como puntos de color, cada uno con el signo de su tipo. Los árboles, los parques, la estructura ecológica y el agua están siempre a la vista. En el panel de la izquierda apagas o enciendes cada bloque o cada tipo; al encender un bloque, también se pintan sus edificios. Más abajo, en «Capas de la ciudad», enciendes el estrato, el riesgo del POT y la Línea 1 del Metro. Toca un edificio o un punto y verás su ficha.
 
 ![La ficha de un colegio: altura, pisos, uso de Catastro y manzana de la construcción, lo que funciona ahí con su dirección revisada, y los lugares cercanos](docs/v1-ficha.jpg)
 
@@ -81,9 +81,21 @@ El visor abre en el Centro, hacia Monserrate, con toda la ciudad en gris y los l
 | Seguridad y emergencias | Estaciones de policía, CAI y estaciones de bomberos | 21 · 158 · 19 |
 | Movilidad | Estaciones troncales de TransMilenio y estaciones del metro | 152 · 16 |
 | Cultura | Equipamientos culturales | 11 |
-| Siempre a la vista | Árboles, parques y estructura ecológica | 1.472.670 · 5.311 · 4.553 |
+| Siempre a la vista | Árboles, parques, estructura ecológica y cuerpos de agua | 1.472.670 · 5.311 · 4.553 · 677 |
 
-Las IPS van sin dirección por ahora: el servicio que la publica responde con error. El detalle de cada cifra, y cómo casó cada dirección con las placas de Catastro, está en [`muestras/toda-bogota/LEEME.md`](muestras/toda-bogota/LEEME.md).
+Las IPS van sin dirección por ahora: el servicio que la publica responde con error.
+
+**Capas de la ciudad.** Debajo de los bloques, en el mismo panel, hay capas que abren apagadas y enciendes cuando las necesitas:
+
+| Capa | Qué muestra | Cifras |
+| --- | --- | --- |
+| Estrato | Cada construcción con el estrato socioeconómico de su manzana según Planeación, de 0 a 6. El 0 quiere decir sin estrato asignado | 2.360.463 construcciones con estrato (97,4 %), en 39.600 manzanas |
+| Riesgo del POT | Las cuatro amenazas del POT, cada una con su interruptor: inundación por desbordamiento, rompimiento de jarillón, movimiento en masa e incendio forestal. Pinta las zonas por categoría (baja, media y alta) y resalta las construcciones en amenaza alta | 229.249 construcciones en alguna amenaza alta: 570 por inundación, 198.428 por jarillón, 27.943 por movimiento en masa y 2.553 por incendio forestal |
+| Línea 1 del Metro | El trazado de la línea sobre la ciudad | — |
+
+Cuando el estrato o una amenaza pintan las construcciones, los bloques quedan solo como puntos, y la amenaza alta gana sobre el estrato. La ficha de cada construcción dice su estrato y en qué amenaza alta cae, con su fuente, y el enlace guarda las capas encendidas (`?capas=estrato,inundacion,metro`). La amenaza por encharcamiento no está: su fuente solo se publica como un archivo de 1,56 GB.
+
+El detalle de cada cifra, y cómo casó cada dirección con las placas de Catastro, está en [`muestras/toda-bogota/LEEME.md`](muestras/toda-bogota/LEEME.md).
 
 **Pregúntale a Bogotá**, el conector para asistentes de IA, viene listo en [`.mcp.json`](.mcp.json): abre el repositorio en Claude Code y apruébalo. Para Claude en el escritorio, Codex, Gemini CLI, Cursor o VS Code, el paso a paso está en [`docs/OTRAS_IA.md`](docs/OTRAS_IA.md). Para arrancarlo a mano:
 
@@ -96,12 +108,13 @@ Antes de proponer un cambio: `npm run check` (tipos, catálogo y pruebas).
 ## Cómo funciona
 
 ```
-Datos abiertos de Bogotá (Catastro, IDECA, Jardín Botánico, IDRD, Secretarías, TransMilenio…)
+Datos abiertos de Bogotá (Catastro, IDECA, Jardín Botánico, IDRD, Planeación, Acueducto, Secretarías, TransMilenio…)
   └─ catalogo/fuentes/*.json        una ficha verificada por fuente, con su licencia y su frescura
        └─ npm run ciudad             la copia completa de la ciudad, una vez, fuera del repositorio
             └─ npm run ciudad-liviana  → muestras/toda-bogota/
-                  ├─ bogota.pmtiles       las 2.422.631 construcciones, con altura, uso y manzana
-                  ├─ verde.pmtiles        árboles, parques y estructura ecológica
+                  ├─ bogota.pmtiles       las 2.422.631 construcciones, con altura, uso, manzana, estrato y amenaza alta
+                  ├─ verde.pmtiles        árboles, parques, estructura ecológica y agua, siempre a la vista
+                  ├─ capas.pmtiles        las cuatro amenazas del POT y la Línea 1 del Metro, para encender
                   └─ equipamientos.json   los lugares por bloque, con su dirección revisada
                         ├─ visor/                  una pantalla             npm run visor
                         └─ mcp/servidor.ts         Pregúntale a Bogotá      npm run pregunta
@@ -119,7 +132,7 @@ Lo pesado se calcula una vez, en el computador que tiene la copia de la ciudad. 
 | `npm run catalogo` | Revisa el catálogo y reescribe [`docs/CATALOGO.md`](docs/CATALOGO.md) |
 | `npm run vigilar` | Pregunta, con una petición liviana, si cada fuente sigue respondiendo |
 | `npm run ciudad` | Baja la copia completa de la ciudad, unos gigas. Es tráfico a servidores públicos: pide permiso antes |
-| `npm run ciudad-liviana` | Rehace, desde esa copia y sin tráfico, los tres archivos de toda Bogotá |
+| `npm run ciudad-liviana` | Rehace, desde esa copia y sin tráfico, los cuatro archivos de toda Bogotá. Con `-- --solo-capas`, rehace solo `capas.pmtiles` |
 | `npm run relieve` | Pide el relieve de los cerros a los servicios del Distrito |
 
 | Herramienta del conector | Qué responde |
@@ -139,7 +152,7 @@ TypeScript estricto · Zod · MapLibre · PMTiles · Vite · Model Context Proto
 - **La dirección de las IPS,** cuando su servicio vuelva a responder.
 - **Los paraderos del SITP,** sin llenar el mapa de puntos.
 - **Medir la accesibilidad** con lector de pantalla, teclado y contraste, y arreglar lo que falle.
-- **Lo en vivo y el riesgo en el visor,** no solo en el conector.
+- **Lo en vivo en el visor** (buses y sensores), no solo en el conector.
 
 La hoja de ruta completa está en [`docs/HOJA_DE_RUTA.md`](docs/HOJA_DE_RUTA.md).
 
@@ -169,4 +182,4 @@ Los datos son de las entidades que los publican, cada uno con su licencia, tal c
 
 ---
 
-**In English.** Gemelo de Bogotá 1.0 is an open digital twin of Bogotá. The whole city ships inside the repository in 3D: every Catastro building with its height, use and city block; schools, health providers, police stations, CAI, fire stations, TransMilenio and metro stations and cultural venues with their official names and addresses checked against Catastro's address plates; and every street tree, park and protected green area, always visible. A one-screen viewer needs no account and no keys and runs in the browser at https://estado-x.github.io/gemelo-bogota/, and an MCP connector lets AI assistants query the city and cite their sources. It is a proposal from Estado X to Croma, built on Paradero's principles; it is not a Croma product. Proposed as a digital public good and offered at no cost to the City of Bogotá's agencies to adopt. MIT licensed.
+**In English.** Gemelo de Bogotá 1.1 is an open digital twin of Bogotá. The whole city ships inside the repository in 3D: every Catastro building with its height, use and city block; schools, health providers, police stations, CAI, fire stations, TransMilenio and metro stations and cultural venues with their official names and addresses checked against Catastro's address plates; and every street tree, park, protected green area and body of water, always visible. Layers you can switch on show the socioeconomic stratum of each city block, the four hazard zones of the land-use plan (POT: river flooding, levee failure, landslides and forest fires) with the buildings in high-hazard areas, and the route of Metro Line 1. A one-screen viewer needs no account and no keys and runs in the browser at https://estado-x.github.io/gemelo-bogota/, and an MCP connector lets AI assistants query the city and cite their sources. It is a proposal from Estado X to Croma, built on Paradero's principles; it is not a Croma product. Proposed as a digital public good and offered at no cost to the City of Bogotá's agencies to adopt. MIT licensed.

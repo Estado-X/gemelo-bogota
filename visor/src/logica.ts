@@ -1,11 +1,12 @@
 /**
  * La lógica del visor liviano en funciones puras, sin MapLibre ni DOM, para poder probarlas
  * (pruebas/visor.test.ts): los bloques y sus tipos, lo encendido y el enlace, las expresiones de los
- * filtros, los textos de la ficha y la agrupación de los lugares cercanos por manzana.
+ * filtros, los textos de la ficha, la agrupación de los lugares cercanos por manzana y las capas de la ciudad
+ * (estrato, amenazas del POT y metro, v1.1).
  *
  * El contrato de los datos está en `src/ciudad-liviana.ts`.
  */
-import { BIT_CATEGORIA, SUBTIPOS, type ArchivoEquipamientos, type ComoSePego, type Equipamiento, type IdCategoriaLiviana, type Subtipo } from "../../src/ciudad-liviana";
+import { BIT_AMENAZA, BIT_CATEGORIA, CAPA_AMENAZA, CAPA_CONSTRUCCIONES, CAPA_METRO, SUBTIPOS, type ArchivoEquipamientos, type IdAmenaza, type ComoSePego, type Equipamiento, type IdCategoriaLiviana, type Subtipo } from "../../src/ciudad-liviana";
 
 export interface Categoria {
   id: IdCategoriaLiviana;
@@ -436,22 +437,256 @@ export function revisarArchivo(datos: unknown): { archivo: ArchivoEquipamientos 
   return { archivo: d as unknown as ArchivoEquipamientos & { ejemplo?: string }, problema: null };
 }
 
-/** Una fuente de lo verde, como la trae `verde.pmtiles` en sus metadatos (`fuentes`). */
-export interface FuenteVerde {
-  capa: string;
+/**
+ * Una fuente de un archivo de teselas, como la traen sus metadatos (`fuentes`): la forma de
+ * `ArchivoEquipamientos.fuentes`. `capa` es opcional: si viene, une la fuente con su capa; si no, se une por el
+ * id de la ficha del catálogo.
+ */
+export interface FuenteDeArchivo {
+  capa?: string;
   id: string;
   nombre: string;
   bajada: string;
   licencia: string;
   url: string;
 }
+/** El nombre de la v1, para lo verde. */
+export type FuenteVerde = FuenteDeArchivo;
 
-/** Las fuentes que traen los metadatos de `verde.pmtiles`, si tienen la forma esperada; las demás se ignoran. */
-export function fuentesDeLoVerde(metadatos: Record<string, unknown> | null): FuenteVerde[] {
+/** Las fuentes que traen los metadatos de un archivo de teselas, si tienen la forma esperada; las demás se ignoran. */
+export function fuentesDelArchivo(metadatos: Record<string, unknown> | null | undefined): FuenteDeArchivo[] {
   const lista = metadatos?.["fuentes"];
   if (!Array.isArray(lista)) return [];
-  return lista.filter((f): f is FuenteVerde => {
+  return lista.filter((f): f is FuenteDeArchivo => {
     const x = f as Record<string, unknown>;
-    return typeof x === "object" && x !== null && ["capa", "id", "nombre", "bajada", "licencia", "url"].every((k) => typeof x[k] === "string");
+    return typeof x === "object" && x !== null && ["id", "nombre", "bajada", "licencia", "url"].every((k) => typeof x[k] === "string") && (x["capa"] === undefined || typeof x["capa"] === "string");
   });
+}
+
+/** Las fuentes de `verde.pmtiles` (con o sin `capa`). */
+export const fuentesDeLoVerde = fuentesDelArchivo;
+
+/** La fuente de una capa: la que trae su `capa` o, si ninguna la trae, la del id de su ficha del catálogo. */
+export function fuenteDeCapa(fuentes: readonly FuenteDeArchivo[], capa: string, idFicha: string): FuenteDeArchivo | undefined {
+  return fuentes.find((f) => f.capa === capa) ?? fuentes.find((f) => f.capa === undefined && f.id === idFicha);
+}
+
+// ───────────────────────────── Capas de la ciudad (v1.1) ─────────────────────────────
+
+export type IdCapa = "estrato" | IdAmenaza | "metro";
+
+export interface CapaDeLaCiudad {
+  id: IdCapa;
+  /** Su nombre en el panel. */
+  nombre: string;
+  /** La ficha del catálogo de donde sale: su nombre y su licencia, si el archivo no los trae. */
+  ficha: string;
+  /** Su capa dentro de `capas.pmtiles`, o null si sale de `bogota.pmtiles` (el estrato). */
+  capa: string | null;
+}
+
+/** Las cuatro amenazas del POT, en el orden del panel. */
+export const AMENAZAS: readonly IdAmenaza[] = ["inundacion", "jarillon", "movimiento", "incendio"];
+
+/** Cada amenaza: su nombre en el panel, cómo se dice en una frase («en amenaza alta de …») y su ficha. */
+const NOMBRES_DE_AMENAZA: Record<IdAmenaza, { nombre: string; frase: string; ficha: string }> = {
+  inundacion: { nombre: "Inundación por desbordamiento", frase: "inundación por desbordamiento", ficha: "pot-amenaza-inundacion-desbordamiento" },
+  jarillon: { nombre: "Rompimiento de jarillón", frase: "inundación por rompimiento de jarillón", ficha: "pot-amenaza-inundacion-rompimiento-jarillon" },
+  movimiento: { nombre: "Movimiento en masa", frase: "movimiento en masa", ficha: "pot-amenaza-movimiento-masa-urbano" },
+  incendio: { nombre: "Incendio forestal", frase: "incendio forestal", ficha: "pot-amenaza-incendio-forestal-urbano" },
+};
+
+/** Las capas que se encienden en el panel, en su orden: el estrato, las cuatro amenazas y la Línea 1 del Metro. */
+export const CAPAS: readonly CapaDeLaCiudad[] = [
+  { id: "estrato", nombre: "Estrato", ficha: "sdp-estratificacion-manzana", capa: null },
+  ...AMENAZAS.map((id) => ({ id, nombre: NOMBRES_DE_AMENAZA[id].nombre, ficha: NOMBRES_DE_AMENAZA[id].ficha, capa: CAPA_AMENAZA[id] })),
+  { id: "metro", nombre: "Línea 1 del Metro", ficha: "metro-linea1-trazado", capa: CAPA_METRO },
+];
+export const TODAS_LAS_CAPAS: readonly IdCapa[] = CAPAS.map((c) => c.id);
+
+export function capaDeLaCiudad(id: IdCapa): CapaDeLaCiudad {
+  return CAPAS.find((c) => c.id === id)!;
+}
+
+export function esCapa(texto: string): texto is IdCapa {
+  return (TODAS_LAS_CAPAS as readonly string[]).includes(texto);
+}
+
+export function esAmenaza(id: IdCapa): id is IdAmenaza {
+  return (AMENAZAS as readonly string[]).includes(id);
+}
+
+/** Las capas encendidas, en el orden del panel y sin repetir. */
+export function ordenarCapas(capas: readonly IdCapa[]): IdCapa[] {
+  return TODAS_LAS_CAPAS.filter((c) => capas.includes(c));
+}
+
+export function alternarCapa(id: IdCapa, encendidas: readonly IdCapa[]): IdCapa[] {
+  return ordenarCapas(encendidas.includes(id) ? encendidas.filter((c) => c !== id) : [...encendidas, id]);
+}
+
+/** Las amenazas encendidas, en el orden del panel. */
+export function amenazasEncendidas(capas: readonly IdCapa[]): IdAmenaza[] {
+  return AMENAZAS.filter((a) => capas.includes(a));
+}
+
+/**
+ * Las capas que trae el enlace (`capas=estrato,inundacion,metro`). Sin `capas`, todas apagadas: así abre el
+ * visor. Lo que no es una capa se ignora.
+ */
+export function capasDelEnlace(busqueda: string): IdCapa[] {
+  const capas = new URLSearchParams(busqueda).get("capas");
+  if (!capas) return [];
+  return ordenarCapas(capas.split(",").map((c) => c.trim()).filter(esCapa));
+}
+
+/** El enlace con las capas encendidas; sin ninguna, el enlace no lleva `capas`. */
+export function enlaceConCapas(url: string, capas: readonly IdCapa[]): string {
+  const u = new URL(url);
+  const lista = ordenarCapas(capas);
+  if (lista.length === 0) u.searchParams.delete("capas");
+  else u.searchParams.set("capas", lista.join(","));
+  return u.toString().replace(/%2C/g, ",");
+}
+
+// ── Qué traen los archivos ──
+
+/** Qué capas se pueden encender con los archivos que hay. Lo que falta se muestra como no disponible. */
+export interface Disponibles {
+  /** `bogota.pmtiles` trae `s`. */
+  estrato: boolean;
+  /** `bogota.pmtiles` trae `x`: se pueden resaltar las construcciones en amenaza alta. */
+  amenazaPorConstruccion: boolean;
+  /** `capas.pmtiles` trae las zonas de cada amenaza. */
+  zonas: Record<IdAmenaza, boolean>;
+  /** `capas.pmtiles` trae el trazado del metro. */
+  metro: boolean;
+}
+
+/** Nada disponible: así queda mientras abre el mapa o si no abre. */
+export const NADA_DISPONIBLE: Disponibles = { estrato: false, amenazaPorConstruccion: false, zonas: { inundacion: false, jarillon: false, movimiento: false, incendio: false }, metro: false };
+
+/** Las capas que declara un archivo en `vector_layers`, o null si los metadatos no las dicen. */
+function capasDeclaradas(metadatos: Record<string, unknown> | null | undefined): Record<string, unknown>[] | null {
+  const capas = metadatos?.["vector_layers"];
+  if (!Array.isArray(capas)) return null;
+  return capas.filter((c): c is Record<string, unknown> => typeof c === "object" && c !== null);
+}
+
+/**
+ * Lo que se puede encender, leído de los metadatos:
+ *  - el estrato y el resaltado de amenaza alta, si `bogota.pmtiles` declara `s` y `x` en `vector_layers`
+ *    (sin la declaración no se puede saber sin leer todas las teselas, así que cuentan como no disponibles);
+ *  - las zonas y el metro, si está `capas.pmtiles` (con `vector_layers`, solo las capas que declara).
+ */
+export function capasDisponibles(metadatosCiudad: Record<string, unknown> | null | undefined, metadatosCapas: Record<string, unknown> | null | undefined, hayCapas: boolean): Disponibles {
+  const construcciones = capasDeclaradas(metadatosCiudad)?.find((c) => c["id"] === CAPA_CONSTRUCCIONES);
+  const campos = typeof construcciones?.["fields"] === "object" && construcciones["fields"] !== null ? (construcciones["fields"] as Record<string, unknown>) : {};
+  const declaradas = hayCapas ? capasDeclaradas(metadatosCapas) : null;
+  const esta = (capa: string) => hayCapas && (declaradas === null || declaradas.some((c) => c["id"] === capa));
+  return {
+    estrato: "s" in campos,
+    amenazaPorConstruccion: "x" in campos,
+    zonas: Object.fromEntries(AMENAZAS.map((a) => [a, esta(CAPA_AMENAZA[a])])) as Record<IdAmenaza, boolean>,
+    metro: esta(CAPA_METRO),
+  };
+}
+
+/** ¿Se puede encender esta capa? A una amenaza le basta con su zona o con el resaltado por construcción. */
+export function capaDisponible(id: IdCapa, d: Disponibles): boolean {
+  if (id === "estrato") return d.estrato;
+  if (id === "metro") return d.metro;
+  return d.zonas[id] || d.amenazaPorConstruccion;
+}
+
+// ── Cómo se pintan ──
+
+/** Los estratos de la leyenda: 0 (sin estrato asignado) y del 1 al 6. */
+export const ESTRATOS = [0, 1, 2, 3, 4, 5, 6] as const;
+
+/** La suma de bits (`BIT_AMENAZA`) de unas amenazas. */
+export function bitsDeAmenazas(ids: readonly IdAmenaza[]): number {
+  return [...new Set(ids)].reduce((s, a) => s + BIT_AMENAZA[a], 0);
+}
+
+/** Las amenazas altas de una construcción, leídas de su suma de bits `x`. */
+export function amenazasDe(x: unknown): IdAmenaza[] {
+  const n = typeof x === "number" && Number.isFinite(x) ? Math.trunc(x) : 0;
+  return AMENAZAS.filter((a) => Math.floor(n / BIT_AMENAZA[a]) % 2 === 1);
+}
+
+/**
+ * ¿Cae la construcción en amenaza alta de alguna de estas? Como con las categorías, el bit se lee con
+ * aritmética (`floor(x / bit) % 2 == 1`); sin `x`, cuenta como 0. Null si no hay ninguna amenaza.
+ */
+export function enAmenazaAlta(ids: readonly IdAmenaza[]): Expresion | null {
+  const lista = AMENAZAS.filter((a) => ids.includes(a));
+  if (lista.length === 0) return null;
+  const una = (a: IdAmenaza): Expresion => ["==", ["%", ["floor", ["/", ["coalesce", ["get", "x"], 0], BIT_AMENAZA[a]]], 2], 1];
+  return lista.length === 1 ? una(lista[0]!) : ["any", ...lista.map(una)];
+}
+
+/** Los colores ya resueltos (del tema que rige) con que se pintan las construcciones. */
+export interface ColoresDeConstrucciones {
+  gris: string;
+  seleccion: string;
+  /** Las construcciones en amenaza alta de lo encendido. */
+  amenaza: string;
+  /** Del estrato 0 al 6, en ese orden. */
+  estratos: readonly string[];
+}
+
+/**
+ * El color de las construcciones según las capas encendidas. Gana, en este orden:
+ *  1. la construcción elegida (su ficha está abierta);
+ *  2. la amenaza alta de una amenaza encendida (si `bogota.pmtiles` trae `x`);
+ *  3. el estrato, si está encendido (si trae `s`); la que no casó con la estratificación queda gris;
+ *  4. si no, el gris (y encima, en su propia capa, el color de los bloques encendidos).
+ */
+export function colorDeConstrucciones(capas: readonly IdCapa[], d: Disponibles, colores: ColoresDeConstrucciones): Expresion {
+  const casos: unknown[] = [["boolean", ["feature-state", "elegido"], false], colores.seleccion];
+  const amenaza = d.amenazaPorConstruccion ? enAmenazaAlta(amenazasEncendidas(capas)) : null;
+  if (amenaza) casos.push(amenaza, colores.amenaza);
+  const base: unknown =
+    d.estrato && capas.includes("estrato") ? ["match", ["number", ["coalesce", ["get", "s"], -1], -1], ...ESTRATOS.flatMap((s) => [s, colores.estratos[s]]), colores.gris] : colores.gris;
+  return ["case", ...casos, base];
+}
+
+/**
+ * ¿Pintan las capas las construcciones? Si sí, los bloques encendidos dejan de pintar sus edificios (sus lugares
+ * siguen como puntos): una sola cosa pinta la ciudad a la vez, para que la leyenda se lea sin dudas.
+ */
+export function pintanLasCapas(capas: readonly IdCapa[], d: Disponibles): boolean {
+  return (d.estrato && capas.includes("estrato")) || (d.amenazaPorConstruccion && amenazasEncendidas(capas).length > 0);
+}
+
+/** El color de una zona de amenaza por su categoría `g` (1 baja, 2 media, 3 alta). */
+export function colorDeZona(colores: readonly [string, string, string]): Expresion {
+  return ["match", ["number", ["coalesce", ["get", "g"], 0], 0], 1, colores[0], 2, colores[1], 3, colores[2], "rgba(0, 0, 0, 0)"];
+}
+
+// ── En la ficha ──
+
+/** Lo que dice la ficha después de «Estrato:»; null si la construcción no lo trae. */
+export function textoDeEstrato(s: unknown): string | null {
+  if (typeof s !== "number" || !Number.isInteger(s) || s < 0 || s > 6) return null;
+  return s === 0 ? "0 (sin estrato asignado)" : String(s);
+}
+
+/** Cómo se dice una amenaza en una frase: «inundación por desbordamiento», «movimiento en masa»… */
+export function fraseDeAmenaza(id: IdAmenaza): string {
+  return NOMBRES_DE_AMENAZA[id].frase;
+}
+
+/** «inundación por desbordamiento y movimiento en masa»: las amenazas altas de `x`, en una frase; null si ninguna. */
+export function textoDeAmenazas(x: unknown): string | null {
+  const frases = amenazasDe(x).map((a) => NOMBRES_DE_AMENAZA[a].frase);
+  if (frases.length === 0) return null;
+  return frases.length === 1 ? frases[0]! : `${frases.slice(0, -1).join(", ")} y ${frases.at(-1)}`;
+}
+
+/** ¿Declara el archivo esta capa en `vector_layers`? Null si los metadatos no lo dicen. */
+export function declaraCapa(metadatos: Record<string, unknown> | null | undefined, capa: string): boolean | null {
+  const capas = capasDeclaradas(metadatos);
+  return capas === null ? null : capas.some((c) => c["id"] === capa);
 }

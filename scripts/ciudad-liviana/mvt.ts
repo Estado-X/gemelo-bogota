@@ -1,8 +1,8 @@
 /**
  * Teselas vectoriales (Mapbox Vector Tile 2.1) para la ciudad liviana: cortar, simplificar y escribir.
  *
- * Es pequeño a propósito: polígonos y puntos, con propiedades enteras o de texto, que es todo lo que llevan
- * `bogota.pmtiles` y `verde.pmtiles`.
+ * Es pequeño a propósito: polígonos, líneas y puntos, con propiedades enteras o de texto, que es todo lo que
+ * llevan `bogota.pmtiles`, `verde.pmtiles` y `capas.pmtiles`.
  * Las coordenadas entran en Mercator del mundo, de 0 a 1 (x hacia el este, y hacia el sur), y salen en
  * unidades de la tesela (de 0 a `extension`), con un margen alrededor para que los bordes no se vean.
  * La especificación: https://github.com/mapbox/vector-tile-spec/tree/master/2.1
@@ -200,6 +200,120 @@ export function cortarPoligonos(poligonos: readonly Poligono[], z: number, tx: n
   return salida;
 }
 
+/** Una línea como lista plana [x0, y0, x1, y1, …], abierta. */
+export type Linea = number[];
+
+/** Douglas-Peucker sobre una línea abierta: guarda los extremos y quita los puntos que se desvían menos de `tolerancia`. */
+export function simplificarLinea(a: Linea, tolerancia: number): Linea {
+  const n = a.length / 2;
+  if (n <= 2 || tolerancia <= 0) return a;
+  const guardar = new Uint8Array(n);
+  guardar[0] = 1;
+  guardar[n - 1] = 1;
+  const t2 = tolerancia * tolerancia;
+  const pila: [number, number][] = [[0, n - 1]];
+  while (pila.length > 0) {
+    const [i0, i1] = pila.pop()!;
+    const x0 = a[2 * i0]!;
+    const y0 = a[2 * i0 + 1]!;
+    const dx = a[2 * i1]! - x0;
+    const dy = a[2 * i1 + 1]! - y0;
+    const l2 = dx * dx + dy * dy;
+    let mejor = -1;
+    let dMax = t2;
+    for (let i = i0 + 1; i < i1; i++) {
+      const px = a[2 * i]! - x0;
+      const py = a[2 * i + 1]! - y0;
+      const t = l2 > 0 ? Math.max(0, Math.min(1, (px * dx + py * dy) / l2)) : 0;
+      const d = (px - t * dx) ** 2 + (py - t * dy) ** 2;
+      if (d > dMax) {
+        dMax = d;
+        mejor = i;
+      }
+    }
+    if (mejor >= 0) {
+      guardar[mejor] = 1;
+      pila.push([i0, mejor], [mejor, i1]);
+    }
+  }
+  const salida: number[] = [];
+  for (let i = 0; i < n; i++) if (guardar[i]) salida.push(a[2 * i]!, a[2 * i + 1]!);
+  return salida;
+}
+
+/**
+ * Recorta una línea contra el cuadrado [min, max] (Liang-Barsky, tramo por tramo). Una línea que sale y vuelve a
+ * entrar queda en varios pedazos.
+ */
+export function recortarLinea(a: Linea, min: number, max: number): Linea[] {
+  const pedazos: Linea[] = [];
+  let actual: number[] | null = null;
+  for (let i = 0; i + 3 < a.length; i += 2) {
+    const x0 = a[i]!;
+    const y0 = a[i + 1]!;
+    const dx = a[i + 2]! - x0;
+    const dy = a[i + 3]! - y0;
+    let t0 = 0;
+    let t1 = 1;
+    let visible = true;
+    for (const [p, q] of [
+      [-dx, x0 - min],
+      [dx, max - x0],
+      [-dy, y0 - min],
+      [dy, max - y0],
+    ] as const) {
+      if (p === 0) {
+        if (q < 0) visible = false;
+        continue;
+      }
+      const r = q / p;
+      if (p < 0) t0 = Math.max(t0, r);
+      else t1 = Math.min(t1, r);
+    }
+    if (!visible || t0 > t1) {
+      if (actual) pedazos.push(actual);
+      actual = null;
+      continue;
+    }
+    if (!actual || t0 > 0) {
+      if (actual) pedazos.push(actual);
+      actual = [x0 + t0 * dx, y0 + t0 * dy];
+    }
+    actual.push(x0 + t1 * dx, y0 + t1 * dy);
+    if (t1 < 1) {
+      pedazos.push(actual);
+      actual = null;
+    }
+  }
+  if (actual) pedazos.push(actual);
+  return pedazos;
+}
+
+/** Como `cortarPoligonos`, para líneas: transforma, recorta, simplifica y redondea. Quedan los pedazos de dos puntos o más. */
+export function cortarLineas(lineas: readonly Linea[], z: number, tx: number, ty: number, o: Omit<OpcionesDeCorte, "nuncaQuitar">): Linea[] {
+  const escala = 2 ** z * o.extension;
+  const salida: Linea[] = [];
+  for (const mundo of lineas) {
+    const local: number[] = new Array(mundo.length);
+    for (let i = 0; i < mundo.length; i += 2) {
+      local[i] = mundo[i]! * escala - tx * o.extension;
+      local[i + 1] = mundo[i + 1]! * escala - ty * o.extension;
+    }
+    for (const pedazo of recortarLinea(local, -o.margen, o.extension + o.margen)) {
+      const r: number[] = [];
+      const s = simplificarLinea(pedazo, o.tolerancia);
+      for (let i = 0; i < s.length; i += 2) {
+        const x = Math.round(s[i]!);
+        const y = Math.round(s[i + 1]!);
+        if (r.length >= 2 && r[r.length - 2] === x && r[r.length - 1] === y) continue;
+        r.push(x, y);
+      }
+      if (r.length >= 4) salida.push(r);
+    }
+  }
+  return salida;
+}
+
 function invertirAnillo(a: Anillo): Anillo {
   const salida: number[] = new Array(a.length);
   const n = a.length / 2;
@@ -253,12 +367,14 @@ export type ValorDeTesela = number | string;
 
 /**
  * Un elemento listo para la tesela, en unidades de la tesela, con sus propiedades (las que valen `undefined`
- * no se escriben). Lleva polígonos (una construcción, un parque) o puntos (un árbol): uno de los dos.
+ * no se escriben). Lleva polígonos (una construcción, un parque), líneas (el metro) o puntos (un árbol): uno de los tres.
  */
 export type ElementoDeTesela =
-  | { poligonos: Poligono[]; puntos?: undefined; propiedades: Readonly<Record<string, ValorDeTesela | undefined>> }
+  | { poligonos: Poligono[]; puntos?: undefined; lineas?: undefined; propiedades: Readonly<Record<string, ValorDeTesela | undefined>> }
   /** Los puntos como lista plana [x0, y0, x1, y1, …] de enteros; más de uno es un multipunto. */
-  | { puntos: number[]; poligonos?: undefined; propiedades: Readonly<Record<string, ValorDeTesela | undefined>> };
+  | { puntos: number[]; poligonos?: undefined; lineas?: undefined; propiedades: Readonly<Record<string, ValorDeTesela | undefined>> }
+  /** Las líneas en unidades enteras de la tesela; más de una es una multilínea. */
+  | { lineas: Linea[]; poligonos?: undefined; puntos?: undefined; propiedades: Readonly<Record<string, ValorDeTesela | undefined>> };
 
 /** Una capa de la tesela: su nombre (`source-layer` en MapLibre) y sus elementos. */
 export interface CapaDeTesela {
@@ -282,6 +398,23 @@ function geometria(el: ElementoDeTesela): number[] {
       geo.push(zigzag(x - cx), zigzag(y - cy));
       cx = x;
       cy = y;
+    }
+    return geo;
+  }
+  if (el.lineas) {
+    for (const linea of el.lineas) {
+      const n = linea.length / 2;
+      if (n < 2) continue;
+      if (!linea.every(Number.isInteger)) throw new Error("Las líneas van en unidades enteras de la tesela.");
+      geo.push(comando(1, 1), zigzag(linea[0]! - cx), zigzag(linea[1]! - cy));
+      cx = linea[0]!;
+      cy = linea[1]!;
+      geo.push(comando(2, n - 1));
+      for (let i = 1; i < n; i++) {
+        geo.push(zigzag(linea[2 * i]! - cx), zigzag(linea[2 * i + 1]! - cy));
+        cx = linea[2 * i]!;
+        cy = linea[2 * i + 1]!;
+      }
     }
     return geo;
   }
@@ -343,7 +476,7 @@ function escribirCapa(capa: CapaDeTesela, extension: number): Uint8Array {
       f.bytes(t.vista());
     }
     f.campo(3, 0);
-    f.varint(el.puntos ? 1 : 3); // POINT o POLYGON
+    f.varint(el.puntos ? 1 : el.lineas ? 2 : 3); // POINT, LINESTRING o POLYGON
     const g = new Bytes();
     for (const c of geo) g.varint(c);
     f.campo(4, 2);

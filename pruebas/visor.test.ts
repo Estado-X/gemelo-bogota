@@ -1,10 +1,31 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import { BIT_CATEGORIA, type Equipamiento } from "../src/ciudad-liviana";
+import { BIT_AMENAZA, BIT_CATEGORIA, CAPA_AMENAZA, CAPA_METRO, type Equipamiento } from "../src/ciudad-liviana";
 import { CATEGORIAS_EQUIPAMIENTO, GRUPOS_DE_USO } from "../src/edificios";
 import {
+  AMENAZAS,
+  CAPAS,
   CATEGORIAS,
+  ESTRATOS,
+  NADA_DISPONIBLE,
+  alternarCapa,
+  amenazasDe,
+  bitsDeAmenazas,
+  capaDisponible,
+  capasDelEnlace,
+  capasDisponibles,
+  colorDeConstrucciones,
+  colorDeZona,
+  declaraCapa,
+  enAmenazaAlta,
+  enlaceConCapas,
+  fuenteDeCapa,
+  fuentesDelArchivo,
+  pintanLasCapas,
+  textoDeAmenazas,
+  textoDeEstrato,
+  type Disponibles,
   NOMBRES_DE_USO,
   TODOS_LOS_TIPOS,
   alternarBloque,
@@ -38,7 +59,7 @@ import { marcaPara } from "../visor/src/signos";
 
 /**
  * Evalúa a mano el pedazo de expresiones de MapLibre que usa el visor liviano (get, coalesce, /, floor,
- * %, ==, all, in, literal), para comprobar que el filtro enciende justo las construcciones que debe.
+ * %, ==, all, any, in, literal, case, match, number, boolean y feature-state, que se lee de `estado:<clave>`), para comprobar que el filtro enciende justo las construcciones que debe.
  */
 function evaluar(expr: unknown, props: Record<string, unknown>): unknown {
   if (!Array.isArray(expr)) return expr;
@@ -59,6 +80,23 @@ function evaluar(expr: unknown, props: Record<string, unknown>): unknown {
       return v(0) === v(1);
     case "all":
       return args.every((_, i) => v(i) === true);
+    case "any":
+      return args.some((_, i) => v(i) === true);
+    case "case": {
+      for (let i = 0; i + 1 < args.length; i += 2) if (v(i) === true) return v(i + 1);
+      return v(args.length - 1);
+    }
+    case "match": {
+      const valor = v(0);
+      for (let i = 1; i + 1 < args.length - 1; i += 2) if (args[i] === valor) return v(i + 1);
+      return v(args.length - 1);
+    }
+    case "number":
+      return typeof v(0) === "number" ? v(0) : v(1);
+    case "boolean":
+      return typeof v(0) === "boolean" ? v(0) : v(1);
+    case "feature-state":
+      return props[`estado:${String(args[0])}`] ?? null;
     case "in":
       return (v(1) as unknown[]).includes(v(0));
     case "literal":
@@ -375,4 +413,131 @@ test("la ficha de una construcción con lugares: sus bloques siempre, los encend
       ["seguridad", []],
     ],
   );
+});
+
+// ───────────────────────────── Capas de la ciudad (v1.1) ─────────────────────────────
+
+const TODO_DISPONIBLE: Disponibles = { estrato: true, amenazaPorConstruccion: true, zonas: { inundacion: true, jarillon: true, movimiento: true, incendio: true }, metro: true };
+const COLORES = { gris: "gris", seleccion: "elegida", amenaza: "amenaza", estratos: ESTRATOS.map((s) => `estrato-${s}`) };
+
+test("las capas de la ciudad son el estrato, las cuatro amenazas del contrato y el metro", () => {
+  assert.deepEqual(CAPAS.map((c) => c.id), ["estrato", "inundacion", "jarillon", "movimiento", "incendio", "metro"]);
+  assert.deepEqual([...AMENAZAS].sort(), Object.keys(BIT_AMENAZA).sort());
+  for (const a of AMENAZAS) assert.equal(CAPAS.find((c) => c.id === a)!.capa, CAPA_AMENAZA[a]);
+  assert.equal(CAPAS.find((c) => c.id === "metro")!.capa, CAPA_METRO);
+});
+
+test("las capas viajan en el enlace y abren apagadas", () => {
+  assert.deepEqual(capasDelEnlace(""), []);
+  assert.deepEqual(capasDelEnlace("?ver=salud"), []);
+  assert.deepEqual(capasDelEnlace("?capas=metro,estrato,otra,inundacion"), ["estrato", "inundacion", "metro"]);
+  const base = "http://127.0.0.1:8862/?ver=salud";
+  assert.equal(enlaceConCapas(base, []), base);
+  assert.equal(enlaceConCapas(`${base}&capas=metro`, []), base);
+  assert.equal(enlaceConCapas(base, ["metro", "estrato", "incendio"]), `${base}&capas=estrato,incendio,metro`);
+  // Ida y vuelta, y junto con los bloques.
+  const capas = alternarCapa("jarillon", alternarCapa("estrato", []));
+  assert.deepEqual(capas, ["estrato", "jarillon"]);
+  const enlace = enlaceConCapas(enlaceConFiltros(base, ["ips"]), capas);
+  assert.deepEqual(capasDelEnlace(new URL(enlace).search), capas);
+  assert.deepEqual(filtrosDelEnlace(new URL(enlace).search), ["ips"]);
+  assert.deepEqual(alternarCapa("estrato", capas), ["jarillon"]);
+});
+
+test("qué se puede encender sale de los metadatos: sin s, x ni capas.pmtiles, no disponible", () => {
+  const ciudadV1 = { vector_layers: [{ id: "construcciones", fields: { a: "Number", c: "Number", m: "String" } }] };
+  const ciudadV11 = { vector_layers: [{ id: "construcciones", fields: { a: "Number", s: "Number", x: "Number" } }] };
+  assert.deepEqual(capasDisponibles(ciudadV1, null, false), NADA_DISPONIBLE);
+  assert.deepEqual(capasDisponibles(null, null, false), NADA_DISPONIBLE);
+  const todo = capasDisponibles(ciudadV11, {}, true);
+  assert.deepEqual(todo, TODO_DISPONIBLE);
+  // Con vector_layers en capas.pmtiles, solo las capas que declara.
+  const parcial = capasDisponibles(ciudadV1, { vector_layers: [{ id: CAPA_AMENAZA.incendio }, { id: CAPA_METRO }] }, true);
+  assert.deepEqual(parcial.zonas, { inundacion: false, jarillon: false, movimiento: false, incendio: true });
+  assert.equal(parcial.metro, true);
+  assert.equal(capaDisponible("incendio", parcial), true);
+  assert.equal(capaDisponible("inundacion", parcial), false);
+  assert.equal(capaDisponible("estrato", parcial), false);
+  // Sin capas.pmtiles pero con x: las amenazas se encienden igual (solo el resaltado de las construcciones).
+  const soloX = capasDisponibles(ciudadV11, null, false);
+  assert.equal(capaDisponible("movimiento", soloX), true);
+  assert.equal(capaDisponible("metro", soloX), false);
+});
+
+test("las amenazas altas se leen de los bits de x", () => {
+  assert.equal(bitsDeAmenazas(["inundacion", "incendio", "incendio"]), 9);
+  assert.deepEqual(amenazasDe(5), ["inundacion", "movimiento"]);
+  assert.deepEqual(amenazasDe(undefined), []);
+  assert.equal(enAmenazaAlta([]), null);
+  for (let x = 0; x < 16; x++) {
+    for (const pedidas of [["jarillon"], ["inundacion", "incendio"], [...AMENAZAS]] as const) {
+      const esperado = amenazasDe(x).some((a) => (pedidas as readonly string[]).includes(a));
+      assert.equal(evaluar(enAmenazaAlta(pedidas), { x }), esperado, `x=${x} ${pedidas.join(",")}`);
+    }
+  }
+  assert.equal(evaluar(enAmenazaAlta(["inundacion"]), {}), false);
+});
+
+test("qué pinta las construcciones: elegida, amenaza alta, estrato y gris, en ese orden", () => {
+  const color = (capas: Parameters<typeof colorDeConstrucciones>[0], props: Record<string, unknown>, d = TODO_DISPONIBLE) => evaluar(colorDeConstrucciones(capas, d, COLORES), props);
+  // Sin capas, todo gris salvo la elegida.
+  assert.equal(color([], { s: 3, x: 1 }), "gris");
+  assert.equal(color([], { "estado:elegido": true }), "elegida");
+  // El estrato, del 0 al 6; la que no casó queda gris.
+  assert.equal(color(["estrato"], { s: 0 }), "estrato-0");
+  assert.equal(color(["estrato"], { s: 6 }), "estrato-6");
+  assert.equal(color(["estrato"], {}), "gris");
+  // La amenaza alta gana sobre el estrato, pero solo la de las amenazas encendidas.
+  assert.equal(color(["estrato", "inundacion"], { s: 2, x: 1 }), "amenaza");
+  assert.equal(color(["estrato", "inundacion"], { s: 2, x: 4 }), "estrato-2");
+  // Y la elegida gana sobre todo.
+  assert.equal(color(["estrato", "inundacion"], { s: 2, x: 1, "estado:elegido": true }), "elegida");
+  // Sin s ni x en el archivo, nada cambia aunque estén encendidas.
+  assert.equal(color(["estrato", "inundacion"], { s: 2, x: 1 }, NADA_DISPONIBLE), "gris");
+});
+
+test("las capas que pintan construcciones apartan el color de los bloques; el metro y las zonas solas no", () => {
+  assert.equal(pintanLasCapas([], TODO_DISPONIBLE), false);
+  assert.equal(pintanLasCapas(["metro"], TODO_DISPONIBLE), false);
+  assert.equal(pintanLasCapas(["estrato"], TODO_DISPONIBLE), true);
+  assert.equal(pintanLasCapas(["incendio"], TODO_DISPONIBLE), true);
+  // Sin x, una amenaza solo pinta sus zonas en el suelo: los bloques siguen pintando sus edificios.
+  assert.equal(pintanLasCapas(["incendio"], { ...TODO_DISPONIBLE, amenazaPorConstruccion: false }), false);
+  assert.equal(pintanLasCapas(["estrato"], { ...TODO_DISPONIBLE, estrato: false }), false);
+});
+
+test("las zonas se pintan por su categoría g", () => {
+  const expr = colorDeZona(["baja", "media", "alta"]);
+  assert.equal(evaluar(expr, { g: 1 }), "baja");
+  assert.equal(evaluar(expr, { g: 3 }), "alta");
+  assert.equal(evaluar(expr, { g: 9 }), "rgba(0, 0, 0, 0)");
+});
+
+test("la ficha dice el estrato y las amenazas altas en palabras", () => {
+  assert.equal(textoDeEstrato(3), "3");
+  assert.equal(textoDeEstrato(0), "0 (sin estrato asignado)");
+  assert.equal(textoDeEstrato(undefined), null);
+  assert.equal(textoDeEstrato(7), null);
+  assert.equal(textoDeAmenazas(undefined), null);
+  assert.equal(textoDeAmenazas(0), null);
+  assert.equal(textoDeAmenazas(4), "movimiento en masa");
+  assert.equal(textoDeAmenazas(1 + 2 + 8), "inundación por desbordamiento, inundación por rompimiento de jarillón y incendio forestal");
+});
+
+test("las fuentes de un archivo, con o sin capa, y la de cada capa", () => {
+  const conCapa = { capa: "agua", id: "eaab-cuerpos-de-agua", nombre: "Cuerpos de agua", bajada: "2026-12-01", licencia: "CC BY 4.0", url: "https://x" };
+  const sinCapa = { id: "metro-linea1-trazado", nombre: "Trazado", bajada: "2026-12-01", licencia: "CC BY 4.0", url: "https://y" };
+  const lista = fuentesDelArchivo({ fuentes: [conCapa, sinCapa, { id: "incompleta" }, { ...sinCapa, capa: 3 }] });
+  assert.deepEqual(lista, [conCapa, sinCapa]);
+  assert.equal(fuenteDeCapa(lista, "agua", "otra"), conCapa);
+  assert.equal(fuenteDeCapa(lista, CAPA_METRO, "metro-linea1-trazado"), sinCapa);
+  assert.equal(fuenteDeCapa(lista, CAPA_AMENAZA.incendio, "pot-amenaza-incendio-forestal-urbano"), undefined);
+});
+
+test("si un archivo declara una capa se sabe por vector_layers; si no las declara, no se sabe", () => {
+  const verdeV11 = { vector_layers: [{ id: "parques" }, { id: "agua" }] };
+  assert.equal(declaraCapa(verdeV11, "agua"), true);
+  assert.equal(declaraCapa({ vector_layers: [{ id: "parques" }] }, "agua"), false);
+  assert.equal(declaraCapa({}, "agua"), null);
+  assert.equal(declaraCapa(null, "agua"), null);
 });

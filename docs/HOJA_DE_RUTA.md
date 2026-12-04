@@ -2,6 +2,16 @@
 
 El gemelo crece por los siete sistemas de [`MARCO.md`](MARCO.md). Antes de la versión 1.0 hubo versiones de prueba, entre noviembre y diciembre de 2026; de ellas quedaron el catálogo, lo en vivo y la forma de trabajar.
 
+## v1.1 · Estrato, riesgo, agua y metro (4 dic 2026)
+
+- **Cuatro archivos en vez de tres,** con el contrato en su versión 1.1 (`src/ciudad-liviana.ts`): `bogota.pmtiles` (81,0 MB), `verde.pmtiles` (18,1 MB), el nuevo `capas.pmtiles` (1,9 MB) y `equipamientos.json` (2,0 MB, sin cambios), en megabytes de 1.000.000 de bytes. Cada PMTiles trae sus fuentes en los metadatos.
+- **El estrato de cada construcción,** el de su manzana según Planeación (`sdp-estratificacion-manzana`). Lo traen 2.360.463 construcciones (97,4 %), en 39.600 manzanas: estrato 0, 31.478; estrato 1, 249.926; estrato 2, 991.093; estrato 3, 848.326; estrato 4, 145.379; estrato 5, 59.512; y estrato 6, 34.749. El 0 quiere decir sin estrato asignado.
+- **El riesgo del POT en el visor:** las cuatro amenazas (inundación por desbordamiento, rompimiento de jarillón, movimiento en masa e incendio forestal), con su categoría baja, media o alta, y las construcciones en amenaza alta resaltadas. Son 229.249 en alguna amenaza alta: 570 por inundación, 198.428 por jarillón, 27.943 por movimiento en masa y 2.553 por incendio forestal. La amenaza por encharcamiento no está: su fuente solo se publica como un archivo de 1,56 GB.
+- **El agua siempre a la vista:** los 677 cuerpos de agua del Acueducto (`eaab-cuerpos-de-agua`), junto con lo verde. Su tipo viene en un código sin tabla, así que no se muestra.
+- **El trazado de la Línea 1 del Metro** (`metro-linea1-trazado`).
+- **«Capas de la ciudad» en el panel,** todo apagado al abrir: Estrato (con su leyenda de 0 a 6), Riesgo del POT (un interruptor por amenaza) y Línea 1 del Metro. Si el estrato o una amenaza pintan las construcciones, los bloques quedan solo como puntos, y la amenaza alta gana sobre el estrato. La ficha de una construcción dice su estrato y en qué amenaza alta cae, y el enlace guarda las capas encendidas (`?capas=estrato,inundacion,metro`).
+- **112 pruebas:** 110 pasan y 2 se saltan. `npm run ciudad-liviana -- --solo-capas` rehace solo `capas.pmtiles`.
+
 ## v1.0 · Toda Bogotá, liviana y abierta (3 dic 2026)
 
 - **Toda Bogotá en 3D dentro del repositorio,** en tres archivos de `muestras/toda-bogota/` con su contrato en `src/ciudad-liviana.ts`: las 2.422.631 construcciones de Catastro con su altura, su uso y su manzana (`bogota.pmtiles`, 80,1 MB); los 1.472.670 árboles, los 5.311 parques y las 4.553 zonas de la estructura ecológica (`verde.pmtiles`, 16,5 MB); y 5.647 lugares con su nombre oficial, su construcción, su manzana y su dirección revisada contra las placas de Catastro (`equipamientos.json`).
@@ -20,7 +30,7 @@ El gemelo crece por los siete sistemas de [`MARCO.md`](MARCO.md). Antes de la ve
 
 ### Lo que el visor todavía no muestra
 
-- **El riesgo en el visor:** las amenazas del POT (movimiento en masa, inundación, incendio forestal) y la respuesta sísmica, con sus límites dichos.
+- **El resto del riesgo en el visor:** la amenaza por encharcamiento, cuando su fuente se pueda leer sin bajar un archivo de 1,56 GB, y la respuesta sísmica, con sus límites dichos. Las cuatro amenazas del POT ya están desde la v1.1.
 - **Lo en vivo en el visor:** los buses de TransMilenio y los sensores del IDIGER, que hoy solo están en el conector, con la misma regla de frescura y sin guardar nada.
 - **Distancias por las calles,** no en línea recta, para preguntar qué tan lejos queda de verdad un colegio, un centro de salud o un paradero.
 

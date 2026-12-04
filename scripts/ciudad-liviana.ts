@@ -1,18 +1,23 @@
 /**
- * La ciudad liviana (v1): toda Bogotá en 3D dentro del repositorio, en tres archivos (`src/ciudad-liviana.ts`).
+ * La ciudad liviana (v1.1): toda Bogotá en 3D dentro del repositorio, en cuatro archivos (`src/ciudad-liviana.ts`).
  *
  *  1. `muestras/toda-bogota/bogota.pmtiles`: las 2,4 millones de construcciones de Catastro, en teselas
- *     vectoriales de los niveles 11 a 15 (una capa, `construcciones`), con solo `a`, `c`, `u` y `e`.
- *  2. `muestras/toda-bogota/verde.pmtiles`: los árboles, los parques y la estructura ecológica
+ *     vectoriales de los niveles 11 a 15 (una capa, `construcciones`), con solo `a`, `c`, `u`, `e`, `m`, `s` y `x`.
+ *  2. `muestras/toda-bogota/verde.pmtiles`: los árboles, los parques, la estructura ecológica y el agua
  *     (`scripts/ciudad-liviana/verde.ts`).
- *  3. `muestras/toda-bogota/equipamientos.json`: salud, colegios, policía, CAI, bomberos, cultura y las
+ *  3. `muestras/toda-bogota/capas.pmtiles`: las cuatro amenazas del POT y la Línea 1 del Metro
+ *     (`scripts/ciudad-liviana/capas.ts`).
+ *  4. `muestras/toda-bogota/equipamientos.json`: salud, colegios, policía, CAI, bomberos, cultura y las
  *     estaciones de TransMilenio y del metro, con su nombre oficial, su tipo (`subtipo`), su construcción, su
  *     manzana y su dirección revisada contra las placas de Catastro.
  *
- *   npm run ciudad-liviana              arma los tres archivos con la copia de la ciudad y lo ya bajado
+ *   npm run ciudad-liviana              arma los cuatro archivos con la copia de la ciudad y lo ya bajado
  *   npm run ciudad-liviana -- --bajar   antes, baja las direcciones y las placas que falten (una sola vez)
  *   npm run ciudad-liviana -- --solo-teselas   solo el archivo de las construcciones
- *   npm run ciudad-liviana -- --solo-verde     solo el archivo de lo verde
+ *   npm run ciudad-liviana -- --solo-verde     solo el archivo de lo verde (se puede juntar con --solo-capas)
+ *   npm run ciudad-liviana -- --solo-capas     solo el archivo de las amenazas y el metro
+ *
+ * Con --solo-verde o --solo-capas se actualiza su parte de `resumen.json`; el LEEME se rehace con la corrida completa.
  *
  * Usa lo que ya hace el repositorio: el uso del lote sale de la tabla «Predios» (`src/edificios.ts`, como en
  * `npm run calcular`) y cada equipamiento se pega a la construcción que lo contiene o a la más cercana a 30 m
@@ -28,9 +33,11 @@ import { RAIZ } from "../src/datos";
 import { CARPETA_CIUDAD, cargarManifiestoCiudad, leerCapa, recorrerCapa } from "../src/ciudad/lectura";
 import type { CapaBajada } from "../src/ciudad/esquema";
 import {
+  ARCHIVO_CAPAS,
   ARCHIVO_EQUIPAMIENTOS,
   ARCHIVO_TESELAS,
   ARCHIVO_VERDE,
+  BIT_AMENAZA,
   BIT_CATEGORIA,
   CAPA_CONSTRUCCIONES,
   CARPETA_CIUDAD_LIVIANA,
@@ -65,10 +72,13 @@ import { revisarDirecciones, bajarDirecciones, PLACAS, type ResultadoDirecciones
 import { escribirLeeme } from "./ciudad-liviana/leeme";
 import { armarVerde, type ResumenVerde } from "./ciudad-liviana/verde";
 import { CAPAS_EQUIPAMIENTO } from "./ciudad-liviana/lugares";
+import { AMENAZAS, armarCapas, indicesDeAmenazaAlta, puntoEnHuella, type ResumenCapas } from "./ciudad-liviana/capas";
+import { fuenteDeCapa, fuentesDeCapas } from "./ciudad-liviana/fuentes";
 
 const BAJAR = process.argv.includes("--bajar");
 const SOLO_TESELAS = process.argv.includes("--solo-teselas");
 const SOLO_VERDE = process.argv.includes("--solo-verde");
+const SOLO_CAPAS = process.argv.includes("--solo-capas");
 const log = (texto: string) => console.log(`${new Date().toISOString().slice(11, 19)} ${texto}`);
 const miles = (n: number) => n.toLocaleString("es-CO");
 const CARPETA = join(RAIZ, CARPETA_CIUDAD_LIVIANA);
@@ -102,17 +112,47 @@ const capaDe = (id: string): CapaBajada => {
 await mkdir(CARPETA, { recursive: true });
 const mib = (bytes: number) => bytes / 1024 / 1024;
 
-// ───────── Lo verde: árboles, parques y estructura ecológica, en su propio archivo ─────────
+/** Con --solo-verde o --solo-capas: cambia solo esa parte de `resumen.json`, para que siga hablando de los archivos que hay. */
+async function actualizarResumen(partes: Record<string, unknown>): Promise<void> {
+  const ruta = join(CARPETA, "resumen.json");
+  let actual: Record<string, unknown> = {};
+  try {
+    actual = JSON.parse(await readFile(ruta, "utf8")) as Record<string, unknown>;
+  } catch {
+    // Sin resumen todavía: se empieza uno.
+  }
+  await writeFile(ruta, `${JSON.stringify({ ...actual, ...partes }, null, 2)}\n`);
+}
+
+// ───────── Lo verde: árboles, parques, estructura ecológica y agua, en su propio archivo ─────────
 let resumenVerde: ResumenVerde | null = null;
-if (!SOLO_TESELAS) {
-  log("lo verde: árboles, parques y estructura ecológica");
+const soloArchivosChicos = SOLO_VERDE || SOLO_CAPAS;
+if (!SOLO_TESELAS && (!soloArchivosChicos || SOLO_VERDE)) {
+  log("lo verde: árboles, parques, estructura ecológica y agua");
   const { archivo: verde, resumen } = await armarVerde(capaDe, log);
   if (mib(verde.length) > TOPE_TESELAS_MB) throw new Error(`${ARCHIVO_VERDE} pesa ${mib(verde.length).toFixed(1)} MiB: pasa el tope de ${TOPE_TESELAS_MB} MB. Aligera los árboles de los niveles bajos (NIVELES_ARBOLES).`);
   await writeFile(join(CARPETA, ARCHIVO_VERDE), verde);
   resumenVerde = resumen;
   log(`${ARCHIVO_VERDE}: ${mib(verde.length).toFixed(1)} MiB`);
 }
-if (SOLO_VERDE) process.exit(0);
+
+// ───────── Las amenazas del POT y el metro, en su propio archivo ─────────
+let resumenCapas: ResumenCapas | null = null;
+if (!SOLO_TESELAS && (!soloArchivosChicos || SOLO_CAPAS)) {
+  log("capas: las cuatro amenazas del POT y la Línea 1 del Metro");
+  const { archivo: capas, resumen } = await armarCapas(capaDe, log);
+  if (mib(capas.length) > TOPE_TESELAS_MB) throw new Error(`${ARCHIVO_CAPAS} pesa ${mib(capas.length).toFixed(1)} MiB: pasa el tope de ${TOPE_TESELAS_MB} MB.`);
+  await writeFile(join(CARPETA, ARCHIVO_CAPAS), capas);
+  resumenCapas = resumen;
+  log(`${ARCHIVO_CAPAS}: ${mib(capas.length).toFixed(1)} MiB`);
+}
+if (soloArchivosChicos) {
+  await actualizarResumen({
+    ...(resumenVerde ? { verde: { archivo: ARCHIVO_VERDE, ...resumenVerde } } : {}),
+    ...(resumenCapas ? { capas: { archivo: ARCHIVO_CAPAS, ...resumenCapas } } : {}),
+  });
+  process.exit(0);
+}
 
 // ───────── El uso de cada lote, de la tabla «Predios» de Catastro (como en npm run calcular) ─────────
 log("predios de Catastro: el uso principal de cada lote");
@@ -349,6 +389,73 @@ for (let b = 0; b < N; b++) {
 const manzanaDeConstruccion = (b: number): string | null => (MANZANA[b]! >= 0 ? codigosDeManzana[MANZANA[b]!]! : null);
 log(`manzanas: ${miles(N - revisionManzanaConstrucciones.ninguna)} construcciones con manzana (${JSON.stringify(revisionManzanaConstrucciones)}), en ${miles(codigosDeManzana.length)} manzanas`);
 
+// ───────── El estrato de cada construcción (`s`), por su manzana ─────────
+// La manzana de Planeación es el código de Catastro (9 dígitos) sin su 7.º carácter. Solo se traduce un código de
+// 9 dígitos: la capa de manzanas trae algunos raros («null», uno de 8) que no casarían bien.
+log("estrato: el de la manzana de cada construcción, según Planeación");
+const estratoPorManzana = new Map<string, number>();
+const revisionEstrato = { filas: 0, fuera_de_rango: 0, repetidas: 0 };
+for await (const f of recorrerCapa(capaDe("estratificacion"))) {
+  revisionEstrato.filas += 1;
+  const codigo = String(f.properties?.CODIGO_MANZANA ?? "").trim();
+  const e = numero(f.properties?.ESTRATO);
+  if (e === null || !Number.isInteger(e) || e < 0 || e > 6 || codigo.length !== 8) {
+    revisionEstrato.fuera_de_rango += 1;
+    continue;
+  }
+  if (estratoPorManzana.has(codigo)) revisionEstrato.repetidas += 1;
+  estratoPorManzana.set(codigo, e);
+}
+const ESTRATO = new Int8Array(N).fill(-1);
+const cuentaEstrato = { casaron: 0, no_casaron: 0, codigo_raro: 0, sin_manzana: 0, por_estrato: { "0": 0, "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0 } as Record<string, number> };
+{
+  const porCodigo = new Map<number, number>(); // índice de manzana → estrato (-1 = no casó, -2 = código raro)
+  for (let b = 0; b < N; b++) {
+    if (MANZANA[b]! < 0) {
+      cuentaEstrato.sin_manzana += 1;
+      continue;
+    }
+    let e = porCodigo.get(MANZANA[b]!);
+    if (e === undefined) {
+      const m = codigosDeManzana[MANZANA[b]!]!;
+      e = /^\d{9}$/.test(m) ? (estratoPorManzana.get(m.slice(0, 6) + m.slice(7)) ?? -1) : -2;
+      porCodigo.set(MANZANA[b]!, e);
+    }
+    if (e === -2) cuentaEstrato.codigo_raro += 1;
+    else if (e === -1) cuentaEstrato.no_casaron += 1;
+    else {
+      ESTRATO[b] = e;
+      cuentaEstrato.casaron += 1;
+      cuentaEstrato.por_estrato[String(e)]! += 1;
+    }
+  }
+}
+const manzanasConEstrato = new Set<number>();
+for (let b = 0; b < N; b++) if (ESTRATO[b]! >= 0) manzanasConEstrato.add(MANZANA[b]!);
+log(`estrato: ${miles(cuentaEstrato.casaron)} construcciones casaron (${JSON.stringify(cuentaEstrato.por_estrato)}), ${miles(cuentaEstrato.no_casaron)} con una manzana que no está en la tabla, ${miles(cuentaEstrato.codigo_raro)} con un código raro y ${miles(cuentaEstrato.sin_manzana)} sin manzana; ${miles(manzanasConEstrato.size)} manzanas con estrato; tabla: ${JSON.stringify(revisionEstrato)}`);
+
+// ───────── Las amenazas altas de cada construcción (`x`): un punto dentro de su huella ─────────
+log("amenazas: en cuáles de categoría alta cae cada construcción");
+const indicesAmenaza = await indicesDeAmenazaAlta(capaDe);
+const AMENAZA = new Uint8Array(N);
+const cuentaAmenaza = { alguna: 0, por_amenaza: Object.fromEntries(AMENAZAS.map((a) => [a.id, 0])) as Record<string, number> };
+for (let b = 0; b < N; b++) {
+  if (EDIFICIO[b + 1] === EDIFICIO[b]) continue;
+  const p = EDIFICIO[b]!;
+  const anillos: Float64Array[] = [];
+  for (let r = POLIGONO[p]!; r < POLIGONO[p + 1]!; r++) anillos.push(C.subarray(2 * ANILLO[r]!, 2 * ANILLO[r + 1]!));
+  if (anillos.length === 0 || anillos[0]!.length < 6) continue;
+  const [mx, my] = puntoEnHuella(anillos);
+  const [lon, lat] = deMercator(mx, my);
+  for (const a of indicesAmenaza)
+    if (a.indice.contiene(lon, lat)) {
+      AMENAZA[b]! |= a.bit;
+      cuentaAmenaza.por_amenaza[a.id]! += 1;
+    }
+  if (AMENAZA[b]! > 0) cuentaAmenaza.alguna += 1;
+}
+log(`amenazas: ${miles(cuentaAmenaza.alguna)} construcciones en alguna amenaza alta (${JSON.stringify(cuentaAmenaza.por_amenaza)})`);
+
 // ───────── Las teselas ─────────
 const columna = (x: number, z: number) => Math.min(2 ** z - 1, Math.max(0, Math.floor(x * 2 ** z)));
 function poligonosDe(b: number): Poligono[] {
@@ -392,7 +499,15 @@ for (const nivel of NIVELES) {
       if (poligonos.length === 0) continue;
       elementos.push({
         poligonos,
-        propiedades: { a: ALTURA[b]!, c: CATEGORIA[b]! > 0 ? CATEGORIA[b]! : undefined, u: USO[b]! >= 0 ? USO[b]! : undefined, e: conEquipo.has(b) ? idDe(b) : undefined, m: manzanaDeConstruccion(b) ?? undefined },
+        propiedades: {
+          a: ALTURA[b]!,
+          c: CATEGORIA[b]! > 0 ? CATEGORIA[b]! : undefined,
+          u: USO[b]! >= 0 ? USO[b]! : undefined,
+          e: conEquipo.has(b) ? idDe(b) : undefined,
+          m: manzanaDeConstruccion(b) ?? undefined,
+          s: ESTRATO[b]! >= 0 ? ESTRATO[b]! : undefined,
+          x: AMENAZA[b]! > 0 ? AMENAZA[b]! : undefined,
+        },
       });
     }
     if (elementos.length === 0) continue;
@@ -420,16 +535,27 @@ for (let b = 0; b < N; b++) {
 }
 const construcciones = capaDe("construcciones");
 const fechaConstrucciones = construcciones.origen.publicado ?? construcciones.bajada.slice(0, 10);
+// Lo que usa este archivo: Catastro (forma, altura, uso, manzana), el estrato, las amenazas y los lugares que dan `c` y `e`.
+const fuentesTeselas = await fuentesDeCapas([
+  construcciones,
+  capaDe("predios"),
+  capaDe("manzanas"),
+  capaDe("estratificacion"),
+  ...AMENAZAS.map((a) => capaDe(a.capa)),
+  ...CAPAS_EQUIPAMIENTO.map(({ capa }) => capaDe(capa)),
+]);
 const metadatos = {
   name: "Bogotá: todas las construcciones de Catastro",
-  description:
-    "Las construcciones de Bogotá en 3D para el gemelo digital. a: altura en metros (pisos × 3, mínimo 3); c: categorías de equipamiento en bits (1 salud, 2 educación, 4 seguridad y emergencias, 8 cultura, 16 movilidad); u: grupo de uso del lote según Catastro (índice en GRUPOS_DE_USO de src/edificios.ts); e: id de la construcción en equipamientos.json; m: código de la manzana catastral (sector y manzana), el mismo de equipamientos.json.",
-  attribution: "Catastro Bogotá (UAECD), datos abiertos: construcciones y predios",
-  version: "1",
+  description: `Las construcciones de Bogotá en 3D para el gemelo digital. a: altura en metros (pisos × 3, mínimo 3); c: categorías de equipamiento en bits (1 salud, 2 educación, 4 seguridad y emergencias, 8 cultura, 16 movilidad); u: grupo de uso del lote según Catastro (índice en GRUPOS_DE_USO de src/edificios.ts); e: id de la construcción en equipamientos.json; m: código de la manzana catastral (sector y manzana), el mismo de equipamientos.json; s: estrato de su manzana según Planeación (1 a 6; 0 = la manzana no tiene estrato asignado; ausente = no casó); x: amenazas del POT de categoría alta en las que cae un punto de su huella, en bits (${Object.entries(BIT_AMENAZA)
+    .map(([k, v]) => `${v} ${k}`)
+    .join(", ")}; ausente = ninguna).`,
+  attribution: "Catastro Bogotá (UAECD): construcciones, predios y manzanas; Secretaría Distrital de Planeación: estratificación y amenazas del POT; y las entidades de los lugares; datos abiertos",
+  version: "1.1",
   type: "overlay",
   format: "pbf",
   generado: new Date().toISOString(),
   construcciones: { fuente: "catastro-construccion", publicado: fechaConstrucciones, total: N },
+  fuentes: fuentesTeselas,
   niveles: porNivel,
   grupos_de_uso: GRUPOS_DE_USO.map((g) => g.id),
   vector_layers: [
@@ -438,7 +564,7 @@ const metadatos = {
       description: "Construcciones de Catastro",
       minzoom: NIVELES[0].z,
       maxzoom: NIVELES[NIVELES.length - 1]!.z,
-      fields: { a: "Number", c: "Number", u: "Number", e: "Number", m: "String" },
+      fields: { a: "Number", c: "Number", u: "Number", e: "Number", m: "String", s: "Number", x: "Number" },
     },
   ],
 };
@@ -508,13 +634,8 @@ const lista: Equipamiento[] = equipos.map((eq, k) => ({
   direccion_catastro: direcciones.porEquipo[k]!.catastro,
   revision: direcciones.porEquipo[k]!.revision,
 }));
-const fichaDe = async (id: string) => JSON.parse(await readFile(join(RAIZ, "catalogo", "fuentes", `${id}.json`), "utf8")) as { nombre: string; licencia: { nombre: string }; url_ficha?: string; url?: string };
 const fuentes: ArchivoEquipamientos["fuentes"] = [];
-for (const { capa, fuente } of CAPAS_EQUIPAMIENTO) {
-  const ficha = await fichaDe(fuente);
-  const c = capaDe(capa);
-  fuentes.push({ id: fuente, nombre: ficha.nombre, bajada: c.bajada.slice(0, 10), licencia: c.licencia, url: c.origen.url.split("/query")[0]! });
-}
+for (const { capa, fuente } of CAPAS_EQUIPAMIENTO) fuentes.push({ ...(await fuenteDeCapa(capaDe(capa))), id: fuente });
 fuentes.push(...direcciones.fuentes);
 const salida: ArchivoEquipamientos = { version: 2, generado: new Date().toISOString(), fuentes, equipamientos: lista };
 // Un equipamiento por línea: se lee igual como JSON y los cambios se ven por renglón.
@@ -533,10 +654,24 @@ const porCategoria = Object.fromEntries((Object.keys(BIT_CATEGORIA) as IdCategor
 const porSubtipo = Object.fromEntries(CAPAS_EQUIPAMIENTO.map(({ subtipo }) => [subtipo, contar(lista.filter((e) => e.subtipo === subtipo))]));
 const generado = salida.generado;
 if (!resumenVerde) throw new Error("Falta lo verde.");
+if (!resumenCapas) throw new Error("Faltan las capas.");
 const resumen = {
   generado,
-  teselas: { archivo: ARCHIVO_TESELAS, bytes: (await stat(join(CARPETA, ARCHIVO_TESELAS))).size, sha256: await huella(ARCHIVO_TESELAS), construcciones: N, con_uso: conUso, con_categoria: conEquipo.size, con_manzana: N - revisionManzanaConstrucciones.ninguna, manzana: { ...revisionManzanaConstrucciones, manzanas: codigosDeManzana.length }, niveles: porNivel },
+  teselas: {
+    archivo: ARCHIVO_TESELAS,
+    bytes: (await stat(join(CARPETA, ARCHIVO_TESELAS))).size,
+    sha256: await huella(ARCHIVO_TESELAS),
+    construcciones: N,
+    con_uso: conUso,
+    con_categoria: conEquipo.size,
+    con_manzana: N - revisionManzanaConstrucciones.ninguna,
+    manzana: { ...revisionManzanaConstrucciones, manzanas: codigosDeManzana.length },
+    estrato: { ...cuentaEstrato, manzanas_con_estrato: manzanasConEstrato.size, tabla: { ...revisionEstrato, manzanas: estratoPorManzana.size } },
+    amenaza_alta: cuentaAmenaza,
+    niveles: porNivel,
+  },
   verde: { archivo: ARCHIVO_VERDE, ...resumenVerde, sha256: await huella(ARCHIVO_VERDE) },
+  capas: { archivo: ARCHIVO_CAPAS, ...resumenCapas, sha256: await huella(ARCHIVO_CAPAS) },
   equipamientos: {
     archivo: ARCHIVO_EQUIPAMIENTOS,
     bytes: Buffer.byteLength(textoEquipos),
@@ -566,6 +701,16 @@ const fuentesLeeme = [
   { id: "jbb-arbolado-urbano", nombre: "Arbolado urbano (Jardín Botánico)", fecha: `publicado el ${arbolado.origen.publicado ?? "[sin fecha]"}`, como: "El archivo completo del portal: especie y altura", licencia: licencia("arbolado") },
   { id: "idrd-parques", nombre: "Parques (IDRD)", fecha: `bajada el ${capaDe("parques").bajada.slice(0, 10)}`, como: "El servicio de mapas, por páginas: nombre y tipo", licencia: licencia("parques") },
   { id: "sdp-estructura-ecologica-principal", nombre: "Estructura ecológica principal (POT)", fecha: `bajada el ${capaDe("estructura-ecologica").bajada.slice(0, 10)}`, como: "El servicio de mapas, por páginas: componente, categoría, elemento y nombre", licencia: licencia("estructura-ecologica") },
+  { id: "eaab-cuerpos-de-agua", nombre: "Cuerpos de agua (Acueducto)", fecha: `bajada el ${capaDe("cuerpos-de-agua").bajada.slice(0, 10)}`, como: "El servicio de mapas, por páginas: nombre y tipo (un código)", licencia: licencia("cuerpos-de-agua") },
+  { id: "sdp-estratificacion-manzana", nombre: "Estratificación por manzana (Planeación)", fecha: `bajada el ${capaDe("estratificacion").bajada.slice(0, 10)}`, como: "El servicio de datos abiertos de Planeación, por páginas: solo el código de la manzana y su estrato, sin formas", licencia: licencia("estratificacion") },
+  ...AMENAZAS.map((a) => ({
+    id: capaDe(a.capa).fuente,
+    nombre: `${capaDe(a.capa).nombre} (POT)`,
+    fecha: `bajada el ${capaDe(a.capa).bajada.slice(0, 10)}`,
+    como: "El servicio de mapas del POT, por páginas: la categoría de la amenaza (y la clase de suelo), con los bordes simplificados a unos 3 m por el servidor",
+    licencia: licencia(a.capa),
+  })),
+  { id: "metro-linea1-trazado", nombre: "Trazado de la Línea 1 del Metro", fecha: `bajada el ${capaDe("metro-linea-1").bajada.slice(0, 10)}`, como: "El servicio de mapas de Catastro: la línea y su nombre", licencia: licencia("metro-linea-1") },
   ...CAPAS_EQUIPAMIENTO.map(({ capa, fuente, soloAdentro }) => ({
     id: fuente,
     nombre: fuentes.find((f) => f.id === fuente)?.nombre ?? fuente,
@@ -577,6 +722,6 @@ const fuentesLeeme = [
 ];
 await writeFile(
   join(CARPETA, "LEEME.md"),
-  escribirLeeme({ generado, teselas: resumen.teselas, verde: resumen.verde, equipamientos: resumen.equipamientos, fuentes: fuentesLeeme, pisos_alta: PISOS_ALTA }),
+  escribirLeeme({ generado, teselas: resumen.teselas, verde: resumen.verde, capas: resumen.capas, equipamientos: resumen.equipamientos, fuentes: fuentesLeeme, pisos_alta: PISOS_ALTA }),
 );
 log(`listo: ${JSON.stringify(porSubtipo)}`);

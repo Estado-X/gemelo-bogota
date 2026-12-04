@@ -1,9 +1,9 @@
 {
-  "generado": "2026-12-03T22:36:50.010Z",
+  "generado": "2026-12-04T04:50:50.261Z",
   "teselas": {
     "archivo": "bogota.pmtiles",
-    "bytes": 80058512,
-    "sha256": "a5d1495d0e5d0ba9abd20f67851b91cdc9d36575fc3479f4e409a660b2c075a7",
+    "bytes": 81013435,
+    "sha256": "c1f57e9de3abca06791b41cd94b6612644d8682a1098e9cf59f953cae11c940a",
     "construcciones": 2422631,
     "con_uso": 2418503,
     "con_categoria": 4434,
@@ -14,53 +14,84 @@
       "ninguna": 22556,
       "manzanas": 40640
     },
+    "estrato": {
+      "casaron": 2360463,
+      "no_casaron": 39562,
+      "codigo_raro": 50,
+      "sin_manzana": 22556,
+      "por_estrato": {
+        "0": 31478,
+        "1": 249926,
+        "2": 991093,
+        "3": 848326,
+        "4": 145379,
+        "5": 59512,
+        "6": 34749
+      },
+      "manzanas_con_estrato": 39600,
+      "tabla": {
+        "filas": 43765,
+        "fuera_de_rango": 0,
+        "repetidas": 0,
+        "manzanas": 43765
+      }
+    },
+    "amenaza_alta": {
+      "alguna": 229249,
+      "por_amenaza": {
+        "inundacion": 570,
+        "jarillon": 198428,
+        "movimiento": 27943,
+        "incendio": 2553
+      }
+    },
     "niveles": [
       {
         "z": 11,
         "area_min_m2": 200,
         "construcciones": 90094,
         "teselas": 14,
-        "bytes": 1400830,
-        "tesela_mayor_kb": 1103
+        "bytes": 1433244,
+        "tesela_mayor_kb": 1130
       },
       {
         "z": 12,
         "area_min_m2": 100,
         "construcciones": 251983,
         "teselas": 33,
-        "bytes": 4363457,
-        "tesela_mayor_kb": 1136
+        "bytes": 4436288,
+        "tesela_mayor_kb": 1153
       },
       {
         "z": 13,
         "area_min_m2": 60,
         "construcciones": 639835,
         "teselas": 80,
-        "bytes": 11435984,
-        "tesela_mayor_kb": 1091
+        "bytes": 11615328,
+        "tesela_mayor_kb": 1101
       },
       {
         "z": 14,
         "area_min_m2": 20,
         "construcciones": 1324148,
         "teselas": 230,
-        "bytes": 23132557,
-        "tesela_mayor_kb": 632
+        "bytes": 23416195,
+        "tesela_mayor_kb": 643
       },
       {
         "z": 15,
         "area_min_m2": 0,
         "construcciones": 2422631,
         "teselas": 734,
-        "bytes": 39722099,
-        "tesela_mayor_kb": 429
+        "bytes": 40107686,
+        "tesela_mayor_kb": 433
       }
     ]
   },
   "verde": {
     "archivo": "verde.pmtiles",
-    "bytes": 16522543,
-    "sha256": "6dca2bf0e306d90d107b6310091236e95389372877c1bf602008fcbf024cfbf1",
+    "bytes": 18095925,
+    "sha256": "f6b92d96148d1c26e9ede47c122d5119144f23ce12557828887aa4afc76458ba",
     "arboles": {
       "total": 1472670,
       "con_altura": 1472667,
@@ -80,66 +111,204 @@
       "con_nombre": 4553,
       "con_tipo": 4553
     },
+    "agua": {
+      "total": 677,
+      "sin_forma": 0,
+      "con_nombre": 677,
+      "con_tipo": 0,
+      "por_codigo_tipo": {
+        "601": 76,
+        "602": 88,
+        "603": 454,
+        "604": 24,
+        "605": 10,
+        "606": 21,
+        "607": 4
+      }
+    },
     "niveles": [
       {
         "z": 11,
         "arboles": 0,
         "parques": 5667,
         "estructura": 5149,
-        "teselas": 18,
-        "bytes": 554952,
-        "tesela_mayor_kb": 172
+        "agua": 840,
+        "teselas": 63,
+        "bytes": 677386,
+        "tesela_mayor_kb": 184
       },
       {
         "z": 12,
         "arboles": 0,
         "parques": 5748,
         "estructura": 5419,
-        "teselas": 41,
-        "bytes": 771119,
-        "tesela_mayor_kb": 74
+        "agua": 965,
+        "teselas": 179,
+        "bytes": 956627,
+        "tesela_mayor_kb": 77
       },
       {
         "z": 13,
         "arboles": 275093,
         "parques": 5850,
         "estructura": 6027,
-        "teselas": 115,
-        "bytes": 2201913,
-        "tesela_mayor_kb": 120
+        "agua": 1213,
+        "teselas": 461,
+        "bytes": 2484754,
+        "tesela_mayor_kb": 122
       },
       {
         "z": 14,
         "arboles": 871179,
         "parques": 6131,
         "estructura": 7519,
-        "teselas": 367,
-        "bytes": 5034937,
-        "tesela_mayor_kb": 104
+        "agua": 1777,
+        "teselas": 1160,
+        "bytes": 5435228,
+        "tesela_mayor_kb": 106
       },
       {
         "z": 15,
         "arboles": 1472670,
         "parques": 6658,
         "estructura": 11269,
-        "teselas": 1302,
-        "bytes": 7955353,
-        "tesela_mayor_kb": 140
+        "agua": 3110,
+        "teselas": 3126,
+        "bytes": 8531035,
+        "tesela_mayor_kb": 141
       }
     ],
     "arboles_minzoom": 13,
     "poligonos_minzoom": 11,
     "caja": [
-      -74.44978,
+      -74.797357,
       3.73103,
-      -73.986534,
+      -72.996753,
+      5.236877
+    ]
+  },
+  "capas": {
+    "archivo": "capas.pmtiles",
+    "bytes": 1931298,
+    "sha256": "87f8cbf84c841856384411459605bb08b96ba7671a16acb65ba012bad15babeb",
+    "amenazas": {
+      "inundacion": {
+        "capa": "amenaza-inundacion",
+        "fuente": "pot-amenaza-inundacion-desbordamiento",
+        "zonas": 9,
+        "por_categoria": {
+          "1": 3,
+          "2": 3,
+          "3": 3
+        },
+        "fuera": 0,
+        "valores_fuera": {},
+        "poligonos": 878
+      },
+      "jarillon": {
+        "capa": "amenaza-rompimiento-jarillon",
+        "fuente": "pot-amenaza-inundacion-rompimiento-jarillon",
+        "zonas": 3,
+        "por_categoria": {
+          "1": 0,
+          "2": 0,
+          "3": 3
+        },
+        "fuera": 0,
+        "valores_fuera": {},
+        "poligonos": 150
+      },
+      "movimiento": {
+        "capa": "amenaza-movimiento-en-masa",
+        "fuente": "pot-amenaza-movimiento-masa-urbano",
+        "zonas": 8,
+        "por_categoria": {
+          "1": 4,
+          "2": 2,
+          "3": 2
+        },
+        "fuera": 0,
+        "valores_fuera": {},
+        "poligonos": 3442
+      },
+      "incendio": {
+        "capa": "amenaza-incendio-forestal",
+        "fuente": "pot-amenaza-incendio-forestal-urbano",
+        "zonas": 8,
+        "por_categoria": {
+          "1": 2,
+          "2": 2,
+          "3": 2
+        },
+        "fuera": 2,
+        "valores_fuera": {
+          "13": 2
+        },
+        "poligonos": 734
+      }
+    },
+    "metro": {
+      "capa": "metro-linea-1",
+      "fuente": "metro-linea1-trazado",
+      "lineas": 1,
+      "vertices": 8494,
+      "nombre": "EJE PRINCIPAL PRIMERA LINEA DEL METRO DE BOGOTÁ"
+    },
+    "niveles": [
+      {
+        "z": 11,
+        "amenazas": 46,
+        "metro": 2,
+        "teselas": 5,
+        "bytes": 219036,
+        "tesela_mayor_kb": 102
+      },
+      {
+        "z": 12,
+        "amenazas": 94,
+        "metro": 4,
+        "teselas": 13,
+        "bytes": 321935,
+        "tesela_mayor_kb": 117
+      },
+      {
+        "z": 13,
+        "amenazas": 202,
+        "metro": 7,
+        "teselas": 35,
+        "bytes": 369875,
+        "tesela_mayor_kb": 54
+      },
+      {
+        "z": 14,
+        "amenazas": 453,
+        "metro": 12,
+        "teselas": 108,
+        "bytes": 450104,
+        "tesela_mayor_kb": 22
+      },
+      {
+        "z": 15,
+        "amenazas": 1139,
+        "metro": 26,
+        "teselas": 371,
+        "bytes": 574204,
+        "tesela_mayor_kb": 8
+      }
+    ],
+    "minzoom": 11,
+    "maxzoom": 15,
+    "caja": [
+      -74.223581,
+      4.464736,
+      -74.012062,
       4.836779
     ]
   },
   "equipamientos": {
     "archivo": "equipamientos.json",
     "bytes": 2005778,
-    "sha256": "f4d6d2d3a9385d22075a087168ef9b9e15feb9fa564d9b3df1a04b4ab5e079e6",
+    "sha256": "481206a89546d63b01e51d34980884e00a03e1b6cf45db71d2ef43ace4fd4896",
     "total": 5647,
     "varias_construcciones": 13,
     "por_categoria": {

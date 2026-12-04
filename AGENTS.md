@@ -1,6 +1,6 @@
 # Para agentes de IA que trabajan en este repositorio
 
-Este repositorio es el Gemelo de Bogotá, versión 1.0: toda la ciudad en 3D dentro del repositorio, un visor de una pantalla y «Pregúntale a Bogotá», un conector para asistentes de IA. Si eres un agente de IA (Claude, Codex, Gemini, Cursor, Copilot u otro), sigue estas reglas además de las instrucciones de la persona que te pidió el trabajo. Valen igual para todos los asistentes: ninguno tiene reglas aparte.
+Este repositorio es el Gemelo de Bogotá, versión 1.1: toda la ciudad en 3D dentro del repositorio, en cuatro archivos, un visor de una pantalla y «Pregúntale a Bogotá», un conector para asistentes de IA. Si eres un agente de IA (Claude, Codex, Gemini, Cursor, Copilot u otro), sigue estas reglas además de las instrucciones de la persona que te pidió el trabajo. Valen igual para todos los asistentes: ninguno tiene reglas aparte.
 
 Es una **propuesta de Estado X para Croma, no un producto de Croma.** No escribas como si Croma lo hubiera hecho, aprobado o publicado.
 
@@ -31,8 +31,8 @@ Necesita Node.js 22 o más nuevo. El mapa del repositorio, en pocas líneas, est
 
 ## Dónde está cada cosa
 
-- `visor/`: el visor de una pantalla (`npm run visor`; `npm run visor:construir` lo deja listo para un servidor de archivos, con sus datos al lado). En `visor/src/`: `principal.ts` (la pantalla), `logica.ts` (los filtros, el enlace `?ver=`, la ficha y la lista), `mapa.ts` (el mapa 3D con MapLibre) y `signos.ts` (el signo de cada tipo de lugar).
-- `muestras/toda-bogota/`: toda Bogotá liviana, `bogota.pmtiles`, `verde.pmtiles` y `equipamientos.json` (`npm run ciudad-liviana`), con su `LEEME.md` y su `resumen.json`. Su contrato: `src/ciudad-liviana.ts`.
+- `visor/`: el visor de una pantalla (`npm run visor`; `npm run visor:construir` lo deja listo para un servidor de archivos, con sus datos al lado). En `visor/src/`: `principal.ts` (la pantalla), `logica.ts` (los filtros, el enlace `?ver=` y `?capas=`, la ficha y la lista), `mapa.ts` (el mapa 3D con MapLibre) y `signos.ts` (el signo de cada tipo de lugar).
+- `muestras/toda-bogota/`: toda Bogotá liviana en cuatro archivos, `bogota.pmtiles`, `verde.pmtiles`, `capas.pmtiles` y `equipamientos.json` (`npm run ciudad-liviana`; con `-- --solo-capas`, solo `capas.pmtiles`), con su `LEEME.md` y su `resumen.json`. Su contrato: `src/ciudad-liviana.ts`.
 - `muestras/relieve/`: el relieve de los cerros en teselas, con su índice (`npm run relieve`).
 - `mcp/servidor.ts`: «Pregúntale a Bogotá», el conector MCP, con ocho herramientas de solo lectura. Cómo conectarlo desde cada asistente: `docs/OTRAS_IA.md`.
 - `catalogo/fuentes/`: una ficha por fuente. `catalogo/ciudad.json`: las capas de la copia completa de la ciudad.

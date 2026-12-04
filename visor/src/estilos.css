@@ -40,6 +40,35 @@
   --verde-eco: light-dark(rgba(78, 154, 85, 0.13), rgba(107, 184, 115, 0.1));
   --verde-borde: light-dark(#4e9a55, #6bb873);
   --arbol: light-dark(#7aa275, #4f8a59);
+  /* El agua (v1.1), siempre a la vista con lo verde: un azul quieto que no tapa los parques, con un borde de 3:1. */
+  --agua: light-dark(#cfe0ec, #14283a);
+  --agua-borde: light-dark(#4f84ad, #4f8ab5);
+
+  /*
+   * Las capas de la ciudad (v1.1), que arrancan apagadas.
+   * Estrato: viridis, apto para daltónicos, que sube en luz y en tono sin ir de rojo a verde (sin juicio de
+   * valor). El 0 (sin estrato asignado) es un neutro más claro que el gris en el tema claro y más oscuro en el
+   * oscuro; las que no casaron con la estratificación siguen en --edif-gris.
+   */
+  --estrato-0: light-dark(#f7f5f2, #2a2a2f);
+  --estrato-1: light-dark(#440154, #6b3a96);
+  --estrato-2: light-dark(#414487, #5468b3);
+  --estrato-3: light-dark(#2a788e, #2f8fa6);
+  --estrato-4: light-dark(#22a884, #2fb68f);
+  --estrato-5: light-dark(#7ad151, #86d65a);
+  --estrato-6: light-dark(#e9d41f, #fde725);
+  /*
+   * Riesgo del POT: un carmín que sube de baja a alta. No es ningún color de bloque, ni el verde, ni el agua, ni
+   * el naranja de la selección; las construcciones en amenaza alta van en el más fuerte (oscuro en el tema claro,
+   * claro en el oscuro), que también se distingue por luz del naranja de la selección.
+   */
+  --amenaza-baja: light-dark(#f4ccd9, #4d2536);
+  --amenaza-media: light-dark(#e087a7, #93405f);
+  --amenaza-alta: light-dark(#b3195a, #e0558d);
+  --amenaza-edif: light-dark(#86103f, #ff9cc4);
+  /* La Línea 1 del Metro: tinta con un borde de papel, para no confundirse con el violeta de Movilidad. */
+  --metro: light-dark(#09090b, #fafafa);
+  --metro-borde: light-dark(#fdfcfc, #09090b);
 
   /* La ciudad en gris, el suelo, el cielo y los cerros. */
   --edif-gris: light-dark(#d2cec8, #4a4a50);
@@ -851,5 +880,136 @@ canvas.signo {
   }
   .interruptor input:checked + .riel {
     background: Highlight;
+  }
+}
+
+/* ── Capas de la ciudad (v1.1): arrancan apagadas ── */
+.capas {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--borde);
+}
+.capas h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.capas .tipos {
+  padding-left: 0;
+}
+.capas .subtitulo {
+  margin: 10px 0 2px;
+  font: 500 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--apagado);
+}
+.capas .explica {
+  margin: -2px 0 6px;
+  font-size: 13px;
+  color: var(--apagado);
+}
+.capas .tipo-origen {
+  margin-left: 50px;
+}
+.capas .explica.de-fila {
+  margin: -4px 0 6px 50px;
+  font-size: 12.5px;
+}
+.muestra-capa {
+  width: 16px;
+  height: 14px;
+  justify-self: center;
+  border-radius: 3px;
+  border: 1px solid var(--borde-control);
+}
+.muestra-capa.estrato {
+  background: linear-gradient(90deg, var(--estrato-1), var(--estrato-3), var(--estrato-5), var(--estrato-6));
+}
+.muestra-capa.amenaza {
+  background: linear-gradient(90deg, var(--amenaza-baja) 0 33%, var(--amenaza-media) 33% 66%, var(--amenaza-alta) 66%);
+}
+.muestra-capa.metro {
+  height: 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--metro-borde);
+  background: var(--metro);
+  box-shadow: 0 0 0 1px var(--borde-control);
+}
+.no-disponible .tipo-fila {
+  cursor: not-allowed;
+}
+.no-disponible .tipo-nombre,
+.no-disponible .muestra-capa {
+  opacity: 0.55;
+}
+.no-disponible .tipo-origen {
+  color: var(--texto);
+}
+.leyenda {
+  margin: 0 0 8px 50px;
+}
+.leyenda[hidden] {
+  display: none;
+}
+.leyenda ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 4px;
+  padding: 0;
+  font: 500 12px var(--mono);
+}
+.leyenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.leyenda .nota {
+  margin: 0 0 4px;
+  font-size: 12px;
+}
+.muestra-leyenda {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--borde-control);
+}
+.escala-estrato li {
+  flex-direction: column;
+  gap: 2px;
+}
+.escala-estrato .muestra-leyenda {
+  width: 22px;
+}
+.aviso-puntos {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--borde-control);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.aviso-puntos[hidden] {
+  display: none;
+}
+.signo-verde.agua {
+  border-radius: 3px;
+  background: var(--agua);
+  border: 1px solid var(--agua-borde);
+}
+.amenaza-ficha {
+  margin: 4px 0 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--amenaza-alta);
+  background: var(--relleno);
+  font-size: 14px;
+}
+
+@media (forced-colors: active) {
+  .muestra-capa,
+  .muestra-leyenda {
+    forced-color-adjust: none;
   }
 }

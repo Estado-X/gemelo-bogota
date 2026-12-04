@@ -6,12 +6,12 @@ import { fileURLToPath } from "node:url";
 
 import { defineConfig, type Plugin } from "vite";
 
-import { ARCHIVO_EQUIPAMIENTOS, ARCHIVO_TESELAS, ARCHIVO_VERDE, CARPETA_CIUDAD_LIVIANA } from "../src/ciudad-liviana";
+import { ARCHIVO_CAPAS, ARCHIVO_EQUIPAMIENTOS, ARCHIVO_TESELAS, ARCHIVO_VERDE, CARPETA_CIUDAD_LIVIANA } from "../src/ciudad-liviana";
 
 /**
- * El visor liviano: una sola pantalla con toda Bogotá en 3D, en gris, leída de tres archivos.
+ * El visor liviano: una sola pantalla con toda Bogotá en 3D, en gris, leída de cuatro archivos.
  *
- * Los datos vienen de una carpeta con `bogota.pmtiles`, `verde.pmtiles` y `equipamientos.json` (el contrato de
+ * Los datos vienen de una carpeta con `bogota.pmtiles`, `verde.pmtiles`, `capas.pmtiles` (v1.1) y `equipamientos.json` (el contrato de
  * `src/ciudad-liviana.ts`). Por defecto es `muestras/toda-bogota/` del repositorio; otra carpeta se
  * elige con la variable de entorno `GEMELO_LIVIANO_DATOS` (una ruta absoluta o relativa a la raíz):
  *
@@ -28,7 +28,7 @@ const RAIZ = fileURLToPath(new URL("..", import.meta.url));
 const DATOS = resolve(RAIZ, process.env["GEMELO_LIVIANO_DATOS"]?.trim() || CARPETA_CIUDAD_LIVIANA);
 const RELIEVE = join(RAIZ, "muestras", "relieve");
 
-const PERMITIDO_DATOS = new Set([`/${ARCHIVO_TESELAS}`, `/${ARCHIVO_VERDE}`, `/${ARCHIVO_EQUIPAMIENTOS}`]);
+const PERMITIDO_DATOS = new Set([`/${ARCHIVO_TESELAS}`, `/${ARCHIVO_VERDE}`, `/${ARCHIVO_CAPAS}`, `/${ARCHIVO_EQUIPAMIENTOS}`]);
 const PERMITIDO_RELIEVE = /^\/(indice\.json|\d{1,2}\/\d{1,7}\/\d{1,7}\.png)$/;
 
 const TIPOS: Record<string, string> = {
@@ -100,7 +100,7 @@ const datosDeLaCiudad: Plugin = {
   async writeBundle(opciones) {
     const salida = opciones.dir ?? join(RAIZ, "visor", "dist");
     await mkdir(join(salida, "datos"), { recursive: true });
-    for (const archivo of [ARCHIVO_TESELAS, ARCHIVO_VERDE, ARCHIVO_EQUIPAMIENTOS]) {
+    for (const archivo of [ARCHIVO_TESELAS, ARCHIVO_VERDE, ARCHIVO_CAPAS, ARCHIVO_EQUIPAMIENTOS]) {
       try {
         await cp(join(DATOS, archivo), join(salida, "datos", archivo));
       } catch {

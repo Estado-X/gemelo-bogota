@@ -3,18 +3,45 @@ import "@fontsource/geist/latin-600.css";
 import "@fontsource/geist-mono/latin-500.css";
 import "./estilos.css";
 
+import fichaAgua from "../../catalogo/fuentes/eaab-cuerpos-de-agua.json";
 import fichaArboles from "../../catalogo/fuentes/jbb-arbolado-urbano.json";
 import fichaConstrucciones from "../../catalogo/fuentes/catastro-construccion.json";
+import fichaEstrato from "../../catalogo/fuentes/sdp-estratificacion-manzana.json";
 import fichaEstructura from "../../catalogo/fuentes/sdp-estructura-ecologica-principal.json";
+import fichaIncendio from "../../catalogo/fuentes/pot-amenaza-incendio-forestal-urbano.json";
+import fichaInundacion from "../../catalogo/fuentes/pot-amenaza-inundacion-desbordamiento.json";
+import fichaJarillon from "../../catalogo/fuentes/pot-amenaza-inundacion-rompimiento-jarillon.json";
+import fichaMetro from "../../catalogo/fuentes/metro-linea1-trazado.json";
+import fichaMovimiento from "../../catalogo/fuentes/pot-amenaza-movimiento-masa-urbano.json";
 import fichaParques from "../../catalogo/fuentes/idrd-parques.json";
 import fichaPredios from "../../catalogo/fuentes/catastro-predios.json";
 import fichaRelieve from "../../catalogo/fuentes/ideca-modelo-digital-terreno-2025.json";
-import { ARCHIVO_EQUIPAMIENTOS, ARCHIVO_TESELAS, ARCHIVO_VERDE, CAPA_ARBOLES, CAPA_ESTRUCTURA, CAPA_PARQUES, type ArchivoEquipamientos, type Equipamiento, type IdCategoriaLiviana, type Subtipo } from "../../src/ciudad-liviana";
+import { ARCHIVO_CAPAS, ARCHIVO_EQUIPAMIENTOS, ARCHIVO_TESELAS, ARCHIVO_VERDE, CAPA_AGUA, CAPA_ARBOLES, CAPA_ESTRUCTURA, CAPA_PARQUES, type ArchivoEquipamientos, type Equipamiento, type IdCategoriaLiviana, type Subtipo } from "../../src/ciudad-liviana";
 import { simboloCroma } from "./marca";
 import { avisar, el, variable } from "./dom";
 import {
+  AMENAZAS,
+  CAPAS,
   CATEGORIAS,
+  ESTRATOS,
+  NADA_DISPONIBLE,
   RADIO_VECINAS_M,
+  alternarCapa,
+  amenazasEncendidas,
+  capaDeLaCiudad,
+  capaDisponible,
+  capasDelEnlace,
+  declaraCapa,
+  esAmenaza,
+  fraseDeAmenaza,
+  enlaceConCapas,
+  fuentesDelArchivo,
+  pintanLasCapas,
+  textoDeAmenazas,
+  textoDeEstrato,
+  type Disponibles,
+  type FuenteDeArchivo,
+  type IdCapa,
   TIPOS,
   alternarBloque,
   alternarTipo,
@@ -28,7 +55,6 @@ import {
   fechaClara,
   fechaCorta,
   filtrosDelEnlace,
-  fuentesDeLoVerde,
   fuentesDelTipo,
   licenciaCorta,
   cercanosDeLaFicha,
@@ -41,7 +67,6 @@ import {
   textoDePisos,
   textoDeUso,
   tipo,
-  type FuenteVerde,
   type GrupoDeManzana,
 } from "./logica";
 import type { CabeceraDeTeselas, EdificioTocado, Mapa, Relieve } from "./mapa";
@@ -61,6 +86,7 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const URL_TESELAS = new URL(`datos/${ARCHIVO_TESELAS}`, document.baseURI).href;
 const URL_VERDE = new URL(`datos/${ARCHIVO_VERDE}`, document.baseURI).href;
 const URL_EQUIPAMIENTOS = new URL(`datos/${ARCHIVO_EQUIPAMIENTOS}`, document.baseURI).href;
+const URL_CAPAS = new URL(`datos/${ARCHIVO_CAPAS}`, document.baseURI).href;
 const URL_RELIEVE = new URL("relieve/", document.baseURI).href;
 
 /** En la lista alternativa se muestran hasta estos lugares a la vez; el resto, al acercarse. */
@@ -74,6 +100,9 @@ let porId = new Map<number, Equipamiento>();
 let fuentes = new Map<string, ArchivoEquipamientos["fuentes"][number]>();
 let listaDeFuentes: ArchivoEquipamientos["fuentes"] = [];
 let encendidos: Subtipo[] = filtrosDelEnlace(location.search);
+/** Las capas de la ciudad encendidas (v1.1). Abren apagadas, salvo las que traiga el enlace. */
+let capas: IdCapa[] = capasDelEnlace(location.search);
+let disponibles: Disponibles = NADA_DISPONIBLE;
 let desdeLaLista = false;
 let zoomMinimo = 0;
 
@@ -223,11 +252,16 @@ function pintarPanel(): void {
   }
 }
 
+/** Lo encendido (bloques, tipos y capas) viaja en el enlace, para compartir la misma vista. */
+function actualizarEnlace(): void {
+  history.replaceState(history.state, "", enlaceConCapas(enlaceConFiltros(location.href, encendidos), capas));
+}
+
 function ponerEncendidos(tipos: Subtipo[]): void {
   encendidos = tipos;
   pintarPanel();
   mapa?.encender(encendidos, todos);
-  history.replaceState(history.state, "", enlaceConFiltros(location.href, encendidos));
+  actualizarEnlace();
   if (!$("lista").hidden) pintarLista();
 }
 
@@ -251,35 +285,167 @@ ANGOSTO.addEventListener("change", () => {
 
 // ───────────────────────────── Lo verde ─────────────────────────────
 
-/** Las tres capas de lo verde, con la ficha del catálogo por si el archivo no trae sus fuentes. */
-const CAPAS_VERDES = [
+/** Lo que el visor necesita de una ficha del catálogo: su nombre, su licencia y su enlace. */
+type Ficha = { id: string; nombre: string; url_ficha: string; licencia: { nombre: string } };
+
+/** Las capas de lo verde (y el agua, v1.1), con la ficha del catálogo por si el archivo no trae sus fuentes. */
+const CAPAS_VERDES: readonly { capa: string; nombre: string; forma: string; ficha: Ficha }[] = [
   { capa: CAPA_ARBOLES, nombre: "Árboles", forma: "arbol", ficha: fichaArboles },
   { capa: CAPA_PARQUES, nombre: "Parques", forma: "parque", ficha: fichaParques },
   { capa: CAPA_ESTRUCTURA, nombre: "Estructura ecológica principal", forma: "eco", ficha: fichaEstructura },
-] as const;
+  { capa: CAPA_AGUA, nombre: "Agua", forma: "agua", ficha: fichaAgua },
+];
+
+/** Las capas de lo verde que trae el archivo. El agua llegó en la v1.1: un archivo que no la declara no la tiene. */
+function capasVerdesDe(metadatos: Record<string, unknown>) {
+  return CAPAS_VERDES.filter((v) => v.capa !== CAPA_AGUA || declaraCapa(metadatos, CAPA_AGUA) !== false);
+}
+
+/** Las fuentes que trae un archivo para una capa: las de su `capa` o, si ninguna la dice, la del id de su ficha. */
+function fuentesDeLaCapa(traidas: readonly FuenteDeArchivo[], capa: string, ficha: Ficha): FuenteDeArchivo[] {
+  const propias = traidas.filter((f) => f.capa === capa);
+  return propias.length > 0 ? propias : traidas.filter((f) => f.id === ficha.id);
+}
+
+/** La línea corta de una fuente en el panel: fecha, nombre y licencia. Sin fuente en el archivo, la ficha del catálogo. */
+function origenCorto(propias: readonly FuenteDeArchivo[], ficha: Ficha): (Node | string)[] {
+  if (propias.length === 0) return [ficha.nombre, " · ", el("span", { title: ficha.licencia.nombre }, licenciaCorta(ficha.licencia.nombre))];
+  return propias.flatMap((f, i) => [...(i > 0 ? [el("br")] : []), `${fechaCorta(f.bajada)} · `, f.nombre, " · ", el("span", { title: f.licencia }, licenciaCorta(f.licencia))]);
+}
 
 function pintarVerde(cabecera: CabeceraDeTeselas | null, alturaSinDato: number): void {
   const cuerpo = $("verde-cuerpo");
   if (!cabecera) {
-    cuerpo.replaceChildren(el("p", { clase: "nota aviso-verde", role: "note" }, "No está el archivo de lo verde: el mapa abre sin árboles ni parques."));
+    cuerpo.replaceChildren(el("p", { clase: "nota aviso-verde", role: "note" }, "No está el archivo de lo verde: el mapa abre sin árboles, parques ni agua."));
     return;
   }
-  const traidas = fuentesDeLoVerde(cabecera.metadatos);
-  const filas = CAPAS_VERDES.map((v) => {
-    const f: Pick<FuenteVerde, "nombre" | "licencia"> & { bajada?: string } = traidas.find((x) => x.capa === v.capa) ?? { nombre: v.ficha.nombre, licencia: v.ficha.licencia.nombre };
-    return el(
+  const traidas = fuentesDelArchivo(cabecera.metadatos);
+  const capasVerdes = capasVerdesDe(cabecera.metadatos);
+  const conAgua = capasVerdes.some((v) => v.capa === CAPA_AGUA);
+  const filas = capasVerdes.map((v) =>
+    el(
       "li",
       { clase: "tipo" },
       el("p", { clase: "tipo-fila verde-fila" }, el("span", { clase: `signo-verde ${v.forma}`, "aria-hidden": "true" }), el("span", { clase: "tipo-nombre" }, v.nombre)),
-      el("p", { clase: "tipo-origen" }, f.bajada ? `${fechaCorta(f.bajada)} · ` : "", f.nombre, " · ", el("span", { title: f.licencia }, licenciaCorta(f.licencia))),
-    );
-  });
+      el("p", { clase: "tipo-origen" }, ...origenCorto(fuentesDeLaCapa(traidas, v.capa, v.ficha), v.ficha)),
+    ),
+  );
   const partes: Node[] = [
-    el("p", { clase: "nota" }, `Los árboles, los parques y la estructura ecológica no se apagan. De lejos, cada árbol es un punto; de cerca, una columna con la altura que da el Jardín Botánico (${alturaSinDato} m si no la da).`),
+    el("p", { clase: "nota" }, `${conAgua ? "Los árboles, los parques, la estructura ecológica y el agua" : "Los árboles, los parques y la estructura ecológica"} no se apagan. De lejos, cada árbol es un punto; de cerca, una columna con la altura que da el Jardín Botánico (${alturaSinDato} m si no la da).`),
     el("ul", { clase: "tipos" }, ...filas),
   ];
   if (traidas.length === 0) partes.push(el("p", { clase: "nota" }, "El archivo de lo verde no dice cuándo se bajó: el nombre y la licencia vienen del catálogo."));
   cuerpo.replaceChildren(...partes);
+}
+
+// ───────────────────────────── Capas de la ciudad (v1.1) ─────────────────────────────
+
+const FICHA_DE_CAPA: Record<IdCapa, Ficha> = {
+  estrato: fichaEstrato,
+  inundacion: fichaInundacion,
+  jarillon: fichaJarillon,
+  movimiento: fichaMovimiento,
+  incendio: fichaIncendio,
+  metro: fichaMetro,
+};
+
+const interruptoresDeCapa = new Map<IdCapa, HTMLInputElement>();
+
+/** Por qué una capa no se puede encender, en palabras claras. */
+function porQueNoHay(id: IdCapa, hayCapas: boolean): string {
+  if (id === "estrato") return "No disponible: el archivo de las construcciones no trae el estrato.";
+  if (!hayCapas) return "No disponible: falta el archivo de las capas (capas.pmtiles).";
+  return id === "metro" ? "No disponible: el archivo de las capas no trae el trazado del metro." : "No disponible: el archivo de las capas no trae esta amenaza.";
+}
+
+/** La muestra de color de cada fila: el estrato en su escala, una amenaza en su color de alta, el metro como línea. */
+function muestraDeCapa(id: IdCapa): HTMLElement {
+  const clase = id === "estrato" ? "muestra-capa estrato" : id === "metro" ? "muestra-capa metro" : "muestra-capa amenaza";
+  return el("span", { clase, "aria-hidden": "true" });
+}
+
+/** Una fila con su interruptor, su muestra, su nombre y de dónde sale (o por qué no está). */
+function filaDeCapa(id: IdCapa, traidas: readonly FuenteDeArchivo[], hayCapas: boolean): HTMLElement {
+  const c = capaDeLaCiudad(id);
+  const hay = capaDisponible(id, disponibles);
+  const idOrigen = `origen-capa-${id}`;
+  const fila = interruptor({ id: `capa-${id}`, role: "switch", "aria-describedby": idOrigen, disabled: !hay });
+  fila.entrada.addEventListener("change", () => {
+    const prendida = !capas.includes(id);
+    ponerCapas(alternarCapa(id, capas));
+    avisar(`${c.nombre} ${prendida ? "encendido" : "apagado"}`);
+  });
+  interruptoresDeCapa.set(id, fila.entrada);
+  const ficha = FICHA_DE_CAPA[id];
+  const origen = hay ? origenCorto(fuentesDeLaCapa(traidas, c.capa ?? "estrato", ficha), ficha) : [porQueNoHay(id, hayCapas)];
+  return el(
+    "li",
+    { clase: hay ? "tipo" : "tipo no-disponible" },
+    el("label", { clase: "tipo-fila" }, fila.caja, muestraDeCapa(id), el("span", { clase: "tipo-nombre" }, c.nombre)),
+    el("p", { clase: "tipo-origen", id: idOrigen }, ...origen),
+  );
+}
+
+/**
+ * Arma la sección «Capas de la ciudad»: el estrato, el riesgo del POT (una fila por amenaza) y la Línea 1 del
+ * Metro, cada una con su interruptor. Las que faltan en los archivos se muestran como no disponibles.
+ */
+function armarCapas(metadatosCiudad: Record<string, unknown> | null, metadatosCapas: Record<string, unknown> | null, hayCapas: boolean): void {
+  // El estrato sale de las construcciones; las amenazas y el metro, del archivo de capas.
+  const deCiudad = fuentesDelArchivo(metadatosCiudad);
+  const deCapas = fuentesDelArchivo(metadatosCapas);
+  const leyendaEstrato = el(
+    "div",
+    { clase: "leyenda", id: "leyenda-estrato", hidden: true },
+    el("ul", { clase: "escala-estrato", "aria-label": "Colores del estrato, del 0 al 6" }, ...ESTRATOS.map((n) => el("li", {}, el("span", { clase: "muestra-leyenda", style: `background: var(--estrato-${n})`, "aria-hidden": "true" }), String(n)))),
+    el("p", { clase: "nota" }, "0 = sin estrato asignado. En gris, las construcciones que no casaron con la estratificación."),
+  );
+  const notasRiesgo: string[] = [];
+  if (!disponibles.amenazaPorConstruccion) notasRiesgo.push("El archivo de las construcciones no trae las amenazas por construcción: solo se pintan las zonas.");
+  else if (!hayCapas) notasRiesgo.push("Falta el archivo de las capas: no se pintan las zonas, solo se resaltan las construcciones en amenaza alta.");
+  const leyendaRiesgo = el(
+    "div",
+    { clase: "leyenda", id: "leyenda-riesgo", hidden: true },
+    el(
+      "ul",
+      { clase: "escala-riesgo" },
+      el("li", {}, el("span", { clase: "muestra-leyenda zona", style: "background: var(--amenaza-baja)", "aria-hidden": "true" }), "Baja"),
+      el("li", {}, el("span", { clase: "muestra-leyenda zona", style: "background: var(--amenaza-media)", "aria-hidden": "true" }), "Media"),
+      el("li", {}, el("span", { clase: "muestra-leyenda zona", style: "background: var(--amenaza-alta)", "aria-hidden": "true" }), "Alta"),
+      disponibles.amenazaPorConstruccion ? el("li", {}, el("span", { clase: "muestra-leyenda", style: "background: var(--amenaza-edif)", "aria-hidden": "true" }), "Construcción en amenaza alta") : null,
+    ),
+    ...notasRiesgo.map((t) => el("p", { clase: "nota" }, t)),
+  );
+  $("capas-cuerpo").replaceChildren(
+    el("ul", { clase: "tipos" }, filaDeCapa("estrato", deCiudad, hayCapas)),
+    el("p", { clase: "explica de-fila", id: "explica-estrato" }, "Estrato socioeconómico según Planeación, pintado en cada construcción por el de su manzana."),
+    leyendaEstrato,
+    el("h3", { clase: "subtitulo", id: "riesgo-titulo" }, "Riesgo del POT"),
+    el("p", { clase: "explica" }, "Las zonas de amenaza del POT, por categoría. Las construcciones que caen en amenaza alta de lo encendido se resaltan."),
+    el("ul", { clase: "tipos", "aria-labelledby": "riesgo-titulo" }, ...AMENAZAS.map((a) => filaDeCapa(a, deCapas, hayCapas))),
+    leyendaRiesgo,
+    el("ul", { clase: "tipos" }, filaDeCapa("metro", deCapas, hayCapas)),
+    el("p", { clase: "nota" }, "Si enciendes el estrato o una amenaza, ellos pintan las construcciones y los lugares quedan como puntos. Si están los dos, la amenaza alta gana sobre el estrato."),
+  );
+  $("capa-estrato").setAttribute("aria-describedby", "origen-capa-estrato explica-estrato");
+}
+
+/** Pone en el panel las capas encendidas y sus leyendas. */
+function pintarCapas(): void {
+  for (const [id, entrada] of interruptoresDeCapa) entrada.checked = capas.includes(id);
+  const leyendaEstrato = document.getElementById("leyenda-estrato");
+  if (leyendaEstrato) leyendaEstrato.hidden = !capas.includes("estrato");
+  const leyendaRiesgo = document.getElementById("leyenda-riesgo");
+  if (leyendaRiesgo) leyendaRiesgo.hidden = amenazasEncendidas(capas).length === 0;
+  // Mientras las capas pintan las construcciones, el panel de lugares lo dice: sus edificios no llevan su color.
+  $("aviso-puntos").hidden = !pintanLasCapas(capas, disponibles);
+}
+
+function ponerCapas(lista: IdCapa[]): void {
+  capas = lista.filter((c) => capaDisponible(c, disponibles));
+  pintarCapas();
+  mapa?.ponerCapasEncendidas(capas);
+  actualizarEnlace();
 }
 
 // ───────────────────────────── La ficha ─────────────────────────────
@@ -334,15 +500,19 @@ function fichaDelLugar(lugar: Equipamiento): HTMLElement {
 }
 
 /** Lo que la ficha sabe de una construcción por su tesela. */
-type DatosDeConstruccion = { a: number; u: number | undefined; m: string | undefined };
+type DatosDeConstruccion = { a: number; u: number | undefined; m: string | undefined; s?: number | undefined; x?: number | undefined };
 
-/** La ficha de la estructura: altura aproximada, pisos, uso de Catastro, manzana e id. */
+/** La ficha de la estructura: altura aproximada, pisos, uso de Catastro, estrato, manzana e id, y su amenaza alta. */
 function fichaDeLaConstruccion(datos: DatosDeConstruccion | null, e: number | null, manzana: string | null): HTMLElement {
   const lista: [string, Node | string][] = [];
+  const estrato = textoDeEstrato(datos?.s);
+  const amenazas = textoDeAmenazas(datos?.x);
   if (datos) {
     lista.push(["Altura", el("span", {}, textoDeAltura(datos.a), el("span", { clase: "aclara" }, " · aproximada: pisos × 3 m"))]);
     lista.push(["Pisos", textoDePisos(datos.a)]);
     lista.push(["Uso", `${textoDeUso(datos.u)}, según Catastro`]);
+    if (estrato !== null) lista.push(["Estrato", el("span", {}, estrato, el("span", { clase: "aclara" }, " · según Planeación"))]);
+    else if (disponibles.estrato) lista.push(["Estrato", el("span", { clase: "aclara" }, "Sin dato: no casó con la estratificación")]);
   }
   if (manzana !== null) lista.push(["Manzana", el("span", { clase: "codigo-dato" }, manzana)]);
   if (e !== null) lista.push(["Id", el("span", { clase: "codigo-dato" }, String(e))]);
@@ -351,6 +521,7 @@ function fichaDeLaConstruccion(datos: DatosDeConstruccion | null, e: number | nu
     { clase: "estructura", "aria-labelledby": "estructura-titulo" },
     el("h3", { id: "estructura-titulo" }, "La construcción"),
     lista.length > 0 ? filas(lista) : null,
+    amenazas !== null ? el("p", { clase: "amenaza-ficha" }, el("strong", {}, "En amenaza alta de: "), `${amenazas}, según el POT.`) : null,
     !datos ? el("p", { clase: "nota" }, "La altura, los pisos y el uso aparecen al acercarse a la construcción en el mapa.") : null,
     manzana === null ? el("p", { clase: "nota" }, "El archivo liviano no trae la manzana de esta construcción: puede que no caiga en ninguna manzana catastral.") : null,
   );
@@ -545,11 +716,37 @@ $("al-centro").addEventListener("click", () => mapa?.volverAlCentro());
 
 // ───────────────────────────── Pie: fuentes y fechas ─────────────────────────────
 
-function pintarFuentes(archivo: ArchivoEquipamientos | null, metadatos: Record<string, unknown> | null, verde: Record<string, unknown> | null, relieve: { generado?: string } | null): void {
+function pintarFuentes(archivo: ArchivoEquipamientos | null, metadatos: Record<string, unknown> | null, verde: Record<string, unknown> | null, relieve: { generado?: string } | null, deCapas: Record<string, unknown> | null): void {
   const lista = $("fuentes");
   const enlace = (texto: string, url: string) => el("a", { href: url, rel: "noopener noreferrer", target: "_blank" }, texto);
   const items: HTMLElement[] = [];
-  for (const f of archivo?.fuentes ?? []) items.push(el("li", {}, enlace(f.nombre, f.url), `: bajada el ${fechaClara(f.bajada)} · ${f.licencia}`));
+  /** Las fuentes que ya salieron, por su id: un archivo puede repetir las de otro (el de las construcciones trae las de los lugares). */
+  const mostradas = new Set<string>([fichaConstrucciones.id, fichaPredios.id]);
+  type Conocida = { capa: string; que: string; ficha: Ficha };
+  /** Las fuentes de las capas conocidas de un archivo de teselas, o su ficha del catálogo (sin fecha) si el archivo no la trae. */
+  const conocidas = (traidas: readonly FuenteDeArchivo[], lista: readonly Conocida[]) => {
+    for (const k of lista) {
+      const propias = fuentesDeLaCapa(traidas, k.capa, k.ficha);
+      mostradas.add(k.ficha.id);
+      if (propias.length === 0) items.push(el("li", {}, enlace(k.ficha.nombre, k.ficha.url_ficha), `: ${k.que} · ${k.ficha.licencia.nombre}`));
+      for (const f of propias) {
+        mostradas.add(f.id);
+        items.push(el("li", {}, enlace(f.nombre, f.url), `: ${k.que}, bajada el ${fechaClara(f.bajada)} · ${f.licencia}`));
+      }
+    }
+  };
+  /** Las demás fuentes que traiga un archivo y no hayan salido ya. */
+  const demas = (traidas: readonly FuenteDeArchivo[]) => {
+    for (const f of traidas) {
+      if (mostradas.has(f.id)) continue;
+      mostradas.add(f.id);
+      items.push(el("li", {}, enlace(f.nombre, f.url), `: bajada el ${fechaClara(f.bajada)} · ${f.licencia}`));
+    }
+  };
+  for (const f of archivo?.fuentes ?? []) {
+    mostradas.add(f.id);
+    items.push(el("li", {}, enlace(f.nombre, f.url), `: bajada el ${fechaClara(f.bajada)} · ${f.licencia}`));
+  }
   const construcciones = metadatos?.["construcciones"] as { publicado?: unknown } | undefined;
   const publicado = typeof construcciones?.publicado === "string" ? `, publicadas el ${fechaClara(construcciones.publicado)}` : "";
   const generado = typeof metadatos?.["generado"] === "string" ? ` · teselas armadas el ${fechaClara(metadatos["generado"])}` : "";
@@ -563,13 +760,24 @@ function pintarFuentes(archivo: ArchivoEquipamientos | null, metadatos: Record<s
       ` de Catastro (pisos y uso de cada construcción)${publicado}${generado} · ${fichaConstrucciones.licencia.nombre}`,
     ),
   );
-  if (verde) {
-    const traidas = fuentesDeLoVerde(verde);
-    for (const v of CAPAS_VERDES) {
-      const f = traidas.find((x) => x.capa === v.capa);
-      items.push(el("li", {}, enlace(f?.nombre ?? v.ficha.nombre, f?.url ?? v.ficha.url_ficha), `: ${v.nombre.toLowerCase()}${f ? `, bajados el ${fechaClara(f.bajada)}` : ""} · ${f?.licencia ?? v.ficha.licencia.nombre}`));
-    }
-  }
+  const deCiudad = fuentesDelArchivo(metadatos);
+  if (disponibles.estrato) conocidas(deCiudad, [{ capa: "estrato", que: "el estrato de cada manzana", ficha: fichaEstrato }]);
+  const deVerde = fuentesDelArchivo(verde);
+  if (verde) conocidas(deVerde, capasVerdesDe(verde).map((v) => ({ capa: v.capa, que: v.nombre.toLowerCase(), ficha: v.ficha })));
+  const deLasCapas = fuentesDelArchivo(deCapas);
+  if (deCapas)
+    conocidas(
+      deLasCapas,
+      CAPAS.filter((c) => (c.id === "metro" ? disponibles.metro : esAmenaza(c.id) && disponibles.zonas[c.id])).map((c) => ({
+        capa: c.capa!,
+        que: esAmenaza(c.id) ? `las zonas de amenaza de ${fraseDeAmenaza(c.id)}` : "el trazado de la Línea 1 del Metro",
+        ficha: FICHA_DE_CAPA[c.id],
+      })),
+    );
+  // Lo demás que traigan los archivos (por ejemplo, las manzanas de Catastro), sin repetir lo que ya salió.
+  demas(deCiudad);
+  demas(deVerde);
+  demas(deLasCapas);
   if (relieve) items.push(el("li", {}, enlace(fichaRelieve.nombre, fichaRelieve.url_ficha), `: el relieve de los cerros${relieve.generado ? `, recortado el ${fechaClara(relieve.generado)}` : ""} · ${fichaRelieve.licencia.nombre}`));
   if (archivo?.generado) items.push(el("li", {}, `El archivo de lugares se armó el ${fechaClara(archivo.generado)}.`));
   lista.replaceChildren(...items);
@@ -621,9 +829,11 @@ async function arrancar(): Promise<void> {
   }
 
   const relieve: Relieve | null = indiceRelieve ? { ruta: `${URL_RELIEVE}${indiceRelieve.ruta}`, minzoom: indiceRelieve.minzoom, maxzoom: indiceRelieve.maxzoom, caja: indiceRelieve.caja, codificacion: indiceRelieve.codificacion } : null;
-  const abierto = await modulo.Mapa.abrir($("mapa"), { teselas: URL_TESELAS, verde: URL_VERDE }, relieve, margenDelPanel());
+  const abierto = await modulo.Mapa.abrir($("mapa"), { teselas: URL_TESELAS, verde: URL_VERDE, capas: URL_CAPAS }, relieve, margenDelPanel());
   mapa = abierto.mapa;
-  const { cabecera, cabeceraVerde } = abierto;
+  const { cabecera, cabeceraVerde, cabeceraCapas } = abierto;
+  disponibles = mapa.disponibles;
+  armarCapas(cabecera?.metadatos ?? null, cabeceraCapas?.metadatos ?? null, cabeceraCapas !== null);
   // Solo con el servidor de desarrollo: para revisar el mapa desde la consola del navegador.
   if (import.meta.env.DEV) (globalThis as Record<string, unknown>)["mapaLiviano"] = mapa;
   if (abierto.problema || !cabecera) avisos.unshift("No está el archivo de las construcciones de la ciudad: el mapa abre sin edificios.");
@@ -637,10 +847,12 @@ async function arrancar(): Promise<void> {
     nodo.textContent = ejemplo;
     nodo.hidden = false;
   }
-  pintarFuentes(archivo, cabecera?.metadatos ?? null, cabeceraVerde?.metadatos ?? null, indiceRelieve);
+  pintarFuentes(archivo, cabecera?.metadatos ?? null, cabeceraVerde?.metadatos ?? null, indiceRelieve, cabeceraCapas?.metadatos ?? null);
 
   mapa.ponerLugares(todos);
   mapa.encender(encendidos, todos);
+  // Las capas que traía el enlace, si se pueden encender con estos archivos.
+  ponerCapas(capas);
 
   const lienzo = mapa.gl.getCanvas();
   lienzo.setAttribute("aria-label", "Mapa 3D de Bogotá. Flechas para moverte, más y menos para acercarte, Mayúscula con flechas para girar, Enter para ver la ficha de lo que está en el centro. La lista de lugares es la alternativa al mapa.");

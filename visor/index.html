@@ -42,9 +42,15 @@
             <button type="button" class="boton" id="tema" aria-label="Tema: automático">Tema</button>
           </div>
           <p class="ejemplo" id="ejemplo" hidden></p>
+          <p class="aviso-puntos" id="aviso-puntos" hidden>Las capas de la ciudad están pintando las construcciones: por ahora los lugares se ven solo como puntos.</p>
           <div class="bloques" id="bloques" tabindex="-1" role="group" aria-label="Encender y apagar lugares en el mapa"></div>
+          <section class="capas" id="capas" aria-labelledby="capas-titulo">
+            <h2 id="capas-titulo">Capas de la ciudad</h2>
+            <p class="nota">Arrancan apagadas. Enciende la que quieras ver.</p>
+            <div id="capas-cuerpo"><p class="nota">Abriendo las capas…</p></div>
+          </section>
           <section class="verde" id="verde" aria-labelledby="verde-titulo">
-            <h2 id="verde-titulo">Lo verde, siempre a la vista</h2>
+            <h2 id="verde-titulo">Lo verde y el agua, siempre a la vista</h2>
             <div id="verde-cuerpo"></div>
           </section>
         </div>
