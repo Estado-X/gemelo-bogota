@@ -17,7 +17,7 @@ import fichaParques from "../../catalogo/fuentes/idrd-parques.json";
 import fichaPredios from "../../catalogo/fuentes/catastro-predios.json";
 import fichaRelieve from "../../catalogo/fuentes/ideca-modelo-digital-terreno-2025.json";
 import { ARCHIVO_CAPAS, ARCHIVO_EQUIPAMIENTOS, ARCHIVO_TESELAS, ARCHIVO_VERDE, CAPA_AGUA, CAPA_ARBOLES, CAPA_ESTRUCTURA, CAPA_PARQUES, type ArchivoEquipamientos, type Equipamiento, type IdCategoriaLiviana, type Subtipo } from "../../src/ciudad-liviana";
-import { simboloCroma } from "./marca";
+import { isotipoEstadoX } from "./marca";
 import { avisar, el, variable } from "./dom";
 import {
   AMENAZAS,
@@ -155,7 +155,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
   mapa?.repintar();
 });
 
-$("marca").append(simboloCroma(16, null));
+$("marca").append(isotipoEstadoX(14));
 
 // ───────────────────────────── El panel: bloques y tipos ─────────────────────────────
 

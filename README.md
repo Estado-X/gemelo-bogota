@@ -174,7 +174,7 @@ El repositorio también está hecho para trabajar con asistentes de IA, no solo 
 
 [MIT](LICENSE). La elegimos porque es la forma más simple de que una entidad pública o sus contratistas adopten el código sin trámites, y porque un bien común no debería pedir permiso para usarse.
 
-Los principios y la identidad visual vienen de [Paradero](https://github.com/croma-labs/paradero), de Croma, también con licencia MIT. El símbolo y el nombre de Croma son de Croma y aparecen aquí solo porque esta es una propuesta para Croma. El detalle está en [`CREDITOS.md`](CREDITOS.md).
+Los principios y la identidad visual vienen de [Paradero](https://github.com/croma-labs/paradero), de Croma, también con licencia MIT. El nombre de Croma es de Croma y aparece aquí solo porque esta es una propuesta para Croma. El logo de arriba del visor es el isotipo de Estado X, que hace la propuesta. El detalle está en [`CREDITOS.md`](CREDITOS.md).
 
 Las fuentes Geist y Geist Mono vienen con la [SIL Open Font License 1.1](https://openfontlicense.org).
 

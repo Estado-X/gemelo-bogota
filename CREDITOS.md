@@ -9,7 +9,7 @@ Este repositorio toma como punto de partida los principios, la forma de trabajar
 - La paleta clara y oscura, la escala de señales y las reglas de diseño vienen de `src/theme/palettes.ts` y `docs/DESIGN.md` de Paradero.
 - El ritmo del movimiento del visor (500 ms al aparecer, 200 ms al salir, 420 ms con una subida de 8 px para lo que llega, curva `bezier(0.22, 1, 0.36, 1)`) viene de `src/theme/motion.ts` de Paradero.
 - La regla de honestidad con el dato, la caché compartida y la forma de documentar siguen su README.
-- El símbolo y el nombre de Croma son de Croma. Aparecen aquí solo porque este repositorio es una propuesta para Croma, y no implican que Croma lo haya hecho ni aprobado.
+- El nombre de Croma es de Croma. Aparece aquí solo porque este repositorio es una propuesta para Croma, y no implica que Croma lo haya hecho ni aprobado. El símbolo de Croma ya no se usa: desde el 4 de diciembre de 2026, arriba del visor va el isotipo de Estado X (`visor/src/marca.ts`), tomado de los logos maestros de Estado X.
 
 ## Tipografías
 
