@@ -27,7 +27,7 @@ El gemelo crece por los siete sistemas de [`MARCO.md`](MARCO.md). Antes de la ve
 ### Para todas las personas
 
 - **Medir WCAG 2.2 AA** con lector de pantalla, solo teclado, zoom y contraste, escribir el resultado en [`ESTANDAR_DPG.md`](ESTANDAR_DPG.md) y arreglar lo que falle. Hasta entonces es una meta, no un logro.
-- **Publicarlo en la web,** para quien no quiera clonar nada: `npm run visor:construir` ya lo deja listo para cualquier servidor de archivos que acepte pedidos por rangos. Dónde y con qué nombre se publica lo decide Croma.
+- ~~**Publicarlo en la web**~~ hecho el 3 dic 2026: https://estado-x.github.io/gemelo-bogota/, en GitHub Pages desde este mismo repositorio. Un dominio propio, si se quiere, se decide con Croma.
 
 ### Con Croma
 

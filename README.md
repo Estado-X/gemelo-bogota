@@ -2,6 +2,8 @@
 
 **La ciudad, en datos, como es.** Toda Bogotá en 3D, abierta y liviana: cada construcción de Catastro; los colegios, la salud, la seguridad y las emergencias, la movilidad y la cultura con su nombre oficial y su dirección revisada; los árboles y los parques siempre a la vista. Y un conector para que los asistentes de IA le pregunten a la ciudad citando de dónde sale cada dato.
 
+**[Míralo en la web](https://estado-x.github.io/gemelo-bogota/)**, sin instalar nada.
+
 Versión 1.0 · Bien público digital propuesto · Datos abiertos de Bogotá · Licencia MIT · Propuesta de Estado X para Croma · no es un producto de Croma.
 
 ![Toda Bogotá en gris desde el Centro hacia Monserrate, con los lugares como puntos de color por bloque y el panel de bloques a la izquierda](docs/v1-inicio.jpg)
@@ -57,7 +59,9 @@ Dónde está cada indicador hoy y qué falta antes de postular: [`docs/ESTANDAR_
 
 ## Correrlo
 
-Necesitas [Node.js](https://nodejs.org) 22 o más nuevo y git. El repositorio pesa unos 100 MB, casi todo la ciudad.
+Para solo mirarlo no hace falta instalar nada: está en **https://estado-x.github.io/gemelo-bogota/**. Tu navegador lee la ciudad por pedazos, solo la parte que estás mirando.
+
+Para correrlo en tu computador necesitas [Node.js](https://nodejs.org) 22 o más nuevo y git. El repositorio pesa unos 100 MB, casi todo la ciudad.
 
 ```bash
 git clone https://github.com/Estado-X/gemelo-bogota
@@ -109,7 +113,7 @@ Lo pesado se calcula una vez, en el computador que tiene la copia de la ciudad. 
 | Comando | Qué hace |
 | --- | --- |
 | `npm run visor` | El visor: toda Bogotá en una pantalla |
-| `npm run visor:construir` | El visor listo para publicar en cualquier servidor de archivos, con sus datos al lado |
+| `npm run visor:construir` | El visor listo para publicar en cualquier servidor de archivos, con sus datos al lado. Así se publica en GitHub Pages con cada cambio en `main` (`.github/workflows/publicar-visor.yml`) |
 | `npm run pregunta` | Arranca «Pregúntale a Bogotá» |
 | `npm run check` | Tipos, catálogo y pruebas: tiene que pasar antes de cada cambio |
 | `npm run catalogo` | Revisa el catálogo y reescribe [`docs/CATALOGO.md`](docs/CATALOGO.md) |
@@ -136,7 +140,6 @@ TypeScript estricto · Zod · MapLibre · PMTiles · Vite · Model Context Proto
 - **Los paraderos del SITP,** sin llenar el mapa de puntos.
 - **Medir la accesibilidad** con lector de pantalla, teclado y contraste, y arreglar lo que falle.
 - **Lo en vivo y el riesgo en el visor,** no solo en el conector.
-- **Toda Bogotá en la web,** para quien no quiera clonar nada. Dónde y con qué nombre se publica lo decide Croma.
 
 La hoja de ruta completa está en [`docs/HOJA_DE_RUTA.md`](docs/HOJA_DE_RUTA.md).
 
@@ -166,4 +169,4 @@ Los datos son de las entidades que los publican, cada uno con su licencia, tal c
 
 ---
 
-**In English.** Gemelo de Bogotá 1.0 is an open digital twin of Bogotá. The whole city ships inside the repository in 3D: every Catastro building with its height, use and city block; schools, health providers, police stations, CAI, fire stations, TransMilenio and metro stations and cultural venues with their official names and addresses checked against Catastro's address plates; and every street tree, park and protected green area, always visible. A one-screen viewer needs no account and no keys, and an MCP connector lets AI assistants query the city and cite their sources. It is a proposal from Estado X to Croma, built on Paradero's principles; it is not a Croma product. Proposed as a digital public good and offered at no cost to the City of Bogotá's agencies to adopt. MIT licensed.
+**In English.** Gemelo de Bogotá 1.0 is an open digital twin of Bogotá. The whole city ships inside the repository in 3D: every Catastro building with its height, use and city block; schools, health providers, police stations, CAI, fire stations, TransMilenio and metro stations and cultural venues with their official names and addresses checked against Catastro's address plates; and every street tree, park and protected green area, always visible. A one-screen viewer needs no account and no keys and runs in the browser at https://estado-x.github.io/gemelo-bogota/, and an MCP connector lets AI assistants query the city and cite their sources. It is a proposal from Estado X to Croma, built on Paradero's principles; it is not a Croma product. Proposed as a digital public good and offered at no cost to the City of Bogotá's agencies to adopt. MIT licensed.
