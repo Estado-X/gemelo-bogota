@@ -1,16 +1,24 @@
 /**
- * Contrato de la ciudad liviana (v1).
+ * Contrato de la ciudad liviana (v1.1).
  *
- * Toda Bogotá en 3D cabe en tres archivos dentro del repositorio, para que quien lo clone la vea
+ * Toda Bogotá en 3D cabe en cuatro archivos dentro del repositorio, para que quien lo clone la vea
  * sin cuenta, sin llaves y sin la copia completa de la ciudad:
  *
  *  - `bogota.pmtiles`: todas las construcciones de Catastro en teselas vectoriales (un solo archivo
- *    PMTiles v3, leído con la librería `pmtiles`). Cada construcción lleva solo lo que el visor pinta.
- *  - `verde.pmtiles`: lo verde de toda Bogotá, que el visor muestra siempre: los árboles del
- *    Jardín Botánico, los parques del IDRD y la estructura ecológica principal del POT.
+ *    PMTiles v3, leído con la librería `pmtiles`). Cada construcción lleva solo lo que el visor pinta,
+ *    también el estrato de su manzana y las amenazas altas del POT en las que cae (v1.1).
+ *  - `verde.pmtiles`: lo verde y el agua de toda Bogotá, que el visor muestra siempre: los árboles del
+ *    Jardín Botánico, los parques del IDRD, la estructura ecológica principal del POT y, desde la v1.1,
+ *    los cuerpos de agua del Acueducto.
+ *  - `capas.pmtiles` (v1.1): las capas que se encienden en el panel y arrancan apagadas: las cuatro
+ *    amenazas del POT con su categoría y el trazado de la Línea 1 del Metro.
  *  - `equipamientos.json`: los lugares por bloques (educación, salud, seguridad y emergencias,
  *    movilidad, cultura) con su nombre oficial, su tipo, su dirección revisada contra las placas
  *    de Catastro y su manzana. El visor los dibuja como puntos de color y pinta su edificio.
+ *
+ * Los tres PMTiles traen en sus metadatos `fuentes`: una lista de
+ * `{ id, nombre, bajada, licencia, url }` (la forma de `ArchivoEquipamientos.fuentes`), con cada
+ * fuente del catálogo que usa el archivo. El visor la muestra en «Fuentes y fechas».
  *
  * Lo escribe `scripts/ciudad-liviana.ts` (npm run ciudad-liviana) y lo lee `visor/`.
  * Si cambia algo aquí, cambia en los dos lados.
@@ -34,6 +42,46 @@ export const CAPA_CONSTRUCCIONES = "construcciones";
 export const CAPA_ARBOLES = "arboles";
 export const CAPA_PARQUES = "parques";
 export const CAPA_ESTRUCTURA = "estructura-ecologica";
+/** v1.1: los cuerpos de agua del Acueducto (humedales, lagos, canales), siempre visibles, con `PropiedadesVerde`. */
+export const CAPA_AGUA = "agua";
+
+/** v1.1: las capas que se encienden en el panel (arrancan apagadas), en su propio archivo. */
+export const ARCHIVO_CAPAS = "capas.pmtiles";
+
+/**
+ * Las cuatro amenazas del POT que trae la copia de la ciudad, como bits (una construcción puede caer en
+ * varias). El encharcamiento no está: la fuente solo se publica como un archivo de 1,56 GB.
+ */
+export const BIT_AMENAZA = {
+  inundacion: 1,
+  jarillon: 2,
+  movimiento: 4,
+  incendio: 8,
+} as const;
+export type IdAmenaza = keyof typeof BIT_AMENAZA;
+
+/** La capa de cada amenaza dentro de `capas.pmtiles`. */
+export const CAPA_AMENAZA: Record<IdAmenaza, string> = {
+  inundacion: "amenaza-inundacion",
+  jarillon: "amenaza-jarillon",
+  movimiento: "amenaza-movimiento-masa",
+  incendio: "amenaza-incendio",
+};
+
+/**
+ * Cada zona de amenaza en `capas.pmtiles`.
+ *  - `g`: la categoría del POT, 1 baja, 2 media o 3 alta (dominio leído del servicio). Una zona con
+ *    otro valor en la fuente no entra al archivo; cuántas quedaron fuera se dice en el LEEME.
+ */
+export interface PropiedadesAmenaza {
+  g: 1 | 2 | 3;
+}
+
+/** El trazado de la Línea 1 del Metro, como línea, en `capas.pmtiles`, con `n` = su nombre según la fuente. */
+export const CAPA_METRO = "metro-linea-1";
+export interface PropiedadesMetro {
+  n?: string;
+}
 
 /**
  * Cada árbol de `verde.pmtiles` (capa `arboles`). Nombres de una letra para que pese poco.
@@ -91,6 +139,11 @@ export type Subtipo = (typeof SUBTIPOS)[IdCategoriaLiviana][number];
  *    sus equipamientos en `equipamientos.json` (campo `edificio`).
  *  - `m`: en todas las que caen en una manzana catastral: su código (el mismo de `Equipamiento.manzana`),
  *    para que la ficha de cualquier construcción diga su manzana y liste lo que hay en ella (v1).
+ *  - `s` (v1.1): el estrato socioeconómico de su manzana según Planeación (1 a 6); 0 = la manzana
+ *    no tiene estrato asignado (por ejemplo, no residencial); ausente = no casó con la estratificación.
+ *    La manzana de Planeación es el código de Catastro sin su 7.º carácter.
+ *  - `x` (v1.1): las amenazas del POT con categoría **alta** en las que cae la construcción (un punto
+ *    dentro de su huella), como suma de bits `BIT_AMENAZA`; ausente = ninguna alta.
  */
 export interface PropiedadesConstruccion {
   a: number;
@@ -98,6 +151,8 @@ export interface PropiedadesConstruccion {
   u?: number;
   e?: number;
   m?: string;
+  s?: number;
+  x?: number;
 }
 
 /** Cómo quedó pegado un equipamiento a su construcción. */
