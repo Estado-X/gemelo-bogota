@@ -1,0 +1,54 @@
+{
+  "id": "scj-cai",
+  "nombre": "Comandos de Atención Inmediata (CAI)",
+  "entidad": "Secretaría Distrital de Seguridad, Convivencia y Justicia (SCJ)",
+  "dominio": "servicios",
+  "sistema": "equipamientos",
+  "descripcion": "Los Comandos de Atención Inmediata de la Policía en Bogotá: unidades policiales con una jurisdicción, con nombre, dirección, horario y la UPL, el sector catastral y la localidad donde están.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/centro-de-atencion-accion-para-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://oaiee.scj.gov.co/agc/rest/services/Tematicos_NR/EquipamientoPMSDSCJ/MapServer/22",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-CompartirIgual 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "anual",
+    "ultima": "2026-07-31",
+    "nota": "La ficha del portal dice frecuencia «Anual» y fue modificada el 2026-07-31. La capa dice «Fecha de corte 30 junio 2026» y su campo CAIFECHA_C es 2026-06-30 en los 158 CAI."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 3,
+    "campos_utiles": [
+      "CAINOMBRE",
+      "CAIDIR_SIT",
+      "CAIHORARIO",
+      "CAIIUUPLOC",
+      "CAIIUSCATA",
+      "CAIIULOCAL",
+      "CAIFECHA_C"
+    ],
+    "nota": "3 CAI en el Centro y 158 en toda la ciudad (returnCountOnly, 2026-12-03). La capa también trae teléfono, correo y contacto: no se piden."
+  },
+  "verificacion": {
+    "fecha": "2026-12-03",
+    "estado": "responde",
+    "como": "Leí la ficha JSON de la capa 22 (campos, supportedQueryFormats con geoJSON y la descripción con la fecha de corte), la conté con returnCountOnly en toda la ciudad y en el rectángulo del Centro, y leí la ficha del portal de datos abiertos (API CKAN: licencia CC-BY-SA-4.0, frecuencia Anual, modificada el 2026-07-31)."
+  },
+  "limites": [
+    "El 2026-11-22 la misma capa devolvió un error de la base de datos (ORA-29902) al contar en el Centro; el 2026-12-03 respondió bien. Puede volver a fallar.",
+    "Los archivos completos del portal (GeoJSON, SHP, GPKG) traen teléfono, correo y contacto de cada CAI: por eso se pide al servicio solo el nombre y, aparte, la dirección.",
+    "En 4 de los 158 el estado del proyecto (CAIEST_PRO) dice «02» en vez de «Terminado»; la capa no explica ese código.",
+    "Licencia CompartirIgual (CC BY-SA 4.0)."
+  ]
+}

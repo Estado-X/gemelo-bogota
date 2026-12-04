@@ -1,0 +1,40 @@
+name: Una idea
+description: Algo que el gemelo podría mostrar, responder o hacer mejor.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Las mejores ideas empiezan por una pregunta de verdad sobre la ciudad. No hace falta saber programar para proponer una.
+  - type: textarea
+    id: pregunta
+    attributes:
+      label: ¿Qué te gustaría poder ver o preguntarle a Bogotá?
+      placeholder: "Ej.: ¿Cuántos colegios quedan a más de un kilómetro del paradero más cercano?"
+    validations:
+      required: true
+  - type: textarea
+    id: para-quien
+    attributes:
+      label: ¿A quién le sirve y para qué?
+      description: Una vecina, un concejal, una entidad, un investigador… y qué haría con la respuesta.
+  - type: textarea
+    id: datos
+    attributes:
+      label: ¿Con qué datos abiertos se podría hacer?
+      description: Si sabes de una fuente oficial, pon el enlace. Si no, no importa.
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: ¿De qué sistema de la ciudad es?
+      description: Los siete sistemas están en docs/MARCO.md.
+      options:
+        - Suelo y construcción
+        - Servicios públicos y redes
+        - Movilidad
+        - Ambiente y estructura ecológica
+        - Riesgo
+        - Equipamientos y espacio público
+        - Población y economía
+        - Varios o no sé

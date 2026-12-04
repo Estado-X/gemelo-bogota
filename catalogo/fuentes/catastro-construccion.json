@@ -1,0 +1,52 @@
+{
+  "id": "catastro-construccion",
+  "nombre": "Construcciones",
+  "entidad": "Unidad Administrativa Especial de Catastro Distrital (UAECD)",
+  "dominio": "territorio",
+  "sistema": "suelo",
+  "descripcion": "Huellas de las construcciones de Bogotá con número de pisos, sótanos y elevación, ligadas al lote.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/construccion",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/catastro/construccion/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "mensual",
+    "ultima": "2026-11-04",
+    "nota": "Las descargas de archivo se publican cada mes; la ficha se modificó el 2026-11-04."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 11110,
+    "campos_utiles": [
+      "CONNPISOS",
+      "CONNSOTANO",
+      "CONELEVACI",
+      "LOTECODIGO",
+      "CONCODIGO",
+      "CONALTURA"
+    ],
+    "nota": "CONNPISOS es el mejor campo de altura: viene con valor mayor que 0 en 10.956 de 11.110 construcciones del Centro. CONALTURA solo tiene valor mayor que 0 en 724 y suele traer 0 o -1 como valor vacío. CONELEVACI parece pisos más sótanos. La capa devuelve máximo 2.000 por consulta."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "No hay altura en metros fiable: CONALTURA casi siempre es 0 o -1, así que la altura debe estimarse como pisos por altura de piso.",
+    "Descarga completa: GeoJSON de unos 313 MB (zip), GPKG de unos 393 MB (zip); no se bajaron.",
+    "La ficha no declara frecuencia; se dedujo de los recursos mensuales."
+  ]
+}

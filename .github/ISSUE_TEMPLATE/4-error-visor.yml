@@ -1,0 +1,44 @@
+name: Un error del visor
+description: El mapa no abre, se congela, se ve mal o hace algo que no debería.
+title: "Error: "
+labels: ["error"]
+body:
+  - type: textarea
+    id: pasos
+    attributes:
+      label: ¿Qué hiciste?
+      description: Los pasos, en orden, para que nos pase lo mismo.
+      placeholder: |
+        1. Abrí npm run visor
+        2. Apagué «Salud»
+        3. Toqué un edificio del Centro
+    validations:
+      required: true
+  - type: textarea
+    id: esperabas
+    attributes:
+      label: ¿Qué esperabas que pasara, y qué pasó?
+    validations:
+      required: true
+  - type: input
+    id: enlace
+    attributes:
+      label: El enlace de la página
+      description: La dirección que muestra el navegador, con lo que va después de `?ver=`, para ver lo mismo que tú.
+      placeholder: "Ej.: http://localhost:5173/?ver=salud,cultura"
+  - type: input
+    id: equipo
+    attributes:
+      label: Navegador y sistema
+      placeholder: "Ej.: Chrome en macOS, o Firefox en Windows 11"
+  - type: input
+    id: version
+    attributes:
+      label: Versión del repositorio
+      description: La salida de `git log -1 --format=%h`, si la tienes.
+  - type: textarea
+    id: consola
+    attributes:
+      label: Lo que dice la consola del navegador
+      description: Si sabes abrirla (F12), copia aquí los errores en rojo. Revisa que no tengan llaves ni contraseñas.
+      render: text

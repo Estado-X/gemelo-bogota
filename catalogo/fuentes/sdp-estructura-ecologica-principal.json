@@ -1,0 +1,53 @@
+{
+  "id": "sdp-estructura-ecologica-principal",
+  "nombre": "POT: Estructura Ecológica Principal",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "ambiente",
+  "sistema": "ambiente",
+  "descripcion": "Polígonos de la Estructura Ecológica Principal del POT (Decreto 555 de 2021), ordenadora del territorio: áreas protegidas, sistema hídrico, parques y suelo de protección, con su componente, categoría y elemento.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/estructura-ecologica-principal-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://sinu.sdp.gov.co/serverp/rest/services/POT555/ESTRUCTURA_ECOL%C3%93GICA_PRINCIPAL/MapServer/43",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-10-14",
+    "nota": "Ficha modificada el 2026-10-14; no declara cada cuánto se renueva."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 5,
+    "campos_utiles": [
+      "COMPONENTE",
+      "CATEGORIA",
+      "ELEMENTO",
+      "AREA_AMBIENTAL",
+      "NOMBRE_TOTAL",
+      "NORMATIVA"
+    ],
+    "nota": "5 polígonos en el Centro y 4.553 en la ciudad en la capa 43 «Estructura Ecológica Principal - EEP»."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN), la lista de capas del servicio y la ficha JSON de la capa 43, y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "La ficha del portal apunta a la capa 44 del servidor serviciosg.sdp.gov.co, que el 2026-11-22 contestó «Service not started» (error 500). La capa que responde es la 43 del servidor sinu, cuya carpeta se llama ESTRUCTURA_ECOLÓGICA_PRINCIPAL (con tilde).",
+    "Es la capa agregada de todos los elementos; el mismo servicio tiene capas aparte para el sistema hídrico (2), los cuerpos de agua naturales y artificiales (19 y 20), los páramos (18), las áreas protegidas del SINAP (21 y 22) y el Sistema Distrital de Áreas Protegidas (41: 43 polígonos y ninguno en el Centro). Esas capas no se probaron una por una.",
+    "Para humedales: no leí los valores de CATEGORIA y ELEMENTO, así que no sé cuáles polígonos son humedales.",
+    "La descarga completa en GeoJSON pesa unos 123 MB; no se bajó."
+  ]
+}

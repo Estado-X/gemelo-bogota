@@ -1,0 +1,57 @@
+name: Un dato equivocado o viejo
+description: Algo en el mapa, en el conector o en los documentos no es como la ciudad es hoy.
+title: "Dato: "
+labels: ["dato"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. Cada dato del gemelo viene de una entidad del Distrito, así que nos sirve mucho saber cómo sabes que está mal.
+
+        **No pongas datos de personas:** ni tu dirección de casa, ni nombres, ni teléfonos. Basta con el barrio, la esquina o el nombre del lugar público.
+  - type: dropdown
+    id: donde
+    attributes:
+      label: ¿Dónde lo viste?
+      options:
+        - El visor (npm run visor)
+        - Pregúntale a Bogotá (el conector)
+        - El README o los documentos
+        - Otro lugar
+    validations:
+      required: true
+  - type: input
+    id: lugar
+    attributes:
+      label: ¿En qué parte de la ciudad?
+      description: El barrio, la esquina, el nombre del lugar o del edificio público.
+      placeholder: "Ej.: Biblioteca Luis Ángel Arango, La Candelaria"
+    validations:
+      required: true
+  - type: textarea
+    id: dice
+    attributes:
+      label: ¿Qué dice el gemelo?
+      description: Lo que aparece, tal cual. Si puedes, una captura de pantalla.
+    validations:
+      required: true
+  - type: textarea
+    id: deberia
+    attributes:
+      label: ¿Qué debería decir, y cómo lo sabes?
+      description: Por ejemplo, «el colegio cerró en 2025» o «la entidad ya publicó una versión nueva», con el enlace a la fuente si lo tienes.
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: La fuente, si la sabes
+      description: El id de la ficha en catalogo/fuentes/ o la entidad que publica el dato. Si no la sabes, déjalo en blanco.
+      placeholder: "Ej.: sds-ips-salud"
+  - type: checkboxes
+    id: sin-datos-personales
+    attributes:
+      label: Antes de enviarlo
+      options:
+        - label: Este reporte no trae datos de personas.
+          required: true

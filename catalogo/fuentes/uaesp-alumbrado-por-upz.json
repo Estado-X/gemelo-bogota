@@ -1,0 +1,55 @@
+{
+  "id": "uaesp-alumbrado-por-upz",
+  "nombre": "Alumbrado público por UPZ (UAESP)",
+  "entidad": "Unidad Administrativa Especial de Servicios Públicos (UAESP)",
+  "dominio": "servicios",
+  "sistema": "servicios",
+  "descripcion": "Polígonos de las UPZ con las luminarias de alumbrado público por tecnología (LED, haluro metálico y sodio) y su total. El alumbrado público es el servicio inherente al de energía eléctrica que da visibilidad al espacio público.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/luminarias_upz-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/serviciospublicos/sistemaalumbradopublico/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "wms",
+      "wfs"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-CompartirIgual 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2022-05-19",
+    "nota": "Ficha modificada el 2022-05-19; tiene más de cuatro años y no declara cada cuánto se renueva."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 6,
+    "campos_utiles": [
+      "CODIGO_UPZ",
+      "NOMBRE",
+      "LED",
+      "MH",
+      "NA",
+      "TOTAL"
+    ],
+    "nota": "6 polígonos de UPZ en el Centro y 112 en la ciudad. Tres filas de prueba (Santa Bárbara, Santa Cecilia y El Prado) traen entre 3.674 y 5.080 luminarias en total."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad. Leí tres filas de prueba."
+  },
+  "limites": [
+    "Es un total por UPZ, no el inventario de luminarias punto a punto. El servicio tiene tres capas (0 sodio, 1 haluro metálico, 2 LED) y solo probé la 0: su descripción habla de «valor medio» de luminarias de sodio, pero los valores de las filas parecen conteos (LED, MH, NA y TOTAL); no sé cuál es la lectura correcta.",
+    "Trae los polígonos de las 112 UPZ con su código y su nombre, pero es una capa de alumbrado de 2022, no la capa oficial de límites de UPZ de la SDP; sus bordes pueden estar desactualizados.",
+    "Las consultas son lentas: unos 6 segundos por conteo el 2026-11-22.",
+    "Energía eléctrica: no encontré las redes eléctricas (líneas, postes, subestaciones) como capa abierta oficial. La SDP publica como descarga «Capacidad eléctrica» y «Área análisis instalación subestación» del POT (CC BY 4.0, 2022-11-16; GeoJSON de unos 1 MB y 41 KB) que no probé. En OpenStreetMap, el rectángulo de Bogotá (4,45 a 4,85 N; -74,25 a -73,99 O, que también toca municipios vecinos) trae 2.386 torres eléctricas y 73 subestaciones según un conteo del 2026-11-22 sin bajar datos; el conteo de líneas falló porque el servidor estaba saturado. Los datos de OpenStreetMap son ODbL y no se verificaron aquí."
+  ]
+}

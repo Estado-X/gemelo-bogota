@@ -1,0 +1,54 @@
+{
+  "id": "eaab-alcantarillado-sanitario-pozos",
+  "nombre": "Pozos del alcantarillado sanitario (EAAB)",
+  "entidad": "Empresa de Acueducto y Alcantarillado de Bogotá (EAAB-ESP)",
+  "dominio": "servicios",
+  "sistema": "servicios",
+  "descripcion": "Pozos del sistema de alcantarillado sanitario o combinado: estructuras con tapa removible que unen colectores y permiten ventilación, acceso y mantenimiento.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/pozos-sanitarios",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://www.acueducto.com.co/sigueserverpublish/rest/services/ACUEDUCTO_SERVICIOS/AlcantarilladoSanitario/MapServer/4",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-NoComercial-SinDerivadas 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2022-10-15",
+    "nota": "Ficha modificada el 2022-10-15; el servicio cita datos de la Dirección de Información Técnica y Geográfica de la EAAB de 2022."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": false,
+    "elementos": null,
+    "campos_utiles": [
+      "COD_POZO",
+      "DOMTIPOSISTEMA",
+      "COTATERRENO",
+      "COTAFONDO",
+      "FECHAINSTALACION",
+      "DOMESTADOENRED",
+      "DOMESTADOFISICO"
+    ],
+    "nota": "El conteo en toda la ciudad responde (155.550 pozos), pero el conteo por zona falló con un error de la base de datos de la EAAB (ORA-29902) el 2026-11-22."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, y consulté returnCountOnly en toda la ciudad (155.550). La consulta por rectángulo falló."
+  },
+  "limites": [
+    "LICENCIA RESTRICTIVA (CC BY-NC-ND 4.0): no permite uso comercial ni obras derivadas. No conviene redistribuir estos datos en este repositorio ni mezclarlos en capas derivadas sin permiso de la EAAB.",
+    "La consulta por zona falló (error ORA-29902, «lost RPC connection») en la base de datos de origen; no se pudo contar cuántos pozos caen en el Centro.",
+    "Las otras redes de la EAAB en el portal (sumideros, pozos y pondajes pluviales, subsectores de acueducto) aparecen con CC BY-NC-ND 4.0, «other-open» u «other-closed» según el conjunto; lo vi en el listado de búsqueda del portal, no abrí cada ficha. La conducción de acueducto («other-open», capa 1 de Red_Acueducto) tiene 207 tramos en la ciudad y 0 en el Centro y no tiene ficha propia aquí.",
+    "Hay un campo de dirección (DIRECCION) y de contrato y obra; no leí sus valores."
+  ]
+}

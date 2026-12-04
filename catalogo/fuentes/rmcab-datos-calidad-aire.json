@@ -1,0 +1,42 @@
+{
+  "id": "rmcab-datos-calidad-aire",
+  "nombre": "RMCAB: mediciones de calidad del aire (IBOCA, PM10, PM2.5, ozono)",
+  "entidad": "Secretaría Distrital de Ambiente (SDA)",
+  "dominio": "ambiente",
+  "sistema": "ambiente",
+  "descripcion": "Concentraciones horarias, mensuales y anuales de contaminantes e índice IBOCA por estación de la red de monitoreo.",
+  "url_ficha": "http://iboca.ambientebogota.gov.co/publicaciones/176/consulta-de-datos/",
+  "acceso": {
+    "tipo": "api",
+    "url": "http://iboca.ambientebogota.gov.co:8080/geoserver/sda_ca/ows?service=wfs&version=2.0.0&request=GetCapabilities",
+    "formatos": [
+      "wfs",
+      "wms"
+    ]
+  },
+  "licencia": {
+    "nombre": "no indicada",
+    "url": null,
+    "verificada": false
+  },
+  "actualizacion": {
+    "frecuencia": "desconocida",
+    "ultima": null,
+    "nota": "La página de consulta dice «Última modificación 27/12/2023»; no declara frecuencia."
+  },
+  "geometria": "punto",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "no-responde",
+    "como": "Leí la página de consulta de datos de IBOCA y volví a probar el GetCapabilities del WFS: la conexión al puerto 8080 falló otra vez (sin respuesta). El sitio iboca.ambientebogota.gov.co y el mapa rmcab.ambientebogota.gov.co/home/map siguen cargando (HTTP 200). Busqué rutas alternas: ver «Límites»."
+  },
+  "limites": [
+    "El WFS y el WMS documentados no responden (conexión fallida al puerto 8080, revisado dos veces el 2026-11-22).",
+    "La página no declara licencia ni términos de uso.",
+    "No hay API REST oficial documentada; el mapa de RMCAB usa rutas internas (por ejemplo ajax/getAllStations) que no están documentadas y no usé.",
+    "Ruta alterna que responde: el reporte del IDEAM (SISAIRE) en datos.gov.co trae 22 estaciones de Bogotá con licencia CC BY-SA 4.0 y mediciones horarias de 2020 a 2026, pero se actualiza una vez al año; ver la ficha «ideam-sisaire-calidad-aire».",
+    "Otra ruta alterna: la SDA publica 17 servicios de mapas en mapas.ambientebogota.gov.co/server/rest/services/Calidad_aire (promedios anuales de PM10, PM2.5 y ozono, y de temperatura, viento y lluvia, además de las estaciones); no probé sus capas ni su licencia.",
+    "OpenAQ reproduce RMCAB pero una búsqueda lo reporta desactualizado (2022); no lo verifiqué."
+  ]
+}

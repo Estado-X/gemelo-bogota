@@ -1,0 +1,41 @@
+{
+  "id": "catastro-predios",
+  "nombre": "Predios",
+  "entidad": "Unidad Administrativa Especial de Catastro Distrital (UAECD)",
+  "dominio": "territorio",
+  "sistema": "suelo",
+  "descripcion": "Tabla de los predios de Bogotá con su código de lote (BARMANPRE), su uso principal según Catastro (PRECUSO), el área de ese uso y su destino económico. No trae formas: se une al lote y a sus construcciones por el código.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/predios-bogota",
+  "acceso": {
+    "tipo": "descarga",
+    "url": "https://datosabiertos.bogota.gov.co/dataset/e812efbe-acc3-4e70-9bfc-30fd2134afdd/resource/9fda14de-95bf-46d7-8ae3-155786975fe3/download/tpredio.csv.10.26.zip",
+    "formatos": [
+      "csv",
+      "dbf",
+      "esri-rest"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "mensual",
+    "ultima": "2026-11-05",
+    "nota": "El portal publica una versión por mes (08.26, 09.26 y 10.26 el 2026-11-22); la versión actual (10.26) se subió el 2026-11-05."
+  },
+  "geometria": "ninguna",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal (API CKAN, package_show de predios-bogota: licencia CC BY 4.0 y los recursos con su tamaño) y la ficha JSON de la tabla en el servicio de Catastro (catastro/lote/MapServer/3), con los dominios de PRECUSO (85 usos) y PRECDESTIN (28 destinos)."
+  },
+  "limites": [
+    "La tabla trae dirección, CHIP, cédula catastral y número predial de cada predio: el gemelo no los guarda. Solo guarda el código de lote, el código de uso, el área de ese uso y el destino económico.",
+    "Cada predio trae un solo código de uso, el principal; un predio con varios usos no se ve aquí.",
+    "En propiedad horizontal cada apartamento o local es un predio: el uso de una construcción se resume por lote, sumando el área de uso de sus predios.",
+    "También está como servicio de mapas (catastro/lote/MapServer/3), pero son más de dos millones de filas: se prefiere el archivo completo, que se pide una sola vez."
+  ]
+}

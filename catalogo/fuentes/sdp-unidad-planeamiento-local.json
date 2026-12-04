@@ -1,0 +1,50 @@
+{
+  "id": "sdp-unidad-planeamiento-local",
+  "nombre": "Unidad de Planeamiento Local (UPL)",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "territorio",
+  "sistema": "suelo",
+  "descripcion": "Unidades de planeamiento local del POT de 2021 (reemplazan a las UPZ como unidad de planeación), con vocación y área.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/unidad-planeamiento-local-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/Mapa_Referencia/Mapa_Referencia/MapServer/44",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2025-02-20",
+    "nota": "Ficha modificada el 2025-02-20; los archivos son de febrero de 2023."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 2,
+    "campos_utiles": [
+      "NOMBRE",
+      "CODIGO_UPL",
+      "VOCACION",
+      "AREA_HA"
+    ],
+    "nota": "Dos UPL tocan el rectángulo."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN). El 2026-11-22 también conté todas las UPL del servicio y busqué las UPZ en el portal, en el Mapa de Referencia y en otros servicios."
+  },
+  "limites": [
+    "La capa tiene 33 UPL en total (conteo del 2026-11-22).",
+    "No encontré la capa oficial de UPZ (la división anterior): una búsqueda por «UPZ» y por «unidad de planeamiento zonal» en el portal devolvió solo conjuntos que las usan como unidad (FONCEP, DADEP, proyecciones de población), y el Mapa de Referencia trae la UPL (capa 44) pero ninguna capa de UPZ.",
+    "Sí hay polígonos de UPZ dentro de otro servicio: la capa de alumbrado público de la UAESP trae 112 UPZ con código y nombre (ficha «uaesp-alumbrado-por-upz», CC BY-SA 4.0, de 2022). No es la capa oficial de límites y puede estar desactualizada."
+  ]
+}

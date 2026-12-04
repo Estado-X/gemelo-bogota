@@ -1,0 +1,54 @@
+{
+  "id": "eaab-cuerpos-de-agua",
+  "nombre": "Cuerpos de agua (EAAB)",
+  "entidad": "Empresa de Acueducto y Alcantarillado de Bogotá (EAAB-ESP)",
+  "dominio": "ambiente",
+  "sistema": "ambiente",
+  "descripcion": "Áreas de agua sobre la tierra, de origen natural o artificial, dibujadas como polígonos, con su cuenca, subcuenca y microcuenca.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/cuerpo-de-agua-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://www.acueducto.com.co/arcgis/rest/services/EAAB/cuerpoagua/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "wms"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-09-14",
+    "nota": "Ficha modificada el 2026-09-14; no declara cada cuánto se renueva."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 1,
+    "campos_utiles": [
+      "NOMBRE",
+      "TIPO",
+      "SECTOR",
+      "CUENCA",
+      "SUBCUENCA",
+      "MICROCUENCA",
+      "VOLUMEN"
+    ],
+    "nota": "1 en el Centro y 677 en la ciudad."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "TIPO es un código; no leí su tabla de valores, así que no sé cuáles códigos son humedales, lagos o embalses.",
+    "El Mapa de Referencia (IDECA, capa 29) también publica «Cuerpo de agua»; no comparé si es la misma capa.",
+    "Los humedales como áreas protegidas están en el Sistema Distrital de Áreas Protegidas de la SDA, cuyo servicio (secretariadeambiente.gov.co) no respondió el 2026-11-22; la SDP lo repite como capa 41 de su servicio de la Estructura Ecológica Principal (43 polígonos en la ciudad y ninguno en el Centro).",
+    "La descarga completa en GeoJSON pesa unos 17 MB; no se bajó."
+  ]
+}

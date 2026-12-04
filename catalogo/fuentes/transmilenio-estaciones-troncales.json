@@ -1,0 +1,50 @@
+{
+  "id": "transmilenio-estaciones-troncales",
+  "nombre": "Estaciones troncales de TransMilenio",
+  "entidad": "Empresa de Transporte del Tercer Milenio (TRANSMILENIO S.A.)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Ubicación de las estaciones troncales con troncal, número de vagones y accesos.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/estaciones-troncales-de-transmilenio",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://gis.transmilenio.gov.co/arcgis/rest/services/Troncal/consulta_estaciones_troncales/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-CompartirIgual 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2025-07-10",
+    "nota": "Ficha modificada el 2025-07-10. Hay otra ficha más reciente (estaciones-troncales-de-transmilenio1, 2026-10-19) con descarga CSV."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 9,
+    "campos_utiles": [
+      "nombre_estacion",
+      "troncal_estacion",
+      "numero_vagones_estacion",
+      "tipo_estacion",
+      "latitud_estacion",
+      "longitud_estacion"
+    ],
+    "nota": "La capa devuelve máximo 200 por consulta."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "Hay dos fichas del mismo contenido (2025 y 2026); no comparé cuál es la fuente viva."
+  ]
+}

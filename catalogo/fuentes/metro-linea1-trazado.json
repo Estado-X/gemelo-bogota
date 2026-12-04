@@ -1,0 +1,47 @@
+{
+  "id": "metro-linea1-trazado",
+  "nombre": "Trazado de la Línea 1 del Metro de Bogotá",
+  "entidad": "Empresa Metro de Bogotá S.A.",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Línea del trazado de la primera línea del metro.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/trazado-primera-linea-del-metro-de-bogota",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/movilidad/metrobogota/MapServer/1",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-10-05",
+    "nota": "Ficha modificada el 2026-10-05; los archivos descargables son de 2022."
+  },
+  "geometria": "linea",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 1,
+    "campos_utiles": [
+      "NOMBRE",
+      "LINEA",
+      "OBSERVA"
+    ],
+    "nota": "Una sola línea cruza el rectángulo."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "El mismo servicio tiene la capa 2 (viaducto: 1 elemento en toda la línea, y cruza el Centro) y la 3 (límite de intervención, que no probé)."
+  ]
+}

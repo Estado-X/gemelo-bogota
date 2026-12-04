@@ -1,0 +1,52 @@
+{
+  "id": "uaesp-puntos-criticos-arrojo-clandestino",
+  "nombre": "Puntos críticos de arrojo clandestino de residuos (UAESP)",
+  "entidad": "Unidad Administrativa Especial de Servicios Públicos (UAESP)",
+  "dominio": "servicios",
+  "sistema": "servicios",
+  "descripcion": "Lugares donde se acumulan residuos sólidos y generan malos olores, vectores y deterioro sanitario, con su localidad, frecuencia y dirección.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/puntos-criticos-arrojo-clandestino-residuos-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/serviciospublicos/aseobogota/MapServer/6",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "wms",
+      "wfs"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-CompartirIgual 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-05-11",
+    "nota": "Ficha modificada el 2026-05-11; la descripción de la capa dice que el dato es del 2025-12-31."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 4,
+    "campos_utiles": [
+      "LOCALIDAD",
+      "NOMFRECUEN_",
+      "DIRECCION_",
+      "OBSERVACIO_"
+    ],
+    "nota": "4 en el Centro y 478 en la ciudad."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "OBSERVACIO_ es texto libre que no leí: revisarlo antes de publicarlo.",
+    "La ficha del portal solo lista WMS, WFS y GeoJSON; el servicio REST sale del mismo servidor de las capas de aseo de la UAESP.",
+    "Licencia CompartirIgual (CC BY-SA 4.0): obliga a compartir las obras derivadas bajo la misma licencia."
+  ]
+}

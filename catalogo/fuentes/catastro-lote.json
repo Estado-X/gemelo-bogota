@@ -1,0 +1,49 @@
+{
+  "id": "catastro-lote",
+  "nombre": "Lotes",
+  "entidad": "Unidad Administrativa Especial de Catastro Distrital (UAECD)",
+  "dominio": "territorio",
+  "sistema": "suelo",
+  "descripcion": "Polígonos de lotes de Bogotá con código de lote y de manzana.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/lote",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/catastro/lote/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "mensual",
+    "ultima": "2026-11-04",
+    "nota": "Ficha modificada el 2026-11-04; descargas mensuales."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 4731,
+    "campos_utiles": [
+      "LOTCODIGO",
+      "MANZCODIGO",
+      "LOTUPREDIA",
+      "LOTDISTRIT"
+    ],
+    "nota": "No trae pisos ni altura; se une con Construcción por LOTECODIGO."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "Descarga completa: GeoJSON de unos 199 MB, GPKG de unos 231 MB; no se bajaron.",
+    "Los datos de predios (uso, estrato, área) están en el conjunto aparte «Predios» (CSV de unos 148 MB comprimido), no en esta capa."
+  ]
+}

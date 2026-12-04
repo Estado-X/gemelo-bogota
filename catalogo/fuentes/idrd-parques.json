@@ -1,0 +1,52 @@
+{
+  "id": "idrd-parques",
+  "nombre": "Sistema Distrital de Parques y Escenarios Deportivos (IDRD)",
+  "entidad": "Instituto Distrital de Recreación y Deporte (IDRD)",
+  "dominio": "servicios",
+  "sistema": "equipamientos",
+  "descripcion": "Polígonos de parques públicos con nombre, tipo, tipología, nivel, localidad y UPL.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/sistema-distrital-de-parques-y-escenarios-publicos-deportivos",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://visorsrv.idrd.gov.co/srv/rest/services/ParquesIDRD/Parques/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-09-10",
+    "nota": "Ficha modificada el 2026-09-10; archivos del 2026-08-28."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 12,
+    "campos_utiles": [
+      "NOMBRE_PARQ",
+      "TIPOPARQUE",
+      "TIPOLOGIA",
+      "NIVEL",
+      "LOCNOMBRE",
+      "ID_UPL",
+      "ESTRATO"
+    ],
+    "nota": "La capa se llama «PARQUES PROYECTO»; confirmar que es la capa oficial vigente."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "El nombre de la capa («PARQUES PROYECTO») sugiere borrador; no comparé contra el GeoJSON publicado (unos 11 MB).",
+    "El mismo servidor tiene capas de dotación (juegos, mobiliario, deportivo) en otros servicios; no se probaron."
+  ]
+}

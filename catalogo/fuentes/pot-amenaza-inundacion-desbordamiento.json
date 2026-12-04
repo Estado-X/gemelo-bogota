@@ -1,0 +1,49 @@
+{
+  "id": "pot-amenaza-inundacion-desbordamiento",
+  "nombre": "POT: amenaza de inundación por desbordamiento",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "riesgo",
+  "sistema": "riesgo",
+  "descripcion": "Zonificación de amenaza de inundación por desbordamiento de ríos y quebradas.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/amenaza-de-inundacion-por-desbordamiento-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://sinu.sdp.gov.co/serverp/rest/services/POT555/AMENAZAS_Y_RIESGOS/MapServer/54",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2024-11-25",
+    "nota": "Ficha modificada el 2024-11-25."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 0,
+    "campos_utiles": [
+      "CATEGORIZACION_AMENAZA",
+      "ESCENARIO",
+      "CLASE_SUELO"
+    ],
+    "nota": "El Centro no tiene polígonos de esta amenaza (resultado plausible; la consulta funcionó). Existe también la capa 53, inundación por rompimiento de jarillón."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN). Usé el servidor sinu.sdp.gov.co."
+  },
+  "limites": [
+    "Conteo 0 en el Centro: la capa se probó, pero sin un caso con datos.",
+    "La ficha apunta a la capa 55 del servidor serviciosg, que no arranca; la capa correcta en sinu es la 54.",
+    "GeoJSON de unos 13 MB; no se bajó."
+  ]
+}

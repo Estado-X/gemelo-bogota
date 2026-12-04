@@ -1,0 +1,54 @@
+{
+  "id": "idiger-sab-sensores",
+  "nombre": "Sistema de Alerta de Bogotá (SAB): sensores en tiempo real",
+  "entidad": "Instituto Distrital de Gestión de Riesgos y Cambio Climático (IDIGER)",
+  "dominio": "riesgo",
+  "sistema": "riesgo",
+  "descripcion": "Lecturas casi en vivo de pluviómetros, nivel de quebradas, temperatura, humedad y viento, con coordenadas y fecha de lectura.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/sab-sistema-de-alerta-de-bogota-lluvia-minutal-idiger-bogota-d-c",
+  "acceso": {
+    "tipo": "tiempo-real",
+    "url": "https://app.sab.gov.co/sab/ServletTipoSensores?idtiposensor=5",
+    "formatos": [
+      "json"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-NoComercial 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "tiempo-real",
+    "ultima": "2026-11-22",
+    "nota": "Las lecturas probadas tenían fecha 2026-11-22 a las 17:03 y 17:04. Ficha modificada el 2026-07-21."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 1,
+    "campos_utiles": [
+      "ESTACION",
+      "TIPOSENSOR",
+      "LATITUD",
+      "LONGITUD",
+      "VALORLECTURA",
+      "UNIDADMEDIDA",
+      "FECHALECTURA",
+      "ACUMULADODIA",
+      "LOCALIDAD"
+    ],
+    "nota": "El servicio no filtra por zona: bajé el JSON de un tipo de sensor (unos 70 elementos) y filtré por coordenadas. En el Centro cae un pluviómetro (Palomar del Príncipe - IDPC). Tipos por idtiposensor: 1 temperatura (55), 2 humedad (55), 3 nivel en metros (18), 5 pluviómetro (69), 8 viento (14), 9 acelerógrafo (24)."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Pedí el JSON de los tipos 1, 2, 3, 5, 8 y 9 (pocos KB cada uno) y revisé que las fechas de lectura fueran de hoy; leí la ficha CKAN."
+  },
+  "limites": [
+    "LICENCIA NO COMERCIAL (CC BY-NC 4.0) en la ficha de lluvia minutal: no permite uso comercial; decidirlo antes de publicar en un repositorio abierto. La ficha de lluvia diaria del mismo SAB figura como CC BY 4.0.",
+    "La licencia se leyó solo para el conjunto de lluvia minutal; los otros tipos de sensor no tienen ficha propia que yo haya visto.",
+    "No está documentado como API: el endpoint (ServletTipoSensores) puede cambiar. Los nombres vienen con problemas de acentos.",
+    "No probé el historial ni los umbrales de alerta."
+  ]
+}

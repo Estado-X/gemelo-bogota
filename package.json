@@ -1,0 +1,41 @@
+{
+  "name": "gemelo-bogota",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gemelo digital abierto de Bogotá: toda la ciudad en 3D con sus lugares por bloques y lo verde, en archivos livianos dentro del repositorio, y un conector para asistentes de IA.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "visor": "vite visor",
+    "visor:construir": "vite build visor",
+    "ciudad": "tsx scripts/bajar-ciudad.ts",
+    "ciudad-liviana": "node --max-old-space-size=12288 --import tsx scripts/ciudad-liviana.ts",
+    "relieve": "tsx scripts/relieve.ts",
+    "catalogo": "tsx scripts/revisar-catalogo.ts",
+    "vigilar": "tsx scripts/vigilar-fuentes.ts",
+    "pregunta": "tsx mcp/servidor.ts",
+    "probar": "tsx --test pruebas/*.test.ts",
+    "check": "tsc --noEmit && tsx scripts/revisar-catalogo.ts --solo-revisar && tsx --test pruebas/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource/geist": "5.3.0",
+    "@fontsource/geist-mono": "5.3.0",
+    "@fontsource/victor-mono": "5.3.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "gtfs-realtime-bindings": "2.2.0",
+    "maplibre-gl": "6.17.0",
+    "pmtiles": "4.5.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@maplibre/geojson-vt": "6.3.3",
+    "@maplibre/vt-pbf": "4.3.3",
+    "@types/node": "26.6.6",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.6"
+  }
+}

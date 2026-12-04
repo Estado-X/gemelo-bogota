@@ -1,0 +1,50 @@
+{
+  "id": "sda-estaciones-calidad-aire",
+  "nombre": "Estaciones de calidad del aire (ubicación)",
+  "entidad": "Secretaría Distrital de Ambiente (SDA)",
+  "dominio": "ambiente",
+  "sistema": "ambiente",
+  "descripcion": "Ubicación de las estaciones de la red de calidad del aire (fijas y móviles) con nombre, propósito y estado.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/estaciones-calidad-del-aire-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://mapas.ambientebogota.gov.co/server/rest/services/Calidad_aire/Estacion_calidad_aire/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2025-06-05",
+    "nota": "Ficha modificada el 2025-06-05; archivos de 2024."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 0,
+    "campos_utiles": [
+      "estacion",
+      "cod_estac",
+      "dir_estac",
+      "proposito",
+      "activo",
+      "altura"
+    ],
+    "nota": "0 en el Centro. Sin filtro de zona la capa cuenta 20 estaciones."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN). También conté la capa completa: 20."
+  },
+  "limites": [
+    "Solo da la ubicación; no trae mediciones."
+  ]
+}

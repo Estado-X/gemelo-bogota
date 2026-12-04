@@ -1,0 +1,43 @@
+{
+  "id": "pot-amenaza-encharcamiento",
+  "nombre": "POT: amenaza de inundación por encharcamiento (suelo urbano y de expansión)",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "riesgo",
+  "sistema": "riesgo",
+  "descripcion": "Zonificación de la amenaza de inundación por encharcamiento en el suelo urbano y de expansión, adoptada con el POT (Decreto 555 de 2021). Solo se publica como archivo para descargar.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/amenaza-por-encharcamiento-bogota-d-c",
+  "acceso": {
+    "tipo": "descarga",
+    "url": "https://datosabiertos.bogota.gov.co/dataset/aeaae986-d470-47e5-b5bb-de623280579c/resource/41f87e18-fc1e-4d89-bf3d-c9a67a8f97c6/download/amenaza_in_encharcamiento.gpkg",
+    "formatos": [
+      "gpkg",
+      "shp",
+      "kmz",
+      "dxf",
+      "geojson"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2022-11-15",
+    "nota": "Ficha modificada el 2022-11-15; archivos del 23 al 26 de mayo de 2022. La ficha dice «Anual», pero no hay archivos posteriores a 2022."
+  },
+  "geometria": "poligono",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha por la API CKAN del portal de datos abiertos y comprobé con una petición HEAD que el GeoPackage (267.096.064 bytes) y el SHP comprimido (121.893.973 bytes) responden. Del GeoPackage leí solo los primeros 64 KB (petición por rangos) para ver su estructura: una tabla Amenaza_IN_encharcamiento de multipolígonos con los mismos campos que las demás capas de amenaza del POT. Recorrí todos los servicios de mapas de sinu.sdp.gov.co y las carpetas de ambiente, ordenamiento territorial, emergencias, desarrollo económico, social y Mapa de Referencia de serviciosgis.catastrobogota.gov.co, sin encontrar esta capa."
+  },
+  "limites": [
+    "No hay servicio de mapas: la ficha no trae enlace REST y la capa no apareció en los servidores de la SDP ni de IDECA el 2026-11-22. No se puede pedir por zona.",
+    "Archivos muy pesados: GeoJSON de 1.560.625.525 bytes (unos 1,5 GB), GeoPackage de 267 MB y SHP comprimido de 122 MB. No se bajaron. Para el gemelo habría que recortarlo una sola vez, fuera de línea, y guardar solo la zona que se necesita.",
+    "No se conoce el número de polígonos ni los valores de la categoría. Los campos son CODIGO_ID, CATEGORIZA (categoría de amenaza, número), ACTO_ADMIN, NUMERO_ACT, FECHA_ACTO, NORMATIVA, ESCENARIO, CLASE_SUEL, AREA_ZONIF, OBSERVACIO, ESCALA_CAP, FECHA_CAPT, RESPONSABL, SHAPE_Leng y SHAPE_Area (nombres recortados, como en el formato SHP). Probablemente CATEGORIZA usa el mismo dominio de las capas de amenaza del servicio POT555 (1 Baja, 2 Media, 3 Alta), pero no se confirmó.",
+    "Según la ficha, el sistema de referencia es EPSG 4686 (MAGNA-SIRGAS) y la escala es 1:5.000."
+  ]
+}

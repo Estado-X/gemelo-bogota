@@ -1,0 +1,50 @@
+{
+  "id": "ideca-modelo-digital-terreno-2025",
+  "nombre": "Modelo digital de terreno de Bogotá 2025 (LiDAR)",
+  "entidad": "Infraestructura de Datos Espaciales para el Distrito Capital (IDECA)",
+  "dominio": "territorio",
+  "sistema": "suelo",
+  "descripcion": "Mosaico ráster del terreno desnudo, sin vegetación ni edificaciones: el área urbana y de expansión a 1 metro (LiDAR aerotransportado), los Cerros Orientales a 5 metros y la zona rural a 10 metros (imágenes satelitales estereoscópicas).",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/modelo-digital-de-terreno-de-la-ciudad-de-bogota-ano-2025",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/image/rest/services/Imagenes/modelodigitalterreno2025funcion/ImageServer",
+    "formatos": [
+      "imageserver",
+      "wms",
+      "tiff",
+      "png"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-07-02",
+    "nota": "Ficha modificada el 2026-07-02. El LiDAR urbano se capturó entre enero y agosto de 2025 y el de los Cerros Orientales entre enero y febrero de 2025; el modelo rural sale de imágenes de enero, agosto y diciembre de 2024."
+  },
+  "geometria": "raster",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": null,
+    "campos_utiles": [
+      "Band_1"
+    ],
+    "nota": "Un ráster no se cuenta por elementos: se probó con una consulta identify en un punto junto a la Plaza de Bolívar (-74,076; 4,5981), que devolvió 2605. En todo el mosaico el mínimo es 2288 y el máximo 4144. Alturas ortométricas (modelo geoidal GEOCOL2004) en MAGNA-SIRGAS Origen Único Nacional (EPSG 9377)."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN), la ficha JSON del ImageServer, el GetCapabilities del WMS (AccessConstraints: «CC BY 4.0») y pedí un identify en un punto del Centro."
+  },
+  "limites": [
+    "El servicio guarda el valor como entero (tipo U32); no verifiqué si redondea al metro. Para un 3D fino hay que confirmar la precisión antes de usarlo.",
+    "El portal no ofrece el ráster para descargar, solo el servicio; el servicio reporta unos 25 GB sin comprimir. No se descargó.",
+    "La precisión que declara la ficha (diferencias de altura de 0,1 m en el área urbana) es la de la entidad; no la comprobé.",
+    "Otros modelos de terreno del portal tienen licencias distintas (el de 2014, CC BY-SA 4.0; los de zona urbana y rural anteriores, CC BY-NC-SA 4.0): no mezclarlos sin revisar.",
+    "Quedó sin verificar cómo se pide un recorte en GeoTIFF (exportImage) a una zona; solo se probó el identify."
+  ]
+}

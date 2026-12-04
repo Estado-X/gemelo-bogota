@@ -1,0 +1,39 @@
+{
+  "id": "transmilenio-gtfs-realtime",
+  "nombre": "GTFS Realtime de TransMilenio (posiciones, actualizaciones de viaje y alertas)",
+  "entidad": "Empresa de Transporte del Tercer Milenio (TRANSMILENIO S.A.)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Posición en vivo de los buses, retrasos por viaje y alertas, en formato GTFS Realtime (protobuf), actualizados cada 26 segundos.",
+  "url_ficha": "https://www.transmilenio.gov.co/comunicaciones/noticias-de-transmilenio/comunicados-oficiales/datos-abiertos-tiempo-real-transmilenio-conecta-operacion-sistema-tecnologia-ciudad",
+  "acceso": {
+    "tipo": "tiempo-real",
+    "url": "https://gtfs.transmilenio.gov.co/positions.pb",
+    "formatos": [
+      "gtfs-realtime",
+      "protobuf"
+    ]
+  },
+  "licencia": {
+    "nombre": "no indicada",
+    "url": null,
+    "verificada": false
+  },
+  "actualizacion": {
+    "frecuencia": "tiempo-real",
+    "ultima": "2026-11-22",
+    "nota": "El manifest marca positions.pb, tripupdates.pb y alerts.pb «Cada 26 segundos». El anuncio oficial es del 3 de noviembre de 2026."
+  },
+  "geometria": "punto",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí el manifest oficial y pedí solo los encabezados de los tres .pb (HTTP 200). No bajé ni decodifiqué los archivos. Tamaños del manifest: positions 192 KB, tripupdates 4 MB, alerts 40 KB."
+  },
+  "limites": [
+    "Ni el comunicado ni el manifest dicen la licencia del tiempo real; no encontré ficha en el portal de datos abiertos.",
+    "Las URL salen del manifest; terceros citan otra ruta (gis.transmilenio.gov.co/gtfs/tripupdate.pb) que no probé.",
+    "No se verificó el contenido: falta decodificar el protobuf para confirmar que las posiciones traen coordenadas."
+  ]
+}

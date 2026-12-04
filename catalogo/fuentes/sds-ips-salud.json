@@ -1,0 +1,51 @@
+{
+  "id": "sds-ips-salud",
+  "nombre": "Instituciones prestadoras de salud",
+  "entidad": "Secretaría Distrital de Salud (SDS)",
+  "dominio": "servicios",
+  "sistema": "equipamientos",
+  "descripcion": "Puntos de IPS habilitadas con tipo y clase de prestador, localidad y UPZ.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/instituciones-prestadoras-de-salud-bogota",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/salud/instituciones/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2024-06-28",
+    "nota": "Ficha modificada el 2024-06-28; archivos de diciembre de 2020."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 42,
+    "campos_utiles": [
+      "NOMBRE",
+      "NOMBRE_DEL",
+      "TIPO_DE_PR",
+      "CLASE_DE_P",
+      "CODIGO_LOC",
+      "CODIGO_UPZ"
+    ],
+    "nota": "Existe también la «Red adscrita de salud» (capa 1, ficha de 2025-06-13)."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "Datos posiblemente desactualizados (archivos de 2020; ficha de 2024).",
+    "La red adscrita (hospitales públicos) está en la capa 1 y no se probó."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "sed-colegios",
+  "nombre": "Colegios de Bogotá",
+  "entidad": "Secretaría de Educación del Distrito (SED)",
+  "dominio": "servicios",
+  "sistema": "equipamientos",
+  "descripcion": "Sedes de colegios oficiales y privados con sector, tipo, jornada, estrato y UPL.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/colegios-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/educacion/infraestructuraeducativa/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-CompartirIgual 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-10-20",
+    "nota": "Ficha modificada el 2026-10-20."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 12,
+    "campos_utiles": [
+      "NOMBRE_SED",
+      "SECTOR",
+      "CLASE_TIPO",
+      "DIRECCION",
+      "NOM_UPZ",
+      "NOM_UPL",
+      "COD_LOCA",
+      "CALENDARIO"
+    ],
+    "nota": "Incluye datos de contacto (teléfono, correo): conviene no republicarlos."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "Licencia CompartirIgual (CC BY-SA 4.0): obliga a compartir las obras derivadas bajo la misma licencia.",
+    "La capa trae teléfonos y correos de contacto de instituciones."
+  ]
+}

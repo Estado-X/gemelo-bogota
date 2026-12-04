@@ -1,0 +1,54 @@
+{
+  "id": "sdm-cicloparqueaderos",
+  "nombre": "Cicloparqueaderos (SDM)",
+  "entidad": "Secretaría Distrital de Movilidad (SDM)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Ubicación de estacionamientos con infraestructura para el parqueo temporal de bicicletas: parqueaderos fuera de vía, estaciones de TransMilenio, puntos de encuentro del IPES, bibliotecas, centros comerciales e instituciones educativas.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/cicloparqueadero-sdm-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://sig.simur.gov.co/arcgis/rest/services/DatosAbiertos/Cicloparqueadero/FeatureServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "csv",
+      "shapefile"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-10-19",
+    "nota": "Ficha del portal creada y modificada el 2026-10-19; el conjunto en ArcGIS se publicó el 2026-07-31 y no declara cada cuánto se renueva."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 43,
+    "campos_utiles": [
+      "NOMBRECICLOP",
+      "TIPOLOGIACICLOP",
+      "CUPOCICLOP",
+      "SECTOR",
+      "TIPOUSUARIO",
+      "DIRECCIONCICLOP",
+      "HORARIOCICLOP"
+    ],
+    "nota": "43 en el Centro y 2.203 en la ciudad. LOCALIDAD viene como código numérico («17» en la fila de prueba), no como nombre."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad, y leí una fila de prueba."
+  },
+  "limites": [
+    "El servicio de origen (sig.simur.gov.co) declara en su ficha capacidades de edición, así que la entidad puede cambiar los datos sin aviso; esta base solo lo lee.",
+    "Algunos nombres parecen de inventario interno («Inventario_D92» en la fila de prueba); no se sabe si son el nombre público del lugar."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "catastro-manzana",
+  "nombre": "Manzanas catastrales",
+  "entidad": "Unidad Administrativa Especial de Catastro Distrital (UAECD)",
+  "dominio": "territorio",
+  "sistema": "suelo",
+  "descripcion": "Polígonos de manzanas catastrales (urbano y expansión) con código de manzana y de sector.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/manzana",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/catastro/manzana/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "mensual",
+    "ultima": "2026-11-05",
+    "nota": "Ficha modificada el 2026-11-05."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 303,
+    "campos_utiles": [
+      "MANCODIGO",
+      "SECCODIGO"
+    ],
+    "nota": "La capa de altura media por manzana devolvió 2.890 en el mismo rectángulo. La diferencia no se pudo explicar; conviene revisarla antes de unir ambas."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "La diferencia de conteo con la capa de altura media por manzana (303 contra 2.890) queda sin explicar.",
+    "Descarga completa: GeoJSON de unos 34 MB; no se bajó."
+  ]
+}

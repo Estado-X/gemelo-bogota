@@ -1,0 +1,58 @@
+# ─────────────────────────────────────────────────────────────
+# Vigilancia semanal de las fuentes del catálogo · Estado X
+#
+# Cada lunes pregunta, con una petición liviana, si cada fuente del catálogo
+# sigue respondiendo (la ficha JSON de los servicios de mapas y solo los
+# encabezados de las descargas; no baja datos). Escribe docs/VIGILANCIA.md y
+# lo sube como ARTEFACTO del flujo, no como commit: el informe vive 30 días
+# en la pestaña Actions y el repositorio no se llena de commits automáticos.
+#
+# Si una fuente que respondía dejó de hacerlo, el flujo sale en rojo (así
+# llega el aviso de GitHub); el informe se sube igual.
+#
+# No usa secretos ni cuentas: solo lee servidores públicos del Distrito. Para
+# correrlo a mano en el computador:
+#   node node_modules/tsx/dist/cli.mjs scripts/vigilar-fuentes.ts
+# ─────────────────────────────────────────────────────────────
+name: vigilar fuentes
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"   # lunes 7:00 a. m. Bogotá
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vigilar-fuentes
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    name: vigilar fuentes
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar las librerías (sin ejecutar scripts de instalación)
+        run: npm ci --ignore-scripts
+
+      - name: Vigilar las fuentes
+        # Sale con error si una fuente que respondía dejó de hacerlo.
+        run: node node_modules/tsx/dist/cli.mjs scripts/vigilar-fuentes.ts
+
+      - name: Subir el informe como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vigilancia-${{ github.run_id }}
+          path: docs/VIGILANCIA.md
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,42 @@
+{
+  "id": "sdp-proyecciones-poblacion",
+  "nombre": "Proyecciones y retroproyecciones de población 2005-2035",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "poblacion",
+  "sistema": "poblacion",
+  "descripcion": "Población proyectada de Bogotá por localidad y por UPZ, año a año de 2005 a 2035, por sexo y grupos de edad de cinco años (tablas, sin mapa).",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/proyecciones-y-retroproyecciones-de-poblacion-2005-2035",
+  "acceso": {
+    "tipo": "descarga",
+    "url": "https://datosabiertos.bogota.gov.co/dataset/0f1fb76a-1595-43d5-9257-0abcc3db908a/resource/96583ea9-9c0b-40c3-9797-156d173eb734/download/202503_upz_proyeccion_retroproyeccion_poblacion_2005_2035.ods",
+    "formatos": [
+      "ods"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2025-05-14",
+    "nota": "Ficha y archivos del 2025-05-14. La ficha dice «Según necesidad»."
+  },
+  "geometria": "ninguna",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha por la API CKAN del portal de datos abiertos: tres archivos ODS del 2025-05-14 (por localidad, 1.877.908 bytes; por UPZ, 1.954.607 bytes; metadatos, 62.610 bytes). Bajé el de UPZ y el de metadatos y leí su estructura: una hoja con 3.472 filas (112 UPZ por 31 años) y 67 columnas. Busqué en el portal proyecciones por UPL y no las encontré."
+  },
+  "limites": [
+    "No hay proyecciones por UPL: el portal solo publica localidad y UPZ (búsqueda del 2026-11-22). Las UPL del POT de 2021 no coinciden necesariamente con las UPZ; para pasar a UPL o a manzana hace falta una regla propia.",
+    "El acceso apunta al archivo por UPZ. El de localidad está en https://datosabiertos.bogota.gov.co/dataset/0f1fb76a-1595-43d5-9257-0abcc3db908a/resource/5669484f-dc1d-4457-b1d1-de0a3825b41c/download/202503_localidad_proyeccion_retroproyeccion_poblacion_2005_2035.ods y no se bajó ni se revisó.",
+    "El archivo por UPZ cubre solo la cabecera municipal (la columna «Área» dice «Cabecera Municipal» en todas las filas): 112 UPZ de 19 localidades, sin la zona rural.",
+    "Columnas: Departamento, Nombre Departamento, Municipio, Nombre municipio, Código Localidad, Nombre Localidad, Código UPZ (texto de tres dígitos, p. ej. «009»), Nombre UPZ, Área, AÑO, hombres y mujeres por grupos de cinco años (de 0-4 a 85 y más), totales por los mismos grupos, Total_Hombres, Total_Mujeres y Total.",
+    "Suma de la columna Total en las 112 UPZ (cálculo propio sobre el archivo): 7.897.503 en 2024, 7.905.282 en 2025 y 7.902.685 en 2026.",
+    "La hoja de metadatos dice formato XLSX de 3000 KB, pero lo publicado es ODS. Trae además datos de contacto de una persona, que no se copian aquí.",
+    "El archivo por UPZ trae una segunda hoja vacía, resto de un enlace a un archivo interno de la entidad."
+  ]
+}

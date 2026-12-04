@@ -1,0 +1,55 @@
+{
+  "id": "sdm-siniestralidad",
+  "nombre": "Siniestralidad vial georreferenciada (SIGAT)",
+  "entidad": "Secretaría Distrital de Movilidad (SDM)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Siniestros viales desde 2001 (rango del campo año) con fecha, hora, clase, gravedad y ubicación; capas de muertos, lesionados y accidentes.",
+  "url_ficha": "https://datos.movilidadbogota.gov.co/",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://sig.simur.gov.co/arcgis/rest/services/Accidentalidad/AccidentalidadAnalisis/FeatureServer/2",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "no indicada",
+    "url": null,
+    "verificada": false
+  },
+  "actualizacion": {
+    "frecuencia": "diaria",
+    "ultima": "2026-03-28",
+    "nota": "El texto del catálogo dice que se actualiza todos los días con lo digitado en la base SIGAT; el elemento del catálogo se modificó el 2026-03-28. Años en los datos: 2001 a 2026."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 15964,
+    "campos_utiles": [
+      "CLASE_ACC",
+      "GRAVEDAD",
+      "ANO_OCURRENCIA_ACC",
+      "FECHA_HORA_ACC",
+      "LATITUD",
+      "LONGITUD",
+      "CIV",
+      "LOCALIDAD"
+    ],
+    "nota": "Capa 2 ACCIDENTE: 15.964 en el Centro (todos los años). Capa 1 LESIONADO: 9.003. Capa 0 MUERTO: 364 (la primera consulta agotó 40 s; con 90 s respondió)."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté las tres capas con returnCountOnly y pedí solo el mínimo y el máximo del año de la capa de accidentes. Leí el catálogo de datos de movilidad (API del hub)."
+  },
+  "limites": [
+    "La licencia del elemento «Siniestralidad_BD» (modificado el 2026-03-28) sigue figurando como «none» en el hub de la SDM al 2026-11-22: no indicada.",
+    "Servidor lento: una consulta de conteo agotó 40 segundos.",
+    "Hay capas «críticas» 2022-2025 (tramos y zonas por tipo de usuario) que el hub de la SDM muestra con CC BY 4.0; no las probé, y la capa 0 de TramosCriticosVulnerables_ViaArterial_2225 devolvió error 500 al leer su ficha.",
+    "Los datos de personas (edad, género) en la capa de muertos son sensibles: no publicar tal cual."
+  ]
+}

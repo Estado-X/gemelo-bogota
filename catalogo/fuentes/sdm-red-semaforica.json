@@ -1,0 +1,56 @@
+{
+  "id": "sdm-red-semaforica",
+  "nombre": "Red semafórica (SDM)",
+  "entidad": "Secretaría Distrital de Movilidad (SDM)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Semáforos que regulan el tránsito de vehículos, bicicletas y peatones, con su equipo, fases, tipo de intersección y fecha de instalación.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/red-semaforica-sdm-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://sig.simur.gov.co/arcgis/rest/services/DatosAbiertos/RedSemaforica/FeatureServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "csv",
+      "shapefile"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-10-19",
+    "nota": "Ficha del portal modificada el 2026-10-19; el elemento de ArcGIS se modificó el 2026-07-07. No declara cada cuánto se renueva."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 60,
+    "campos_utiles": [
+      "DIRECCION",
+      "LOCALIDAD",
+      "EQUIPO",
+      "TIPOINTERSECCION",
+      "OPERACIONACTUAL",
+      "FUNCIONAMIENTO",
+      "NUMEROFASES",
+      "FECHAINSTALACION"
+    ],
+    "nota": "60 en el Centro y 1.746 en la ciudad."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "Parece un inventario de equipos: no trae el estado de cada semáforo en tiempo real.",
+    "El servicio de origen (sig.simur.gov.co) declara en su ficha capacidades de edición, así que la entidad puede cambiar los datos sin aviso; esta base solo lo lee.",
+    "No leí el diccionario de los campos de grupos y señales; vienen como texto o números sin explicar."
+  ]
+}

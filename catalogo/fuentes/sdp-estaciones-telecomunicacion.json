@@ -1,0 +1,54 @@
+{
+  "id": "sdp-estaciones-telecomunicacion",
+  "nombre": "Estaciones de telecomunicaciones (SDP)",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "servicios",
+  "sistema": "servicios",
+  "descripcion": "Estaciones de telecomunicaciones de Bogotá, con su estado, operador, tipo de estructura, pisos y tipo de sitio.",
+  "url_ficha": "https://sinu.sdp.gov.co/serverp/rest/services/SERVICIOS_PUBLICOS/Sistema_Telecomunicaciones/MapServer",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://sinu.sdp.gov.co/serverp/rest/services/SERVICIOS_PUBLICOS/Sistema_Telecomunicaciones/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "no indicada",
+    "url": null,
+    "verificada": false
+  },
+  "actualizacion": {
+    "frecuencia": "desconocida",
+    "ultima": null,
+    "nota": "El servicio no declara fecha ni frecuencia."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 22,
+    "campos_utiles": [
+      "NOMBRE",
+      "OPERADOR",
+      "ESTADO",
+      "TIPO_ESTRUCTURA",
+      "PISOS",
+      "TIPO_SITIO"
+    ],
+    "nota": "22 en el Centro y 968 en la ciudad."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha JSON de la capa 0 del servicio SERVICIOS_PUBLICOS/Sistema_Telecomunicaciones de la SDP y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad. No encontré una ficha de este conjunto en el portal de datos abiertos."
+  },
+  "limites": [
+    "Licencia sin confirmar: el servicio no trae descripción ni derechos de autor y no encontré una ficha en el portal.",
+    "La capa trae campos de predios y de trámite (CODIGO_PREDIO, DIRECCION_TERRENO, QUEJAS, REGISTRO_ENTRADA, REGISTRO_SALIDA): no pude leer ejemplos (el servidor contestó «Pagination is not supported»), así que no sé qué traen; no usarlos ni publicarlos sin revisarlos, porque QUEJAS podría tener datos de personas.",
+    "Hay una segunda capa en el servicio con el mismo nombre; no la probé.",
+    "El portal tiene otro conjunto, «Despliegue de infraestructura de telecomunicaciones en bienes privados» (SDHT, CC BY-SA 4.0, 2026-07-07), con solicitudes sobre predios privados: no se probó ni se recomienda sin revisar.",
+    "Otras redes de telecomunicaciones (fibra, cableado): no encontré datos abiertos oficiales."
+  ]
+}

@@ -1,0 +1,11 @@
+# Las formas de abrir un issue en el Gemelo de Bogotá.
+# Las etiquetas que nombran las plantillas (dato, idea, accesibilidad, error) no se crean
+# solas: las crea en GitHub quien mantiene el repositorio. Mientras no existan, el issue llega sin etiqueta.
+blank_issues_enabled: true
+contact_links:
+  - name: Un fallo de seguridad
+    url: https://github.com/Estado-X/gemelo-bogota/blob/main/SECURITY.md
+    about: No lo pongas en un issue público. Aquí dice cómo reportarlo en privado.
+  - name: Algo que pasó con otra persona en el repositorio
+    url: https://github.com/Estado-X/gemelo-bogota/blob/main/CODE_OF_CONDUCT.md
+    about: El código de conducta dice cómo reportarlo en privado.

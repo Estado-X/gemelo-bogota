@@ -1,0 +1,54 @@
+{
+  "id": "sda-mapa-ruido-diurno-ordinario",
+  "nombre": "Mapa estratégico de ruido: diurno, jornada ordinaria",
+  "entidad": "Secretaría Distrital de Ambiente (SDA)",
+  "dominio": "ambiente",
+  "sistema": "ambiente",
+  "descripcion": "Mapa del ruido ambiental en Bogotá en horario diurno de un día ordinario, en decibeles dB(A), como polígonos por rango de ruido.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/mapa-estrategico-de-ruido-diurno-jornada-ordinario-db-a",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://mapas.ambientebogota.gov.co/server/rest/services/Calidad_auditiva/Mapas_Estrategicos_de_Ruido_de_Bogota_DC__2018_2021/MapServer/1",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "wms",
+      "wfs"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-10-29",
+    "nota": "Ficha modificada el 2026-10-29. La descripción de la capa dice que la cartografía es vigente hasta el año 2025; el servicio se llama «2018-2021»."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 11,
+    "campos_utiles": [
+      "db_lo",
+      "db_hi",
+      "rango",
+      "fech_crea",
+      "fech_actu"
+    ],
+    "nota": "La capa tiene solo 11 polígonos en toda la ciudad y los 11 tocan el Centro: parecen ser bandas por rango de decibeles (campos db_lo, db_hi y rango)."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "Hay cuatro mapas (diurno y nocturno, jornada ordinaria y dominical) en el mismo servicio; solo probé el diurno ordinario (capa 1).",
+    "Con solo 11 polígonos, la descarga completa en GeoJSON pesa unos 178 MB: cada polígono es enorme y una consulta por zona devuelve el polígono entero, no el recorte. Hay que recortar por cuenta propia.",
+    "La cartografía figura como vigente hasta 2025, y hoy es noviembre de 2026: confirmar con la SDA si hay una versión nueva.",
+    "Es un mapa de modelación, no mediciones: no confundirlo con el ruido que se oye en un punto."
+  ]
+}

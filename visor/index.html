@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' ws://127.0.0.1:* ws://localhost:*; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="description" content="Toda Bogotá en 3D, en gris, con sus árboles y parques, y sus lugares de educación, salud, seguridad y emergencias, movilidad y cultura como puntos de color, dibujada solo con datos abiertos. Propuesta de Estado X para Croma; no es un producto de Croma." />
+    <title>Gemelo de Bogotá · mapa liviano</title>
+  </head>
+  <body>
+    <a class="salto" href="#bloques">Ir a los lugares del mapa</a>
+    <a class="salto" href="#lista">Ir a la lista de lugares, en vez del mapa</a>
+
+    <header class="barra">
+      <p class="titulo"><span class="marca-croma" id="marca" aria-hidden="true"></span>Gemelo de Bogotá</p>
+      <p class="aviso">Propuesta de Estado X para Croma · no es un producto de Croma</p>
+    </header>
+
+    <main class="pantalla">
+      <section class="lienzo" aria-label="Mapa 3D de Bogotá">
+        <div id="mapa" class="mapa"></div>
+        <p class="estado" id="estado" role="status">Abriendo la ciudad…</p>
+      </section>
+
+      <aside class="panel" id="panel" aria-labelledby="panel-titulo">
+        <div class="panel-cabeza">
+          <p class="etiqueta" id="panel-etiqueta">Toda Bogotá</p>
+          <h1 class="panel-titulo" id="panel-titulo">Lugares de la ciudad</h1>
+          <p class="nota">Cada punto es un lugar, con el signo de su tipo. Toca un punto o una construcción para ver su ficha.</p>
+          <button type="button" class="plegar" id="plegar" aria-controls="panel-cuerpo" aria-expanded="true">Lugares</button>
+        </div>
+        <div class="panel-cuerpo" id="panel-cuerpo">
+          <div class="botones" role="group" aria-label="Más opciones">
+            <button type="button" class="boton" id="ver-lista" aria-controls="lista" aria-expanded="false">Lista</button>
+            <button type="button" class="boton" id="al-centro">Volver al Centro</button>
+            <button type="button" class="boton" id="tema" aria-label="Tema: automático">Tema</button>
+          </div>
+          <p class="ejemplo" id="ejemplo" hidden></p>
+          <div class="bloques" id="bloques" tabindex="-1" role="group" aria-label="Encender y apagar lugares en el mapa"></div>
+          <section class="verde" id="verde" aria-labelledby="verde-titulo">
+            <h2 id="verde-titulo">Lo verde, siempre a la vista</h2>
+            <div id="verde-cuerpo"></div>
+          </section>
+        </div>
+      </aside>
+
+      <section class="lista" id="lista" aria-labelledby="lista-titulo" hidden tabindex="-1">
+        <div class="lista-cabeza">
+          <h2 id="lista-titulo">Lugares en la vista</h2>
+          <button type="button" class="cerrar" id="cerrar-lista" aria-label="Cerrar la lista">×</button>
+        </div>
+        <div id="lista-cuerpo"></div>
+      </section>
+
+      <aside class="menu" id="menu" aria-labelledby="menu-titulo" hidden tabindex="-1">
+        <div class="menu-cabeza">
+          <h2 id="menu-titulo" tabindex="-1">Construcción</h2>
+          <button type="button" class="cerrar" id="cerrar-menu" aria-label="Cerrar esta ficha">×</button>
+        </div>
+        <div id="menu-cuerpo"></div>
+      </aside>
+    </main>
+
+    <footer class="pie">
+      <details class="fuentes">
+        <summary>Fuentes y fechas</summary>
+        <ul id="fuentes"></ul>
+      </details>
+      <p class="pie-texto">Sin cuenta, sin publicidad y sin rastreo: todo sale de este mismo sitio. <span class="aviso-pie">Propuesta de Estado X para Croma · no es un producto de Croma.</span></p>
+    </footer>
+
+    <p class="solo-lector" id="avisos" role="status" aria-live="polite"></p>
+
+    <noscript>
+      <p class="sin-guion">Este mapa necesita JavaScript para dibujarse. Los datos están en la carpeta <code>muestras/toda-bogota/</code> del repositorio. Propuesta de Estado X para Croma; no es un producto de Croma.</p>
+    </noscript>
+
+    <script type="module" src="./src/principal.ts"></script>
+  </body>
+</html>

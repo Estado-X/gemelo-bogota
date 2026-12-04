@@ -1,0 +1,49 @@
+{
+  "id": "bomberos-estaciones",
+  "nombre": "Estaciones de Bomberos",
+  "entidad": "Unidad Administrativa Especial Cuerpo Oficial de Bomberos (UAECOB)",
+  "dominio": "servicios",
+  "sistema": "equipamientos",
+  "descripcion": "Ubicación de las estaciones de bomberos con nombre, compañía y dirección.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/estacion-de-bomberos-para-bogota",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/emergencias/bomberos/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-10-01",
+    "nota": "Ficha modificada el 2026-10-01."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 0,
+    "campos_utiles": [
+      "ESTACION",
+      "NOMBRE",
+      "COMPAÑIA",
+      "DIRECCION"
+    ],
+    "nota": "0 en el Centro; no hay una estación dentro del rectángulo."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "Sin un caso con datos en la zona de muestra.",
+    "El mismo servicio tiene la capa 2 (jurisdicciones de bomberos); no se probó."
+  ]
+}

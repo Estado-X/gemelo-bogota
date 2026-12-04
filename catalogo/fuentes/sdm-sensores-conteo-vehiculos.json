@@ -1,0 +1,52 @@
+{
+  "id": "sdm-sensores-conteo-vehiculos",
+  "nombre": "Sensores de conteo de vehículos (CGT, SDM)",
+  "entidad": "Secretaría Distrital de Movilidad (SDM)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Ubicación de los sensores de aforo que cuentan vehículos en distintas zonas de la ciudad y permiten algunos análisis de tráfico.",
+  "url_ficha": "https://www.arcgis.com/home/item.html?id=018087c3f2ef4df4895ec5027561eea7",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://services2.arcgis.com/NEwhEo9GGSHXcRXV/arcgis/rest/services/Conteo_Vehiculos_CGT_Bogot%C3%A1_D_C/FeatureServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Licencia propia de la SDM para datos abiertos (atribución; permite uso comercial)",
+    "url": null,
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2024-03-08",
+    "nota": "El elemento se modificó el 2024-03-08 y no declara cada cuánto se renueva."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 0,
+    "campos_utiles": [
+      "siteid",
+      "name",
+      "address",
+      "location",
+      "creationda"
+    ],
+    "nota": "0 en el Centro: la capa tiene 20 sensores en toda la ciudad y ninguno cae en el rectángulo de muestra."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del elemento en el hub de la SDM (API de búsqueda; el campo de licencia dice «custom» y el texto empieza «Licencia y permiso para el uso de datos abiertos de la SDM»), la ficha JSON de la capa y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "La licencia es propia de la SDM, no una Creative Commons: su texto se parece a CC BY (permite distribuir y adaptar, también con fines comerciales, reconociendo la autoría) pero solo leí su comienzo y no tiene un enlace público verificado. Leer el texto completo antes de depender de ella.",
+    "La capa solo trae la ubicación de los sensores; los conteos de vehículos no están en ella y no los busqué.",
+    "La última modificación es de hace más de dos años; no sé si los sensores siguen activos.",
+    "Sin un caso con datos en la zona de muestra."
+  ]
+}

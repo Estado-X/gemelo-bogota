@@ -1,0 +1,43 @@
+{
+  "id": "ideam-sisaire-calidad-aire",
+  "nombre": "Calidad del aire en Colombia (IDEAM, SISAIRE)",
+  "entidad": "Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM)",
+  "dominio": "ambiente",
+  "sistema": "ambiente",
+  "descripcion": "Base histórica de concentraciones horarias de calidad del aire y variables meteorológicas de las estaciones de monitoreo del país, con 22 estaciones de Bogotá.",
+  "url_ficha": "https://www.datos.gov.co/d/g4t8-zkc3",
+  "acceso": {
+    "tipo": "api",
+    "url": "https://www.datos.gov.co/resource/g4t8-zkc3.json",
+    "formatos": [
+      "json",
+      "csv"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-CompartirIgual 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "anual",
+    "ultima": "2026-10-24",
+    "nota": "Datos actualizados el 2026-10-24; la ficha declara frecuencia anual. Para Bogotá las mediciones van del 2020-01-01 al 2026-01-01."
+  },
+  "geometria": "punto",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí los metadatos del conjunto en datos.gov.co (API de vistas: licencia CC BY-SA 4.0), pedí el conteo de filas de Bogotá (codigo_departamento = 11), las estaciones y variables distintas, las fechas mínima y máxima, y una fila de ejemplo."
+  },
+  "limites": [
+    "Es el reporte nacional del IDEAM (SISAIRE): 39.788.828 filas en el país. Las estaciones de Bogotá traen «SDA» (casi todas) o «CAR» en el campo nombre_fgda; no leí su diccionario, pero «SDA» parece la Secretaría Distrital de Ambiente, que opera la RMCAB. El conjunto no dice que sean las estaciones de la RMCAB.",
+    "Se actualiza una vez al año: la última medición de Bogotá es del 2026-01-01. No sirve para saber el aire de hoy; para eso falta la RMCAB en vivo.",
+    "El departamento viene como «Bogotá, D.C.» (con coma): conviene filtrar por codigo_departamento = 11. Una búsqueda por el texto «Bogotá D.C.» devolvió 0.",
+    "Latitud y longitud vienen como texto, así que no se contó cuántas estaciones caen en la zona de muestra.",
+    "No validé los valores: en la fila de prueba (Usaquén, 2020-01-01) el monóxido de carbono sale en µg/m³ con 80143; revisar las magnitudes antes de graficar.",
+    "Licencia CompartirIgual (CC BY-SA 4.0): obliga a compartir las obras derivadas bajo la misma licencia.",
+    "Pedir siempre con filtro de estación, variable y fechas, y por páginas."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "sdm-sensores-conteo-bicicleta",
+  "nombre": "Sensores de conteo de bicicletas (SDM)",
+  "entidad": "Secretaría Distrital de Movilidad (SDM)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Ubicación de los sensores que cuentan las bicicletas que pasan por un tramo de ciclorruta cada minuto.",
+  "url_ficha": "https://www.arcgis.com/home/item.html?id=a3c4aa2325734484ab0895aed8c2f4ac",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://services2.arcgis.com/NEwhEo9GGSHXcRXV/arcgis/rest/services/Sensores_Conteo_Bicicleta_Bogot%C3%A1_D_C/FeatureServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2024-03-08",
+    "nota": "El elemento se modificó el 2024-03-08 y no declara cada cuánto se renueva."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 0,
+    "campos_utiles": [
+      "site_id",
+      "name",
+      "orientatio",
+      "localidad",
+      "update_at"
+    ],
+    "nota": "0 en el Centro: los 12 sensores de la ciudad quedan entre las latitudes 4,621 y 4,739, al norte de la zona de muestra."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del elemento en el hub de la SDM (API de búsqueda: licencia CC-BY-4.0), la ficha JSON de la capa y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "La capa solo trae la ubicación de los sensores; los conteos por minuto que menciona su descripción no están en esta capa y no los busqué.",
+    "No la encontré en el portal de datos abiertos de Bogotá con una búsqueda por «conteo de bicicletas»; sale del hub de la SDM.",
+    "La última modificación es de hace más de dos años; no sé si los sensores siguen activos."
+  ]
+}

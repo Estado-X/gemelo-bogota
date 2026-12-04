@@ -1,0 +1,52 @@
+{
+  "id": "ideca-mapa-referencia",
+  "nombre": "Mapa de referencia de Bogotá (IDECA)",
+  "entidad": "Infraestructura de Datos Espaciales para el Distrito Capital (IDECA)",
+  "dominio": "territorio",
+  "sistema": "suelo",
+  "descripcion": "Mapa base oficial: malla vial con nombre y velocidad reglamentaria, calzadas, andenes, ciclorrutas, curvas de nivel, hidrografía, localidades y unidades de planeamiento.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/mapa-de-referencia",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/Mapa_Referencia/Mapa_Referencia/MapServer",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-08-28",
+    "nota": "Ficha modificada el 2026-08-28."
+  },
+  "geometria": "linea",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 1042,
+    "campos_utiles": [
+      "MVINOMBRE",
+      "MVITCLA",
+      "MVICCAT",
+      "MVIVELREG",
+      "MVICIV"
+    ],
+    "nota": "Probé la capa 13 (Malla Vial). Otras capas del mismo servicio en el Centro: 15 Calzada 747 polígonos, 18 Cicloruta 78 (polígonos), 23 Curva de nivel 153 (campo CNIALTURA), 44 UPL 2. Las capas 39 Construcción y 40 Manzana duplican las de Catastro."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "Es un servicio con muchas capas; cada una debe probarse por número antes de usarla (se probaron 13, 15, 18, 19, 23, 43 y 44).",
+    "El GPKG completo pesa unos 1,9 GB; no se bajó.",
+    "Las curvas de nivel (capa 23) son líneas, no un modelo de elevación del terreno: 153 en el Centro y 1.575 en la ciudad, y su consulta por zona tardó unos 24 segundos. El terreno ráster tiene su ficha: «ideca-modelo-digital-terreno-2025».",
+    "La capa 18 (ciclorruta) tiene su ficha aparte: «ideca-ciclorrutas»."
+  ]
+}

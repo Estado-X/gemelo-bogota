@@ -1,0 +1,51 @@
+name: Un problema de accesibilidad
+description: Algo que no se puede usar con lector de pantalla, con teclado, con zoom o con poco contraste.
+title: "Accesibilidad: "
+labels: ["accesibilidad"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        El gemelo tiene que servirle a todas las personas. La meta es WCAG 2.2 AA y todavía no está medida, así que cada reporte nos ayuda a saber dónde estamos.
+  - type: dropdown
+    id: donde
+    attributes:
+      label: ¿Dónde pasó?
+      options:
+        - El visor (npm run visor)
+        - Los documentos o el README
+        - Otro lugar
+    validations:
+      required: true
+  - type: textarea
+    id: intentabas
+    attributes:
+      label: ¿Qué intentabas hacer?
+      placeholder: "Ej.: encender el bloque de salud y leer la ficha de un edificio"
+    validations:
+      required: true
+  - type: textarea
+    id: paso
+    attributes:
+      label: ¿Qué pasó?
+      description: Qué leyó el lector de pantalla, dónde se quedó el foco del teclado, qué no se alcanzaba a leer.
+    validations:
+      required: true
+  - type: dropdown
+    id: apoyo
+    attributes:
+      label: ¿Con qué lo usabas?
+      multiple: true
+      options:
+        - Lector de pantalla (NVDA, JAWS, VoiceOver, TalkBack u otro)
+        - Solo teclado
+        - Zoom o texto grande
+        - Alto contraste o modo oscuro
+        - Menos movimiento
+        - Control por voz
+        - Otro
+  - type: input
+    id: equipo
+    attributes:
+      label: Navegador y sistema
+      placeholder: "Ej.: Firefox en Windows 11, con NVDA"

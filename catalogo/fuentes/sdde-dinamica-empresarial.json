@@ -1,0 +1,58 @@
+{
+  "id": "sdde-dinamica-empresarial",
+  "nombre": "Dinámica empresarial: empresas con matrícula vigente por localidad",
+  "entidad": "Secretaría Distrital de Desarrollo Económico (SDDE), con datos de la Cámara de Comercio de Bogotá",
+  "dominio": "economia",
+  "sistema": "poblacion",
+  "descripcion": "Conteo de empresas registradas en la Cámara de Comercio de Bogotá, con matrículas vigentes, creadas y canceladas por localidad, tamaño, gran rama, actividad (CIIU) y tipo de organización. Son cifras agregadas, sin nombres.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/dinamica-empresarial-bogota",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/desarrolloeconomico/dinamicaempresarial/MapServer/2",
+    "formatos": [
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-CompartirIgual 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-09-25",
+    "nota": "Ficha modificada el 2026-09-25. Corte de los datos del servicio: marzo de 2026 (PERIODO 2026, MES 3). La ficha dice «Semestral», que el esquema no tiene."
+  },
+  "geometria": "ninguna",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 3,
+    "campos_utiles": [
+      "LOCNOMBRE",
+      "RAMAACTIVIDADECONOMICA",
+      "TAMANIOEMPRESARIAL",
+      "EMPRESASVIGENTES",
+      "EMPRESASCREADAS",
+      "EMPRESASCANCELADAS",
+      "PERIODO",
+      "MES"
+    ],
+    "nota": "La tabla no tiene geometría: se une a las localidades por nombre (LOCNOMBRE). En la capa de polígonos 0 del mismo servicio, la caja del Centro toca 3 localidades (Santa Fe, La Candelaria y Los Mártires), pero las cifras de esa capa no sirven (ver límites)."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha por la API CKAN (enlaza este servicio de IDECA) y las fichas JSON del servicio: capas 0 y 1 (polígonos de las 19 localidades) y tablas 2 (Empresas) y 3 (Establecimientos). Conté la tabla 2 (44.743 filas, todas de marzo de 2026), sumé EMPRESASVIGENTES por localidad y por gran rama con outStatistics y comparé esas sumas con la capa 0."
+  },
+  "limites": [
+    "La capa de polígonos 0 (Empresas vigentes) pone en varias localidades el total que la tabla le da a otra: la capa da 4.786 empresas a Chapinero y 45.857 a La Candelaria, mientras que la tabla, por nombre, da 43.177 a Chapinero, 4.786 a La Candelaria y 45.857 a Kennedy. Lo mismo pasa con Kennedy, Fontibón, Engativá y Ciudad Bolívar. Las cifras por nombre de la tabla son las plausibles, pero no se confirmó con la SDDE. No usar las capas 0 y 1 sin corregirlas.",
+    "En la tabla, LOCCODIGO no sirve para unir: varias localidades vienen sin código y otras con el de otra localidad (Kennedy con 17, Chapinero con 19). Unir por LOCNOMBRE, que en algunos casos viene sin tilde o con otro nombre (p. ej. «Candelaria», «Engativa»).",
+    "Hay 23.000 empresas vigentes en «Sin Localidad».",
+    "Suma de EMPRESASVIGENTES en la tabla: 465.498 (marzo de 2026). Por gran rama: Comercio 203.696, Servicios 168.511, Industria 79.524, Otras actividades 7.251 y Agropecuaria y minera 6.516.",
+    "Privacidad: la tabla cruza localidad, actividad CIIU, tamaño, tipo de organización (incluida «Persona Natural») y sexo del representante legal, y 25.698 de sus 44.743 filas cuentan 1 o 2 empresas. Para el gemelo, agregar como mucho a localidad por gran rama o por tamaño; no mostrar las filas finas, porque pueden señalar a una persona.",
+    "Solo cuenta lo que tiene matrícula en la Cámara de Comercio: la actividad informal no aparece. La ficha no explica con qué dirección se asigna la localidad.",
+    "Es por localidad, no por UPZ, UPL ni manzana.",
+    "La ficha también trae archivos por año (GPKG de 2023 a 2026, de 3,8 a 6,2 MB), la tabla completa en DBF (63 MB) y un XLSX con la descripción de los campos; no se bajaron. Los establecimientos están en la tabla 3, que no se revisó en detalle."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "uaesp-cestas",
+  "nombre": "Cestas públicas de residuos (UAESP)",
+  "entidad": "Unidad Administrativa Especial de Servicios Públicos (UAESP)",
+  "dominio": "servicios",
+  "sistema": "servicios",
+  "descripcion": "Inventario de las cestas de residuos que están en la ruta del servicio de aseo, con su dirección, capacidad, tipo y fecha de instalación.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/cestas-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/serviciospublicos/aseobogota/MapServer/10",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "wms",
+      "wfs"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-CompartirIgual 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-05-11",
+    "nota": "Ficha modificada el 2026-05-11; la descripción de la capa dice que el dato es del 2025-12-31."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 832,
+    "campos_utiles": [
+      "CODINTERNO",
+      "DIRECCION",
+      "CAPACIDAD",
+      "APROVECHAB",
+      "FECHAINSTA",
+      "LOCALIDAD",
+      "ESTADO_",
+      "TIPOCESTA",
+      "TIPOEMPLAZA"
+    ],
+    "nota": "832 en el Centro y 103.304 en la ciudad."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "ESTADO_, TIPOCESTA y TIPOEMPLAZA son códigos sin tabla de valores leída.",
+    "Con 103.304 elementos en la ciudad, pedir siempre por zona y por páginas.",
+    "Licencia CompartirIgual (CC BY-SA 4.0): obliga a compartir las obras derivadas bajo la misma licencia."
+  ]
+}

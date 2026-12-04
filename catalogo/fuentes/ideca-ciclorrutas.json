@@ -1,0 +1,50 @@
+{
+  "id": "ideca-ciclorrutas",
+  "nombre": "Ciclorruta (IDU, en el Mapa de Referencia)",
+  "entidad": "Instituto de Desarrollo Urbano (IDU)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Calzada destinada de manera permanente a la circulación de bicicletas, en el andén, el separador o segregada de la calzada vehicular, dibujada como polígono.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/cicloruta-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/Mapa_Referencia/Mapa_Referencia/MapServer/18",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-08-25",
+    "nota": "Ficha modificada el 2026-08-25. El portal guarda cortes fechados (03_2026, 12_2025, 12.2024) y no dice cada cuánto saca uno nuevo."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 78,
+    "campos_utiles": [
+      "CICCODIGO",
+      "CICCIV",
+      "CICTSUPERF"
+    ],
+    "nota": "78 polígonos en el Centro y 6.311 en la ciudad. La capa 19 del mismo servicio, «Red Biciusuarios», es la red en líneas (264 en el Centro y 15.985 en la ciudad)."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN), la ficha JSON de la capa 18 (supportedQueryFormats incluye geoJSON) y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "Es la misma capa 18 que ya aparece dentro de «Mapa de referencia de Bogotá (IDECA)»; se separa para poder citarla y vigilarla sola.",
+    "CICTSUPERF es un código numérico; no leí su tabla de valores, así que no se sabe qué tipo de superficie es cada uno.",
+    "Dibuja el espacio de la ciclorruta como polígono y no trae el sentido de circulación; ese campo (RBISENTIDO) está en la capa 19, Red Biciusuarios.",
+    "Las descargas del portal vienen comprimidas en .7z (el GeoJSON, de unos 2 MB); no se bajaron."
+  ]
+}

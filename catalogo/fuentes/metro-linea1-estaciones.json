@@ -1,0 +1,50 @@
+{
+  "id": "metro-linea1-estaciones",
+  "nombre": "Estaciones de la Línea 1 del Metro de Bogotá",
+  "entidad": "Empresa Metro de Bogotá S.A.",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Polígonos de las 16 estaciones de la primera línea, con número, nombre y estado (en construcción).",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/estaciones-de-la-primera-linea-del-metro-de-bogota",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/movilidad/metrobogota/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-06-16",
+    "nota": "Ficha modificada el 2026-06-16; los archivos descargables son de 2022."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 0,
+    "campos_utiles": [
+      "NOMBRE",
+      "NUMERO",
+      "TIPO",
+      "ESTADO",
+      "LINEAS"
+    ],
+    "nota": "0 en el Centro. Sin filtro de zona la capa cuenta 16 estaciones, dibujadas como polígonos."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN). También conté la capa completa sin filtro: 16."
+  },
+  "limites": [
+    "Sin un caso con datos en la zona de muestra.",
+    "El mismo servicio tiene la capa 6 «Edificio acceso» (39 en toda la línea y 1 en el Centro) y la 4 «Estación de la segunda línea»; no las dejé como fichas aparte."
+  ]
+}

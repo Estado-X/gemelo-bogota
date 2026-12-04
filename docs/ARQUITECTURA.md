@@ -1,0 +1,74 @@
+# Arquitectura
+
+La versión 1.0 tiene tres piezas que se ven (el visor, el conector y el catálogo) y una que no: la copia completa de la ciudad, que vive fuera del repositorio y de la que sale todo lo demás. Antes hubo versiones de prueba, con zonas de muestra, indicadores por UPL y un visor más grande; la v1 se quedó con lo que sirve para ver y preguntar por toda Bogotá.
+
+```
+Fuentes oficiales de Bogotá (Catastro, IDECA, Jardín Botánico, IDRD, Planeación, Secretarías, TransMilenio, Metro, IDIGER…)
+  │
+  ├─ catalogo/fuentes/*.json       una ficha por fuente, con su sistema, validada con Zod (src/catalogo/esquema.ts)
+  │     ├─ npm run catalogo         la revisa y escribe docs/CATALOGO.md
+  │     └─ npm run vigilar          pregunta, con una petición liviana, si cada fuente sigue respondiendo (docs/VIGILANCIA.md)
+  │
+  ├─ catalogo/ciudad.json          las capas de toda Bogotá   → npm run ciudad   (archivos completos o por páginas)
+  │     └─ ciudad/                 la copia de la ciudad, fuera del repositorio: NDJSON + manifiesto con huellas
+  │           └─ npm run ciudad-liviana   (con --bajar, una sola vez, pide las direcciones y las placas de Catastro)
+  │                 └─ muestras/toda-bogota/
+  │                       ├─ bogota.pmtiles       las construcciones, con altura, uso, lugares y manzana
+  │                       ├─ verde.pmtiles        árboles, parques y estructura ecológica
+  │                       └─ equipamientos.json   los lugares por bloque, con su dirección revisada
+  │
+  ├─ npm run relieve               una consulta al modelo de terreno de IDECA → muestras/relieve/ (los cerros)
+  │
+  ├─ visor/                        una pantalla en el navegador (MapLibre + PMTiles)     npm run visor
+  │
+  └─ mcp/servidor.ts               «Pregúntale a Bogotá», ocho herramientas de solo lectura   npm run pregunta
+        ├─ src/lugares-ciudad.ts   los lugares por bloque, por manzana y cerca de un punto
+        ├─ src/consultas.ts        la búsqueda en el catálogo
+        └─ src/en-vivo/            buses de TransMilenio y sensores del IDIGER, leídos al momento y sin guardar
+```
+
+## Las piezas
+
+| Pieza | Qué hace | Dónde |
+| --- | --- | --- |
+| Esquema del catálogo | Qué debe decir cada fuente: entidad, sistema, acceso, licencia, frecuencia, verificación y límites. Una ficha que no cumple no entra | `src/catalogo/esquema.ts` |
+| Copia de la ciudad | El plan de capas, el manifiesto con huellas y la lectura por partes de la copia completa (NDJSON, un elemento por línea). `npm run ciudad` la baja con un tope de 6 GB para toda la carpeta | `src/ciudad/`, `scripts/bajar-ciudad.ts`, `catalogo/ciudad.json` |
+| Contrato de la ciudad liviana | Qué trae cada uno de los tres archivos de toda Bogotá, sus nombres, sus capas, los bloques y tipos de lugares, y el tope de 95 MB por archivo de teselas | `src/ciudad-liviana.ts` |
+| Ciudad liviana | Arma los tres archivos desde la copia: corta las construcciones y lo verde en teselas vectoriales con un cortador y un escritor de PMTiles propios y pequeños, pega cada lugar a su construcción, le pone su manzana y revisa su dirección contra las placas de Catastro. Escribe también su `LEEME.md` y su `resumen.json` | `scripts/ciudad-liviana.ts`, `scripts/ciudad-liviana/` |
+| Edificios | Qué tiene adentro cada construcción: el uso de su lote según la tabla «Predios» de Catastro, en 12 grupos, y la regla para pegar un lugar a la construcción que contiene su punto o a la más cercana a 30 m o menos | `src/edificios.ts` |
+| Relieve | Una consulta al modelo digital de terreno 2025 de IDECA, convertida en 121 teselas terrain-RGB con la altura relativa a la sabana. Cubre los cerros orientales de Usme a Torca con su otra ladera, y los del sur y el suroccidente (`-74.2, 4.4, -73.95, 4.88`). El PNG se escribe sin librerías | `src/relieve.ts`, `scripts/relieve.ts`, `muestras/relieve/` |
+| Visor | Una pantalla: toda Bogotá en 3D, en gris, que abre en el Centro hacia Monserrate. A la izquierda, los cinco bloques de lugares y sus tipos, cada uno con su interruptor, su cuenta, su fecha, su fuente y su licencia; lo encendido queda en el enlace (`?ver=`). Lo verde va siempre encendido. Al tocar un edificio o un punto sale su ficha. Tiene lista alternativa al mapa, teclado, tema claro y oscuro, y pantallas desde 400 px | `visor/` |
+| Lugares | Las preguntas del conector sobre los lugares: buscar por palabras, bloque y tipo; los de una manzana; los cercanos a un punto, en línea recta; y el resumen por bloque y tipo | `src/lugares-ciudad.ts` |
+| Conector | Ocho herramientas MCP de solo lectura, cada respuesta con su procedencia | `mcp/servidor.ts` |
+| Frescura | Dice si un dato está en vivo, al día, atrasado, sin plazo o sin fecha, en una frase lista para pantalla | `src/frescura.ts` |
+| En vivo | Buses de TransMilenio (GTFS Realtime) y sensores del Sistema de Alerta de Bogotá, con caché compartida y la regla de frescura | `src/en-vivo/` |
+| Sistemas | Los siete sistemas, su pregunta y lo que el conector lee en vivo de cada uno | `src/sistemas.ts` |
+| Vigilancia | Pregunta, con una petición liviana, si cada fuente del catálogo sigue respondiendo | `src/vigilancia.ts`, `scripts/vigilar-fuentes.ts` |
+
+## Decisiones
+
+- **El mismo lenguaje que Paradero.** TypeScript estricto, Zod para validar todo lo que entra, MapLibre para los mapas. Quien conoce Paradero puede leer este código sin cambiar de cabeza.
+- **El catálogo es dato, no código.** Agregar una fuente es agregar un archivo JSON y correr `npm run check`.
+- **Toda Bogotá cabe en el repositorio.** Tres archivos: `bogota.pmtiles` (80,1 MB), `verde.pmtiles` (16,5 MB) y `equipamientos.json` (2,0 MB). Lo verde va aparte porque con los edificios no cabría bajo el tope de 95 MB por archivo, y GitHub no acepta archivos de más de 100 MB.
+- **Lo pesado se calcula una vez.** La copia completa de la ciudad vive en el disco de quien mantiene el repositorio, no en el repositorio: pesa gigas y se rehace desde las fuentes. Al repositorio llega solo lo liviano, con su huella.
+- **El visor lee por pedazos.** Un PMTiles se lee por rangos: el visor pide solo las teselas que se ven, nunca el archivo entero. Por eso `npm run visor:construir` lo deja listo para cualquier servidor de archivos que acepte rangos.
+- **Cuidar la fuente.** Si la entidad publica el archivo completo (construcciones, predios, árboles, placas), se pide ese archivo una vez; si no, el servicio por páginas, ordenado y con pausas, y se comprueba que llegaron todos los elementos. Si el archivo oficial ya está en el disco, no se pide de nuevo.
+- **La dirección se revisa, no se supone.** Cada dirección se compara con las placas domiciliarias de Catastro del mismo lote o a 30 m o menos, y la ficha dice si casó, si no casó o si la fuente no la trae.
+- **Sin nada externo en el visor.** La ciudad se dibuja con sus propios datos abiertos, servidos junto al visor. No hay mapas de terceros, llaves, cuentas ni rastreo, y la política de seguridad de la página solo deja pedir a su propio origen.
+- **Lo en vivo, aparte y sin guardar.** Solo el conector sale a internet, y solo para los buses y los sensores. Caché compartida de pocos segundos, como en Paradero, para que la fuente reciba las mismas consultas con una persona que con cien mil.
+
+## Correr cada pieza
+
+```bash
+npm install
+npm run check            # tipos, catálogo y pruebas
+npm run probar           # solo las pruebas
+npm run visor            # el visor; abre la dirección que muestra la terminal
+npm run visor:construir  # el visor listo para un servidor de archivos, en visor/dist/
+npm run pregunta         # arranca «Pregúntale a Bogotá» por la entrada estándar
+npm run catalogo         # revisa el catálogo y reescribe docs/CATALOGO.md
+npm run vigilar          # pregunta si cada fuente sigue respondiendo y reescribe docs/VIGILANCIA.md
+npm run ciudad           # baja la copia completa de la ciudad a ciudad/ (pide permiso antes: es tráfico a servidores públicos)
+npm run ciudad-liviana   # rehace los tres archivos de toda Bogotá desde la copia, sin tráfico
+npm run relieve          # pide el relieve de los cerros al servicio de IDECA (una consulta)
+```

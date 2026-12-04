@@ -1,0 +1,56 @@
+{
+  "id": "sdp-red-gas-natural",
+  "nombre": "Red de gas natural (SDP)",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "servicios",
+  "sistema": "servicios",
+  "descripcion": "Tramos de la red de gas natural de Bogotá, con su tipo, diámetro, profundidad, material, año de construcción y clasificación.",
+  "url_ficha": "https://sinu.sdp.gov.co/serverp/rest/services/SERVICIOS_PUBLICOS/Sistema_Gas_Natural/MapServer",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://sinu.sdp.gov.co/serverp/rest/services/SERVICIOS_PUBLICOS/Sistema_Gas_Natural/MapServer/1",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "no indicada",
+    "url": null,
+    "verificada": false
+  },
+  "actualizacion": {
+    "frecuencia": "desconocida",
+    "ultima": null,
+    "nota": "El servicio no declara fecha ni frecuencia. La capa trae FECHA_CAPTURA y ESCALA_CAPTURA por tramo, que no leí."
+  },
+  "geometria": "linea",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 2746,
+    "campos_utiles": [
+      "TIPO",
+      "DIAMETRO",
+      "PROFUNDIDAD",
+      "MATERIAL",
+      "FECHA_CONSTRUCCION",
+      "CLASIFICACION",
+      "FASE",
+      "LONGITUD"
+    ],
+    "nota": "2.746 tramos en el Centro y 297.144 en la ciudad."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha JSON de la capa 1 del servicio SERVICIOS_PUBLICOS/Sistema_Gas_Natural de la SDP (supportedQueryFormats incluye geoJSON) y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad. No encontré una ficha de este conjunto en el portal de datos abiertos."
+  },
+  "limites": [
+    "Licencia sin confirmar: el servicio no trae descripción ni derechos de autor y no encontré una ficha en el portal de datos abiertos. «Capacidad malla gas natural» del POT (CC BY 4.0, 2022-11-16) es otro conjunto, no esta capa.",
+    "Es la única red de gas con datos abiertos que encontré; en OpenStreetMap solo hay 2 tramos de gasoducto en el rectángulo de Bogotá (conteo del 2026-11-22), así que no sirve de alterna.",
+    "TIPO, CLASIFICACION, INSTALACION y FASE son códigos sin tabla de valores leída; no sé si la red incluye solo tuberías de distribución o también de transporte.",
+    "La capa 0 «Estación gas natural» del mismo servicio falló con error 400 al contar, tanto en el Centro como en toda la ciudad.",
+    "Son 297.144 tramos: pedir siempre por zona y por páginas. Es infraestructura de servicios públicos que la SDP expone sin llave; decidir si se muestra en un repositorio abierto."
+  ]
+}

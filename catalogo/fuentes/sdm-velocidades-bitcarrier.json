@@ -1,0 +1,56 @@
+{
+  "id": "sdm-velocidades-bitcarrier",
+  "nombre": "Velocidades Bitcarrier (SDM, 2019-2022)",
+  "entidad": "Secretaría Distrital de Movilidad (SDM)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Velocidad del tráfico por tramo de la malla vial, medida con sensores Wi-Fi y Bluetooth (Bitcarrier) sobre dispositivos móviles. Hay un servicio por mes, de 2019 a 2022; esta ficha prueba el de noviembre de 2022.",
+  "url_ficha": "https://www.arcgis.com/home/item.html?id=0e9794bb45b942cda2b35d45f4254214",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://services2.arcgis.com/NEwhEo9GGSHXcRXV/arcgis/rest/services/Velocidades_Bitcarrier_Noviembre_2022/FeatureServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2023-01-26",
+    "nota": "El elemento de noviembre de 2022 se publicó el 2023-01-25 y se modificó el 2023-01-26. Es un archivo histórico por mes, no una fuente en vivo."
+  },
+  "geometria": "linea",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 64355,
+    "campos_utiles": [
+      "VEL_PROMEDIO",
+      "VEL_PONDERADA",
+      "HORA",
+      "CUARTO_HORA",
+      "DIA_SEMANA",
+      "NAME_FROM",
+      "NAME_TO",
+      "NUMDISPOSITIVOS"
+    ],
+    "nota": "64.355 registros en el Centro y 1.797.888 en toda la ciudad para noviembre de 2022. Cada registro parece ser un tramo en una franja de un cuarto de hora."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del elemento en el hub de la SDM (API de búsqueda: licencia CC-BY-4.0), la ficha JSON de la capa y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "Hay un servicio por mes; solo probé el de noviembre de 2022. Los de 2019 a 2022 aparecen en el hub de la SDM con la misma licencia, pero no los probé.",
+    "La descripción del servicio dice que la velocidad se toma de dispositivos móviles con sensores Wi-Fi y Bluetooth. La capa no trae identificadores de dispositivos, solo un conteo (NUMDISPOSITIVOS); aun así, no se deben cruzar estos datos con nada que identifique personas.",
+    "No leí el diccionario de campos: no sé cómo se calculan VEL_PROMEDIO y VEL_PONDERADA ni en qué unidades vienen.",
+    "Una consulta por zona devuelve decenas de miles de registros (64.355 en el Centro): pedirlos por páginas y con filtro de día y hora.",
+    "No sirve para saber cómo está el tráfico hoy: lo más reciente que encontré es de noviembre de 2022."
+  ]
+}

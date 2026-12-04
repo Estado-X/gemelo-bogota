@@ -1,0 +1,58 @@
+{
+  "id": "pot-red-infraestructura-vial-arterial",
+  "nombre": "POT: red de infraestructura vial arterial",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Polígonos de la red vial arterial del POT (Decreto 555 de 2021): el conjunto de elementos de infraestructura vial que permite el desplazamiento de vehículos, con perfil, ancho, estado y plazo.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/red-infraestructura-vial-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosg.sdp.gov.co/server/rest/services/Datos_abiertos/Servicio_Datos_Abiertos_SDP/MapServer/2",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "gpkg",
+      "shapefile"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-11-19",
+    "nota": "Ficha modificada el 2026-11-19; no declara cada cuánto se renueva."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 33,
+    "campos_utiles": [
+      "NOMBRE",
+      "PERFIL_TIPO",
+      "CLASIFICACION",
+      "TRAMO",
+      "ANCHO",
+      "ESTADO",
+      "PLAZO",
+      "PROYECTO",
+      "NORMATIVA_POT"
+    ],
+    "nota": "33 polígonos en el Centro y 1.414 en la ciudad, en el servicio de datos abiertos de la SDP."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN), la ficha JSON de la capa y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "Es la reserva vial del POT, no la malla vial construida; los campos ESTADO, PLAZO, PROYECTO y ESTADO_RESERVA sugieren que mezcla vías existentes y proyectadas, pero no leí sus códigos. La malla vial existente está en la capa 13 del Mapa de Referencia.",
+    "La misma capa en el servidor sinu.sdp.gov.co (POT555/ESTRUCTURA_FUNCIONAL_Y_DEL_CUIDADO, capa 98) cuenta 32 en el Centro y 1.095 en total contra 33 y 1.414 de este: son dos versiones distintas.",
+    "La malla vial intermedia (conjunto aparte, modificado el 2025-12-12) y la local no se probaron.",
+    "La descarga completa en GeoJSON pesa unos 12 MB; no se bajó."
+  ]
+}

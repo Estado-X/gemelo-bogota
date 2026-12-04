@@ -1,0 +1,53 @@
+{
+  "id": "eaab-corrientes-de-agua",
+  "nombre": "Corrientes de agua (EAAB)",
+  "entidad": "Empresa de Acueducto y Alcantarillado de Bogotá (EAAB-ESP)",
+  "dominio": "ambiente",
+  "sistema": "ambiente",
+  "descripcion": "Corrientes de agua de origen natural o artificial, permanentes o periódicas, dibujadas como líneas, con su cuenca, subcuenca y microcuenca. Incluye canales y quebradas.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/corriente-de-agua-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://www.acueducto.com.co/arcgis/rest/services/EAAB/corrienteagua/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "wms"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2023-01-16",
+    "nota": "Ficha modificada el 2023-01-16; tiene casi cuatro años y no declara cada cuánto se renueva."
+  },
+  "geometria": "linea",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 2,
+    "campos_utiles": [
+      "NOMBRE",
+      "TIPO",
+      "SECTOR",
+      "CUENCA",
+      "SUBCUENCA",
+      "MICROCUENCA",
+      "LONGITUD"
+    ],
+    "nota": "2 en el Centro y 13.252 en la ciudad."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "TIPO es un código; la ficha dice que hay categorías como canal sencillo (cauce artificial), pero no leí la tabla de valores, así que no sé separar quebradas de canales.",
+    "La descarga completa en GeoJSON pesa unos 65 MB; no se bajó.",
+    "La ronda hidráulica (SDA, CC BY 4.0, 2025-10-20) está en otro conjunto y la ficha avisa que viene del Decreto 190 de 2004, no vigente desde el 30 de diciembre de 2021; no se probó."
+  ]
+}

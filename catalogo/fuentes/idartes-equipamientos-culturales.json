@@ -1,0 +1,55 @@
+{
+  "id": "idartes-equipamientos-culturales",
+  "nombre": "Equipamientos culturales del IDARTES",
+  "entidad": "Instituto Distrital de las Artes (IDARTES)",
+  "dominio": "servicios",
+  "sistema": "equipamientos",
+  "descripcion": "Ubicación de los equipamientos culturales que administra el Instituto Distrital de las Artes, con su tipo de sede, barrio y UPZ.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/equipamiento-cultural-idartes-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/recreaciondeporte/culturaidartes/MapServer/1",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "wms",
+      "wfs"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2022-09-20",
+    "nota": "Ficha modificada el 2022-09-20; la descripción de la capa dice que los datos son del 2021-07-28."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 9,
+    "campos_utiles": [
+      "SEDE",
+      "TIPO_SEDE",
+      "DIRECCION",
+      "BARRIO",
+      "NOMBRE_UPZ",
+      "COD_UPZ",
+      "COD_LOCAL"
+    ],
+    "nota": "9 de los 11 equipamientos de la capa caen en el Centro."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "Son solo los 11 equipamientos que administra el IDARTES, no todos los equipamientos culturales de la ciudad; los datos son de 2021.",
+    "El portal lista otros conjuntos culturales (por ejemplo «Espacio Cultural Centro» de la FUGA, CC BY 4.0, modificado el 2022-03-03); no los probé.",
+    "Equipamientos deportivos: están en la ficha «idrd-parques» (parques y escenarios del IDRD)."
+  ]
+}

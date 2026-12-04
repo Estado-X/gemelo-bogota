@@ -1,0 +1,54 @@
+{
+  "id": "sdp-estratificacion-manzana",
+  "nombre": "Estratificación socioeconómica por manzana",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "poblacion",
+  "sistema": "poblacion",
+  "descripcion": "Base gráfica con el estrato socioeconómico de cada manzana de la ciudad: la clasificación de los inmuebles residenciales que reciben servicios públicos.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/estratificacion-para-bogota",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosg.sdp.gov.co/server/rest/services/Datos_abiertos/Servicio_Datos_Abiertos_SDP/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "gpkg",
+      "shapefile"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2025-11-20",
+    "nota": "Ficha modificada el 2025-11-20; no declara cada cuánto se renueva."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 294,
+    "campos_utiles": [
+      "CODIGO_MANZANA",
+      "ESTRATO",
+      "CODIGO_ZONA_ESTRATO",
+      "ACTO_ADMINISTRATIVO",
+      "FECHA_ACTO_ADMINISTRATIVO"
+    ],
+    "nota": "294 manzanas en el Centro y 43.765 en la ciudad, en el servicio de datos abiertos de la SDP. La consulta con filtro de zona tardó 3,5 segundos."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN), la ficha JSON de la capa y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "El conteo del Centro (294) no coincide con el de manzanas catastrales (303); no comparé por qué.",
+    "La SDP tiene la misma capa en otro servidor (sinu.sdp.gov.co, servicio ESTRATO/Estratificacion): cuenta 44.260 manzanas contra 43.765 de este y falló con consultas por zona (error 400 el 2026-11-22). Parecen dos versiones distintas.",
+    "La descarga completa en GeoJSON pesa unos 83 MB (GPKG, unos 40 MB); no se bajó.",
+    "El estrato es una clasificación de inmuebles para cobrar servicios públicos, no un dato de las personas que viven allí: úsese como atributo de la manzana y no se cruce con datos de personas."
+  ]
+}

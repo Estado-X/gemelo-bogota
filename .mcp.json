@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "preguntale-a-bogota": {
+      "command": "node",
+      "args": ["node_modules/tsx/dist/cli.mjs", "mcp/servidor.ts"]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "pot-tratamiento-urbanistico",
+  "nombre": "POT: tratamiento urbanístico",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "territorio",
+  "sistema": "suelo",
+  "descripcion": "Polígonos de tratamientos del POT (consolidación, renovación, desarrollo…) con altura máxima y acto administrativo.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/tratamiento-urbanistico-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://sinu.sdp.gov.co/serverp/rest/services/POT555/NORMA_URBAN%C3%8DSTICA_Y_OT/MapServer/1",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-11-10",
+    "nota": "Ficha modificada el 2026-11-10. El POT completo (Decreto 555 de 2021) también está como GDB de unos 252 MB, modificado el 2026-11-20."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 44,
+    "campos_utiles": [
+      "NOMBRE_TRATAMIENTO",
+      "CODIGO_TRATAMIENTO",
+      "TIPOLOGIA",
+      "ALTURA_MAXIMA",
+      "NORMATIVA"
+    ],
+    "nota": "ALTURA_MAXIMA es un tope normativo, no la altura real construida."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN). Usé el servidor sinu.sdp.gov.co; el servidor serviciosg.sdp.gov.co que cita la ficha usa otros números de capa. El 2026-11-22 también probé las capas de áreas de actividad y de uso residencial neto del mismo servicio."
+  },
+  "limites": [
+    "Los números de capa cambian entre los dos servidores de la SDP (sinu y serviciosg): tratamiento es la capa 1 en uno y la 2 en el otro; áreas de actividad es la 8 en sinu y la 9 en serviciosg. El servicio AMENAZAS_Y_RIESGOS de serviciosg seguía sin iniciar (error 500) el 2026-11-22.",
+    "Usos del suelo: no hay una capa de usos aparte; el POT los fija por área de actividad. Esa capa tiene su ficha: «pot-areas-de-actividad» (4 polígonos en el Centro).",
+    "La capa 3 «Sectores de uso residencial neto» tiene solo 11 polígonos en toda la ciudad y ninguno en el Centro; la capa 6 «Sectores incompatibles con el uso residencial» no se probó.",
+    "La «Clasificación del suelo» del POT figura en el portal con licencia CC BY-NC 4.0 (no comercial), distinta de las demás capas del POT: no usarla sin decidir ese punto.",
+    "El POT completo en GDB (252 MB) no se bajó."
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "generado": "2026-12-03T22:36:50.010Z",
+  "teselas": {
+    "archivo": "bogota.pmtiles",
+    "bytes": 80058512,
+    "sha256": "a5d1495d0e5d0ba9abd20f67851b91cdc9d36575fc3479f4e409a660b2c075a7",
+    "construcciones": 2422631,
+    "con_uso": 2418503,
+    "con_categoria": 4434,
+    "con_manzana": 2400075,
+    "manzana": {
+      "por_lote": 2399010,
+      "por_donde_cae": 1065,
+      "ninguna": 22556,
+      "manzanas": 40640
+    },
+    "niveles": [
+      {
+        "z": 11,
+        "area_min_m2": 200,
+        "construcciones": 90094,
+        "teselas": 14,
+        "bytes": 1400830,
+        "tesela_mayor_kb": 1103
+      },
+      {
+        "z": 12,
+        "area_min_m2": 100,
+        "construcciones": 251983,
+        "teselas": 33,
+        "bytes": 4363457,
+        "tesela_mayor_kb": 1136
+      },
+      {
+        "z": 13,
+        "area_min_m2": 60,
+        "construcciones": 639835,
+        "teselas": 80,
+        "bytes": 11435984,
+        "tesela_mayor_kb": 1091
+      },
+      {
+        "z": 14,
+        "area_min_m2": 20,
+        "construcciones": 1324148,
+        "teselas": 230,
+        "bytes": 23132557,
+        "tesela_mayor_kb": 632
+      },
+      {
+        "z": 15,
+        "area_min_m2": 0,
+        "construcciones": 2422631,
+        "teselas": 734,
+        "bytes": 39722099,
+        "tesela_mayor_kb": 429
+      }
+    ]
+  },
+  "verde": {
+    "archivo": "verde.pmtiles",
+    "bytes": 16522543,
+    "sha256": "6dca2bf0e306d90d107b6310091236e95389372877c1bf602008fcbf024cfbf1",
+    "arboles": {
+      "total": 1472670,
+      "con_altura": 1472667,
+      "sin_altura": 3,
+      "sin_punto": 0,
+      "altura_max": 51
+    },
+    "parques": {
+      "total": 5311,
+      "sin_forma": 0,
+      "con_nombre": 5311,
+      "con_tipo": 5306
+    },
+    "estructura": {
+      "total": 4553,
+      "sin_forma": 0,
+      "con_nombre": 4553,
+      "con_tipo": 4553
+    },
+    "niveles": [
+      {
+        "z": 11,
+        "arboles": 0,
+        "parques": 5667,
+        "estructura": 5149,
+        "teselas": 18,
+        "bytes": 554952,
+        "tesela_mayor_kb": 172
+      },
+      {
+        "z": 12,
+        "arboles": 0,
+        "parques": 5748,
+        "estructura": 5419,
+        "teselas": 41,
+        "bytes": 771119,
+        "tesela_mayor_kb": 74
+      },
+      {
+        "z": 13,
+        "arboles": 275093,
+        "parques": 5850,
+        "estructura": 6027,
+        "teselas": 115,
+        "bytes": 2201913,
+        "tesela_mayor_kb": 120
+      },
+      {
+        "z": 14,
+        "arboles": 871179,
+        "parques": 6131,
+        "estructura": 7519,
+        "teselas": 367,
+        "bytes": 5034937,
+        "tesela_mayor_kb": 104
+      },
+      {
+        "z": 15,
+        "arboles": 1472670,
+        "parques": 6658,
+        "estructura": 11269,
+        "teselas": 1302,
+        "bytes": 7955353,
+        "tesela_mayor_kb": 140
+      }
+    ],
+    "arboles_minzoom": 13,
+    "poligonos_minzoom": 11,
+    "caja": [
+      -74.44978,
+      3.73103,
+      -73.986534,
+      4.836779
+    ]
+  },
+  "equipamientos": {
+    "archivo": "equipamientos.json",
+    "bytes": 2005778,
+    "sha256": "f4d6d2d3a9385d22075a087168ef9b9e15feb9fa564d9b3df1a04b4ab5e079e6",
+    "total": 5647,
+    "varias_construcciones": 13,
+    "por_categoria": {
+      "salud": {
+        "total": 3059,
+        "adentro": 2128,
+        "a_30_m": 846,
+        "suelto": 85,
+        "con_manzana": 2990,
+        "casa": 0,
+        "no_casa": 0,
+        "sin_dato": 3059
+      },
+      "educacion": {
+        "total": 2211,
+        "adentro": 911,
+        "a_30_m": 1256,
+        "suelto": 44,
+        "con_manzana": 2119,
+        "casa": 1662,
+        "no_casa": 547,
+        "sin_dato": 2
+      },
+      "seguridad": {
+        "total": 198,
+        "adentro": 85,
+        "a_30_m": 103,
+        "suelto": 10,
+        "con_manzana": 191,
+        "casa": 65,
+        "no_casa": 133,
+        "sin_dato": 0
+      },
+      "cultura": {
+        "total": 11,
+        "adentro": 4,
+        "a_30_m": 5,
+        "suelto": 2,
+        "con_manzana": 9,
+        "casa": 7,
+        "no_casa": 4,
+        "sin_dato": 0
+      },
+      "movilidad": {
+        "total": 168,
+        "adentro": 1,
+        "a_30_m": 0,
+        "suelto": 167,
+        "con_manzana": 14,
+        "casa": 0,
+        "no_casa": 0,
+        "sin_dato": 168
+      }
+    },
+    "por_subtipo": {
+      "ips": {
+        "total": 3059,
+        "adentro": 2128,
+        "a_30_m": 846,
+        "suelto": 85,
+        "con_manzana": 2990,
+        "casa": 0,
+        "no_casa": 0,
+        "sin_dato": 3059
+      },
+      "colegio": {
+        "total": 2211,
+        "adentro": 911,
+        "a_30_m": 1256,
+        "suelto": 44,
+        "con_manzana": 2119,
+        "casa": 1662,
+        "no_casa": 547,
+        "sin_dato": 2
+      },
+      "policia": {
+        "total": 21,
+        "adentro": 14,
+        "a_30_m": 7,
+        "suelto": 0,
+        "con_manzana": 20,
+        "casa": 12,
+        "no_casa": 9,
+        "sin_dato": 0
+      },
+      "cai": {
+        "total": 158,
+        "adentro": 59,
+        "a_30_m": 89,
+        "suelto": 10,
+        "con_manzana": 152,
+        "casa": 40,
+        "no_casa": 118,
+        "sin_dato": 0
+      },
+      "bomberos": {
+        "total": 19,
+        "adentro": 12,
+        "a_30_m": 7,
+        "suelto": 0,
+        "con_manzana": 19,
+        "casa": 13,
+        "no_casa": 6,
+        "sin_dato": 0
+      },
+      "cultural": {
+        "total": 11,
+        "adentro": 4,
+        "a_30_m": 5,
+        "suelto": 2,
+        "con_manzana": 9,
+        "casa": 7,
+        "no_casa": 4,
+        "sin_dato": 0
+      },
+      "transmilenio": {
+        "total": 152,
+        "adentro": 1,
+        "a_30_m": 0,
+        "suelto": 151,
+        "con_manzana": 12,
+        "casa": 0,
+        "no_casa": 0,
+        "sin_dato": 152
+      },
+      "metro": {
+        "total": 16,
+        "adentro": 0,
+        "a_30_m": 0,
+        "suelto": 16,
+        "con_manzana": 2,
+        "casa": 0,
+        "no_casa": 0,
+        "sin_dato": 16
+      }
+    },
+    "manzana": {
+      "lote_y_capa": 5260,
+      "lote_lejos": 2,
+      "lote_sin_manzana": 76,
+      "por_construccion": 2,
+      "por_punto": 59,
+      "ninguna": 324
+    },
+    "direcciones": {
+      "casa_mismo_lote": 1558,
+      "casa_a_30_m": 176,
+      "no_casa": 684,
+      "sin_dato": 3229,
+      "sin_unir": 3061,
+      "sin_placas_cerca": 85,
+      "sin_unir_por_capa": {
+        "salud": 3059,
+        "colegios": 2
+      },
+      "sin_campo_direccion": {
+        "estaciones-transmilenio": 152,
+        "metro-estaciones": 16
+      },
+      "capas_sin_bajar": [
+        "salud"
+      ],
+      "placas": {
+        "archivo": "crudos/placas.ndjson",
+        "placas": 1804263,
+        "url": "https://datosabiertos.bogota.gov.co/dataset/d4a31443-789c-478a-9db2-ff967e1d9a50/resource/12e0fd4d-33b6-4beb-b9df-5b7e1adc5b40/download/pdom.geojson.10.26.zip",
+        "publicado": "2026-11-05",
+        "bajada": "2026-12-03T20:25:04.153Z",
+        "sha256_zip": "1cd910c4d287587f7637b8d950bf8e7332ff34f4307b7501c39bbf37df2bcf01"
+      },
+      "capas": {
+        "colegios": {
+          "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/educacion/infraestructuraeducativa/MapServer/0/query?outFields=OBJECTID,DIRECCION",
+          "bajada": "2026-12-03T20:29:02.745Z",
+          "elementos": 2211,
+          "archivo": "direcciones-colegios.ndjson",
+          "sha256": "22bc993dc76cbaf772d662b634581f35ec635a39e696469e842bbdc3532ebd2c"
+        },
+        "estaciones-policia": {
+          "url": "https://oaiee.scj.gov.co/agc/rest/services/Tematicos_NR/EquipamientoPMSDSCJ/MapServer/23/query?outFields=OBJECTID,EPODIR_SITIO",
+          "bajada": "2026-12-03T20:29:04.321Z",
+          "elementos": 21,
+          "archivo": "direcciones-estaciones-policia.ndjson",
+          "sha256": "c1273172160e17cdbfa0df797b9af0525b070649ecbb28db58aff2f9bc67c200"
+        },
+        "estaciones-bomberos": {
+          "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/emergencias/bomberos/MapServer/0/query?outFields=OBJECTID_1,DIRECCION",
+          "bajada": "2026-12-03T20:29:05.974Z",
+          "elementos": 20,
+          "archivo": "direcciones-estaciones-bomberos.ndjson",
+          "sha256": "b45bd6d16e066fd68822356316c993bd44bbc100bd0766d2224a3a1070301651"
+        },
+        "equipamientos-culturales": {
+          "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/recreaciondeporte/culturaidartes/MapServer/1/query?outFields=OBJECTID,DIRECCION",
+          "bajada": "2026-12-03T20:29:07.754Z",
+          "elementos": 11,
+          "archivo": "direcciones-equipamientos-culturales.ndjson",
+          "sha256": "52652e2a4511ab43173a6e7633843ca5b6797221d1f6588056bf5b4a1ed2d73e"
+        },
+        "cai": {
+          "url": "https://oaiee.scj.gov.co/agc/rest/services/Tematicos_NR/EquipamientoPMSDSCJ/MapServer/22/query?outFields=OBJECTID,CAIDIR_SIT",
+          "bajada": "2026-12-03T22:15:18.848Z",
+          "elementos": 158,
+          "archivo": "direcciones-cai.ndjson",
+          "sha256": "d4dcd52c3a3cd2dfc37c4bc5568ae9c07bbada37cfb558214b7b04c245bd847d"
+        }
+      }
+    }
+  }
+}

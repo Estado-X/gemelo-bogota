@@ -1,0 +1,49 @@
+{
+  "id": "transmilenio-paraderos-zonales",
+  "nombre": "Paraderos zonales del SITP",
+  "entidad": "Empresa de Transporte del Tercer Milenio (TRANSMILENIO S.A.)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Ubicación de los paraderos del SITP zonal con nombre, vía y localidad.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/paraderos-zonales-del-sitp",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://gis.transmilenio.gov.co/arcgis/rest/services/Zonal/consulta_paraderos_zonales/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-CompartirIgual 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2022-02-15",
+    "nota": "Ficha modificada el 2022-02-15; los archivos descargables son de 2019."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 64,
+    "campos_utiles": [
+      "cenefa",
+      "nombre",
+      "via",
+      "localidad",
+      "zona_sitp"
+    ],
+    "nota": "La capa devuelve máximo 10.000 por consulta."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "La ficha y los archivos están desactualizados (2019 y 2022); el GTFS (stops.txt) probablemente es más reciente."
+  ]
+}

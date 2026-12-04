@@ -1,0 +1,55 @@
+{
+  "id": "transmicable-pilonas",
+  "nombre": "Pilonas de TransMiCable",
+  "entidad": "Empresa de Transporte del Tercer Milenio (TRANSMILENIO S.A.)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Ubicación de las pilonas del cable aéreo del Sistema Integrado de Transporte Público de Bogotá.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/pilona-cable",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://gis.transmilenio.gov.co/arcgis/rest/services/ConsultaSubgerenciaPlanificacionSITP/Consulta_Planificacion_SITP/FeatureServer/13",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "csv",
+      "shapefile"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-10-19",
+    "nota": "Ficha del portal modificada el 2026-10-19; el elemento de ArcGIS se modificó el 2026-05-11. No declara cada cuánto se renueva."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 0,
+    "campos_utiles": [
+      "nom_traz",
+      "cable",
+      "num_pil",
+      "id_pilona",
+      "esta_oper",
+      "latitud",
+      "longitud"
+    ],
+    "nota": "0 en el Centro y 23 en toda la red de cable."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, y consulté returnCountOnly en el rectángulo del Centro y en toda la red."
+  },
+  "limites": [
+    "Hay dos fichas del mismo contenido en el portal con licencias distintas: «Pilona cable» (CC BY 4.0, modificada el 2026-10-19), que es la que se usa aquí, y «Pilonas Cable» (CC BY-SA 4.0, modificada el 2025-07-13).",
+    "Sin un caso con datos en la zona de muestra: la consulta se probó pero no devolvió elementos.",
+    "El servicio guarda las coordenadas en MAGNA Colombia Bogotá (EPSG 3116) y también trae campos de latitud y longitud; no comparé una con otra."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "sdp-localidades",
+  "nombre": "Localidades de Bogotá",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "territorio",
+  "sistema": "suelo",
+  "descripcion": "División política, administrativa y territorial en localidades, con su nombre, código y área.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/localidad-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/ordenamientoterritorial/localidad/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "wms",
+      "wfs"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2023-02-28",
+    "nota": "Ficha modificada el 2023-02-28; no declara cada cuánto se renueva."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 3,
+    "campos_utiles": [
+      "LOCNOMBRE",
+      "LOCCODIGO",
+      "LOCAADMINI",
+      "LOCAREA"
+    ],
+    "nota": "3 localidades tocan el Centro; la capa tiene 20 en toda la ciudad."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "El Mapa de Referencia (IDECA, capa 48) también publica las localidades; no comparé si coinciden.",
+    "Las UPL y las UPZ están en otras fichas: «sdp-unidad-planeamiento-local» y «uaesp-alumbrado-por-upz»."
+  ]
+}

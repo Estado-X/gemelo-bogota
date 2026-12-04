@@ -1,0 +1,51 @@
+{
+  "id": "jbb-arbolado-urbano",
+  "nombre": "Censo del arbolado urbano (SIGAU)",
+  "entidad": "Jardín Botánico de Bogotá José Celestino Mutis (JBB)",
+  "dominio": "ambiente",
+  "sistema": "ambiente",
+  "descripcion": "Un punto por árbol del espacio público con especie, altura total, emplazamiento y UPZ.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/censo-arbolado-urbano",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://geoportal.jbb.gov.co/agc/rest/services/IDECA/CensoArbol/FeatureServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-10-27",
+    "nota": "Ficha modificada el 2026-10-27."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 5270,
+    "campos_utiles": [
+      "Altura_Total",
+      "Nombre_Esp",
+      "Tipo_Emplazamiento",
+      "Codigo_UPZ",
+      "Codigo_Localidad",
+      "Fecha_Actualizacion"
+    ],
+    "nota": "Altura_Total es la altura del árbol (útil para la copa en 3D). La capa devuelve máximo 2.000 por consulta."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "Descarga completa: GeoJSON de unos 749 MB, GPKG de unos 333 MB; no se bajaron. Para el repositorio conviene consultar por zona y no empaquetar el archivo.",
+    "No revisé qué tan completo o actualizado está el campo de altura."
+  ]
+}

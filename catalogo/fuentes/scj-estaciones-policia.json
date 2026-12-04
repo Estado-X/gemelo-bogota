@@ -1,0 +1,52 @@
+{
+  "id": "scj-estaciones-policia",
+  "nombre": "Estaciones de Policía (equipamientos de seguridad)",
+  "entidad": "Secretaría Distrital de Seguridad, Convivencia y Justicia (SCJ)",
+  "dominio": "servicios",
+  "sistema": "equipamientos",
+  "descripcion": "Estaciones de policía con nombre, dirección, servicios y horario. El mismo servidor tiene CAI y comandos operativos.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/estacion-de-policia-para-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://oaiee.scj.gov.co/agc/rest/services/Tematicos_NR/EquipamientoPMSDSCJ/MapServer/23",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-CompartirIgual 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-07-31",
+    "nota": "Ficha modificada el 2026-07-31."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 0,
+    "campos_utiles": [
+      "EPONOMBRE",
+      "EPODIR_SITIO",
+      "EPOLATITUD",
+      "EPOLONGITU",
+      "EPOSERVICIO",
+      "EPOHORARIO"
+    ],
+    "nota": "0 en el Centro. La capa 22 (CAI) falló con un error de base de datos Oracle al contar en el Centro."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "La consulta de la capa 22 (Comando de Acción Inmediata) devolvió error 400 con «ORA-29902 … lost RPC connection»: no se pudo contar.",
+    "Sin un caso con datos en la zona de muestra para estaciones de policía.",
+    "Licencia CompartirIgual (CC BY-SA 4.0)."
+  ]
+}

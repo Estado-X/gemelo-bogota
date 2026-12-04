@@ -1,0 +1,54 @@
+{
+  "id": "uaesp-contenerizacion",
+  "nombre": "Contenerización de residuos (UAESP)",
+  "entidad": "Unidad Administrativa Especial de Servicios Públicos (UAESP)",
+  "dominio": "servicios",
+  "sistema": "servicios",
+  "descripcion": "Contenedores del sistema de disposición temporal de residuos para recolección mecanizada, con su dirección, capacidad y fecha de instalación.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/contenerizacion-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/serviciospublicos/aseobogota/MapServer/8",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "wms",
+      "wfs"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-CompartirIgual 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2022-05-13",
+    "nota": "Ficha modificada el 2022-05-13. El servicio no trae ficha propia en el portal con su fecha de datos; la fecha de arriba es la de la ficha del conjunto."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 210,
+    "campos_utiles": [
+      "CODINTERNO",
+      "DIRECCION",
+      "CAPACIDAD",
+      "APROVECHAB",
+      "FECHAINSTA",
+      "FECVIGDES"
+    ],
+    "nota": "210 en el Centro y 11.167 en la ciudad."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, y consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad."
+  },
+  "limites": [
+    "La ficha del portal es de 2022 pero la capa del servicio podría ser más reciente: la capa no declara su fecha de datos.",
+    "CONCESIONARIO es un código sin tabla de valores leída.",
+    "Licencia CompartirIgual (CC BY-SA 4.0): obliga a compartir las obras derivadas bajo la misma licencia."
+  ]
+}

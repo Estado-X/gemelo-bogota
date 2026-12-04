@@ -1,0 +1,2 @@
+# Los datos de la ciudad liviana se guardan tal cual, para que su huella SHA-256 sea la misma en Windows y en Linux.
+muestras/toda-bogota/*.json -text

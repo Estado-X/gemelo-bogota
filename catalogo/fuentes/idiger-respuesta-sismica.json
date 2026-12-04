@@ -1,0 +1,54 @@
+{
+  "id": "idiger-respuesta-sismica",
+  "nombre": "Respuesta sísmica (microzonificación sísmica de Bogotá)",
+  "entidad": "Instituto Distrital de Gestión de Riesgos y Cambio Climático (IDIGER)",
+  "dominio": "riesgo",
+  "sistema": "riesgo",
+  "descripcion": "Zonas del suelo de Bogotá que se comportan de forma parecida ante las ondas de un sismo (16 zonas, de Cerros a Lacustre 500), con la aceleración horizontal (Ao) y los coeficientes de amplificación (Fa y Fv) de cada zona.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/respuesta-sismica",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/emergencias/gestionriesgos/MapServer/7",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2023-12-22",
+    "nota": "Ficha modificada el 2023-12-22; archivos del 23 de agosto de 2019. La capa trae FECHA_ELAB 2010-10-25 y la ficha da como fecha de referencia el 2010-12-16. La ficha dice «Según necesidad»."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 4,
+    "campos_utiles": [
+      "RESSIS",
+      "ID_ZRS",
+      "AO_475",
+      "FA_475",
+      "FV_475",
+      "TL"
+    ],
+    "nota": "En el Centro caen 4 zonas: Cerros, Depósito Ladera, Piedemonte B y Aluvial 100. El polígono de Cerros es enorme (80.712 coordenadas): pedirlo simplificado."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN), que enlaza este servicio REST de IDECA; leí la ficha JSON de la capa 7 (supportedQueryFormats incluye geoJSON; maxRecordCount 2000), conté con returnCountOnly en toda la ciudad (16) y en el rectángulo del Centro (4) y leí los atributos de las 16 zonas sin geometría."
+  },
+  "limites": [
+    "La ficha no nombra la norma que adoptó estas zonas (se buscaba el Decreto 523 de 2010); no se confirmó en el texto del decreto.",
+    "Un polígono por zona (16). Los de Cerros (80.712 coordenadas en 128 anillos) y Depósito Ladera son muy grandes; en total, entre 175.000 y 260.000 coordenadas (cálculo propio por perímetro y por el GeoJSON del portal, 7 MB). Con maxAllowableOffset de 2 (el servicio está en Web Mercator, cuyas unidades son casi metros en Bogotá) Cerros baja a 14.764 y con 10 a 5.599. Si se pide outSR=4326, el valor va en grados (0,00002 equivale a unos 2 m).",
+    "Los campos AO, FA y FV vienen en tres versiones (terminadas en 475, 225 y 31), que parecen periodos de retorno en años; la ficha no lo explica.",
+    "La SDP tiene otro servicio, GESTION_DEL_RIESGO/Microzonificacion_Sismica en sinu.sdp.gov.co, con 9 zonas de otra nomenclatura («ZONA 1A - Cerros Orientales…»); toda consulta a sus datos falló con error 400 el 2026-11-22, por eso no se usa.",
+    "Según la ficha, la escala es 1:1.000; el sistema de referencia del servicio es Web Mercator (102100)."
+  ]
+}

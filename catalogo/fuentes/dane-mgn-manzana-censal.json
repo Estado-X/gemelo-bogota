@@ -1,0 +1,61 @@
+{
+  "id": "dane-mgn-manzana-censal",
+  "nombre": "DANE: Marco Geoestadístico Nacional (manzana censal) y Censo 2018",
+  "entidad": "Departamento Administrativo Nacional de Estadística (DANE)",
+  "dominio": "poblacion",
+  "sistema": "poblacion",
+  "descripcion": "Manzanas censales del Marco Geoestadístico Nacional 2018 integradas con variables del Censo Nacional de Población y Vivienda 2018 (personas, viviendas, hogares y otras), en un servicio de mapas consultable por zona.",
+  "url_ficha": "https://cdge.dane.gov.co/datasets/3800ca5e47734c5d96b289f151335d43_0",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://portalgis.dane.gov.co/mparcgis/rest/services/MGN2018/Serv_CapaManzanaInt_2018/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2025-08-04",
+    "nota": "El elemento del hub del DANE (cdge.dane.gov.co) se actualizó el 2025-08-04. La capa es la versión 2018 del Marco, integrada con el Censo 2018; no declara cada cuánto se renueva."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 288,
+    "campos_utiles": [
+      "COD_DANE_A",
+      "MPIO_CDPMP",
+      "CLAS_CCDGO",
+      "CD_LC_CM",
+      "AREA",
+      "DENSIDAD",
+      "TP27_PERSO",
+      "TVIVIENDA",
+      "TP16_HOG"
+    ],
+    "nota": "288 manzanas censales en el rectángulo del Centro, 43.408 en Bogotá (filtro DPTO_CCDGO = '11' o MPIO_CDPMP = '11001', que dan lo mismo) y 504.996 en todo el país. Según el instructivo del DANE, TP27_PERSO es «Número de personas», TVIVIENDA «Conteo de viviendas» y TP16_HOG «Conteo de hogares», todos del Censo Nacional de Población y Vivienda 2018."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Encontré el servicio en la ficha del hub del DANE (cdge.dane.gov.co, enlazada desde datos.gov.co), leí la ficha JSON de la capa 0 del MapServer (supportedQueryFormats incluye geoJSON) y consulté returnCountOnly en el rectángulo del Centro, en Bogotá y en todo el país. Leí el significado de los campos en el instructivo del DANE «Uso del Marco Geoestadístico Nacional… con la asociación de variables anonimizadas del CNPV 2018» (septiembre de 2020, en geoportal.dane.gov.co/descargas/mgn-integrado/) y la licencia en la página «Licencia y condiciones de uso» del Geoportal del DANE."
+  },
+  "limites": [
+    "La licencia sale de la página «Licencia y condiciones de uso» del Geoportal del DANE (https://geoportal.dane.gov.co/acerca-del-geoportal/licencia-y-condiciones-de-uso/), que la declara para la información georreferenciada que el DANE ofrece para descarga y uso. Esa página no nombra este servicio en particular, y el elemento del hub y el de datos.gov.co dejan vacío el campo de licencia.",
+    "Cita que pide el DANE: «Departamento Administrativo Nacional de Estadística - DANE: www.dane.gov.co».",
+    "Es una capa nacional de 504.996 manzanas: consultar siempre con filtro de zona o con where=MPIO_CDPMP='11001', y por páginas (maxRecordCount 2000); no bajarla completa.",
+    "En Bogotá hay 43.331 manzanas de cabecera (CLAS_CCDGO = '1') y 77 de centros poblados (CLAS_CCDGO = '2'); estas 77 vienen sin código de localidad (CD_LC_CM vacío).",
+    "Reserva estadística: según el instructivo, el DANE juntó las manzanas que tenían entre 1 y 3 viviendas ocupadas con personas presentes con otras de la misma sección, o pasó sus datos al nivel siguiente; y las personas de lugares especiales de alojamiento (LEA) quedaron a nivel de clase. Por eso 4.951 manzanas de Bogotá tienen TP27_PERSO en 0 y la suma de TP27_PERSO en las manzanas de Bogotá (7.136.912, cálculo propio) no debe leerse como la población censada de la ciudad.",
+    "Trae también conteos de unidades no residenciales por uso (por ejemplo TP9_3_1_NO industria, TP9_3_2_NO comercio y TP9_3_3_NO servicios), útiles como señal de actividad económica por manzana en 2018.",
+    "Es la versión 2018 del Marco. El DANE publica también el nivel de manzana del MGN 2020 (508.911 manzanas, sin las variables del censo; su consulta por zona del Centro falló con error 400) y un MGN integrado 2025 que aparece en datos.gov.co; no probé si el de 2025 trae variables del censo.",
+    "Trae conteos por manzana, no datos de personas; en manzanas con pocos habitantes conviene no mostrar cifras desagregadas sin revisar el riesgo de identificar a alguien (criterio propio, además de la anonimización del DANE).",
+    "Se usa el servicio de mapas y no la descarga: el shapefile del geoportal no se probó (en una revisión previa del mismo día su ruta directa daba 403), aunque el instructivo en PDF sí se bajó de geoportal.dane.gov.co/descargas. Los tamaños de descarga siguen sin confirmar."
+  ]
+}

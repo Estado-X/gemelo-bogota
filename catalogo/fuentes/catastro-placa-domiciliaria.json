@@ -1,0 +1,44 @@
+{
+  "id": "catastro-placa-domiciliaria",
+  "nombre": "Placa domiciliaria",
+  "entidad": "Unidad Administrativa Especial de Catastro Distrital (UAECD)",
+  "dominio": "territorio",
+  "sistema": "suelo",
+  "descripcion": "Las placas domiciliarias del área urbana de Bogotá como puntos: la vía principal, el número de la placa y el código del lote.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/placa-domiciliaria",
+  "acceso": {
+    "tipo": "descarga",
+    "url": "https://datosabiertos.bogota.gov.co/dataset/d4a31443-789c-478a-9db2-ff967e1d9a50/resource/12e0fd4d-33b6-4beb-b9df-5b7e1adc5b40/download/pdom.geojson.10.26.zip",
+    "formatos": [
+      "geojson",
+      "gpkg",
+      "shp",
+      "dxf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "mensual",
+    "ultima": "2026-11-05",
+    "nota": "El portal publica un archivo por mes (versión 10.26 el 2026-11-05, 09.26 el 2026-10-15, 08.26 el 2026-09-04); la ficha se modificó el 2026-11-05."
+  },
+  "geometria": "punto",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-12-03",
+    "estado": "responde",
+    "como": "Leí la ficha del portal con la API CKAN (licencia y recursos), conté las placas del servicio de mapas con returnCountOnly (1.773.661) y bajé una vez el archivo GeoJSON completo de la versión 10.26 (66,3 MB en zip, 1.804.263 placas) para `npm run ciudad-liviana`."
+  },
+  "limites": [
+    "Solo cubre el área urbana, según la descripción del servicio.",
+    "La vía principal va en PDONVIAL («CL 125», «KR 15 E») y la generadora con el número de la placa en PDOTEXTO («7C 76», «41B 08 S»). Sur y Este pueden ir en cualquiera de los dos.",
+    "Hay placas cuyo texto no es una dirección de la malla (por ejemplo «MJ» o «IN 8»); no se usan para comparar. Su significado no se confirmó.",
+    "PDOTIPO trae valores de 1 a 5; no se leyó su dominio y no se usa.",
+    "El servicio de mapas contó 1.773.661 placas el 2026-12-03 y el archivo de la versión 10.26 trae 1.804.263: no son la misma foto.",
+    "Una placa es la nomenclatura de un predio, no de una persona: no trae nombres ni datos de contacto."
+  ]
+}

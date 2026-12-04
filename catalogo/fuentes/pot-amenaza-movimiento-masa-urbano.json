@@ -1,0 +1,48 @@
+{
+  "id": "pot-amenaza-movimiento-masa-urbano",
+  "nombre": "POT: amenaza por movimiento en masa (suelo urbano y de expansión)",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "riesgo",
+  "sistema": "riesgo",
+  "descripcion": "Zonificación de amenaza por movimiento en masa del suelo urbano, con categoría de amenaza.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/amenaza-por-movimiento-en-masa-en-suelo-urbano-y-de-expansion-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://sinu.sdp.gov.co/serverp/rest/services/POT555/AMENAZAS_Y_RIESGOS/MapServer/2",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2024-11-25",
+    "nota": "Ficha modificada el 2024-11-25; archivos de mayo de 2022."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 4,
+    "campos_utiles": [
+      "CATEGORIZACION_AMENAZA",
+      "ESCENARIO",
+      "CLASE_SUELO"
+    ],
+    "nota": ""
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN). La ficha apunta al servidor serviciosg.sdp.gov.co, que respondió «Service not started»; usé sinu.sdp.gov.co."
+  },
+  "limites": [
+    "El servidor serviciosg.sdp.gov.co del servicio AMENAZAS_Y_RIESGOS no estaba iniciado (error 500) el 2026-11-22; solo funciona el de sinu.",
+    "GeoJSON de unos 44 MB; no se bajó."
+  ]
+}

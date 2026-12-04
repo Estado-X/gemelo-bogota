@@ -1,0 +1,48 @@
+{
+  "id": "catastro-altura-media-manzana",
+  "nombre": "Número de pisos ponderado por manzana",
+  "entidad": "Unidad Administrativa Especial de Catastro Distrital (UAECD)",
+  "dominio": "territorio",
+  "sistema": "suelo",
+  "descripcion": "Altura media (pisos ponderados) por manzana catastral, con el año del dato.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/numero-de-pisos-ponderado-por-manzana",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/catastro/alturamedia/MapServer/0",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "anual",
+    "ultima": "2026-05-26",
+    "nota": "Ficha modificada el 2026-05-26; el recurso de archivo es del 2026-04-29. La capa trae campo ANO; la frecuencia anual se dedujo de él."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 2890,
+    "campos_utiles": [
+      "ALTURA",
+      "ANO",
+      "MANCODIGO"
+    ],
+    "nota": "Sirve de respaldo cuando una construcción no tiene pisos."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "Conteo en el Centro (2.890) muy distinto al de manzanas (303): sin explicar.",
+    "GeoJSON de unos 123 MB; no se bajó."
+  ]
+}

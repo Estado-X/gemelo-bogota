@@ -1,0 +1,39 @@
+{
+  "id": "transmilenio-gtfs-estatico",
+  "nombre": "GTFS estático de TransMilenio y SITP",
+  "entidad": "Empresa de Transporte del Tercer Milenio (TRANSMILENIO S.A.)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Archivo GTFS con rutas, paradas, horarios y trayectos de troncal, zonal, dual, alimentador y TransMiCable.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/especificacion-gtfs-general-transport-feed-specification-sitp",
+  "acceso": {
+    "tipo": "descarga",
+    "url": "https://gtfs.transmilenio.gov.co/GTFS.zip",
+    "formatos": [
+      "gtfs",
+      "zip"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución-CompartirIgual 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verificada": false
+  },
+  "actualizacion": {
+    "frecuencia": "diaria",
+    "ultima": "2026-11-22",
+    "nota": "El manifest oficial (gtfs.transmilenio.gov.co/manifest.json) marca GTFS.zip con frecuencia «Diariamente», modificado el 2026-11-22."
+  },
+  "geometria": "ninguna",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí el manifest oficial y pedí solo los encabezados del ZIP (HTTP 200, 120.477.925 bytes, unos 121 MB); no lo bajé. Licencia tomada de la ficha CKAN. El 2026-11-22 volví a leer la licencia en el portal de datos abiertos (API CKAN: CC-BY-SA-4.0) y en el hub de TransMilenio (API de búsqueda)."
+  },
+  "limites": [
+    "Licencia en conflicto, sin confirmar: la ficha del portal de datos abiertos de Bogotá (modificada el 2023-12-18) dice CC BY-SA 4.0 (con CompartirIgual), pero en el hub de TransMilenio los GTFS estáticos (por ejemplo «GTFS Estáticos 2026-10-27», publicado el 2026-10-30) figuran con licencia «none» y sin texto de licencia, y el manifest de gtfs.transmilenio.gov.co tampoco dice ninguna. Hay que confirmarla con la entidad.",
+    "La ficha del portal quedó en 2023; las versiones nuevas están en el hub (copias fechadas en storage.googleapis.com/gtfs-estaticos) y en gtfs.transmilenio.gov.co.",
+    "No abrí el ZIP, así que no se verificó qué archivos trae ni si incluye shapes.txt."
+  ]
+}

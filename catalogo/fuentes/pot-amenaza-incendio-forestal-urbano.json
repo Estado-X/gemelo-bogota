@@ -1,0 +1,52 @@
+{
+  "id": "pot-amenaza-incendio-forestal-urbano",
+  "nombre": "POT: amenaza por incendios forestales (suelo urbano y de expansión)",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "riesgo",
+  "sistema": "riesgo",
+  "descripcion": "Zonificación de la amenaza por incendios forestales en el suelo urbano y de expansión, adoptada con el POT (Decreto 555 de 2021), con categoría Alta, Media, Baja o Área no zonificable.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/amenaza-por-incendios-forestales-en-suelo-urbano-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://sinu.sdp.gov.co/serverp/rest/services/POT555/AMENAZAS_Y_RIESGOS/MapServer/39",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2024-11-25",
+    "nota": "Ficha modificada el 2024-11-25; archivos del 13 de mayo de 2022. La ficha dice «Según necesidad»."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 1,
+    "campos_utiles": [
+      "CATEGORIZACION_AMENAZA",
+      "CLASE_SUELO",
+      "AREA_ZONIFICACION",
+      "ESCENARIO"
+    ],
+    "nota": "En el Centro solo cae el polígono «Área no zonificable» del suelo urbano (CATEGORIZACION_AMENAZA = 13), que cubre unos 360 km² de la ciudad. Las zonas Alta, Media y Baja no tocan el Centro."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha JSON de la capa 39 del servicio POT555/AMENAZAS_Y_RIESGOS en sinu.sdp.gov.co (supportedQueryFormats incluye geoJSON; maxRecordCount 2000), conté con returnCountOnly en toda la ciudad (8) y en el rectángulo del Centro (1), saqué los valores distintos de CATEGORIZACION_AMENAZA y leí la ficha del portal de datos abiertos (API CKAN). La ficha apunta a la capa 40 del servidor serviciosg.sdp.gov.co, que respondió «not started»."
+  },
+  "limites": [
+    "La ficha del portal apunta a la capa 40 del servidor serviciosg.sdp.gov.co, que no estaba iniciado el 2026-11-22; en sinu la capa equivalente es la 39 (en sinu, la 40 es la de suelo rural).",
+    "Son 8 polígonos: cuatro categorías (1 Baja, 2 Media, 3 Alta y 13 Área no zonificable) por dos clases de suelo (Urbano y «Exapansión», así escrito en la fuente).",
+    "Geometría pesada: entre 90.000 y 150.000 coordenadas en total (cálculo propio por perímetro y por el tamaño del GeoJSON del portal, 5,8 MB). El polígono «Área no zonificable» urbano tiene 24.198 en 5 anillos; con maxAllowableOffset de 2 m baja a 4.861 y con 10 m a 1.818. Si se pide outSR=4326, el valor va en grados (0,00002 equivale a unos 2 m).",
+    "El suelo rural está en otra capa (la 40 de sinu: 4 polígonos; GeoJSON de unos 230 MB en el portal) y no se incluye aquí.",
+    "Escala de captura 1:25.000: no sirve para decidir predio a predio."
+  ]
+}

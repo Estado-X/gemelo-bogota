@@ -1,0 +1,53 @@
+{
+  "id": "pot-areas-de-actividad",
+  "nombre": "POT: áreas de actividad",
+  "entidad": "Secretaría Distrital de Planeación (SDP)",
+  "dominio": "territorio",
+  "sistema": "suelo",
+  "descripcion": "Polígonos de las áreas de actividad del POT (Decreto 555 de 2021): territorios que orientan las dinámicas urbanas y sobre los cuales se establecen los usos del suelo y los niveles de mezcla.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/area-actividad-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://sinu.sdp.gov.co/serverp/rest/services/POT555/NORMA_URBAN%C3%8DSTICA_Y_OT/MapServer/8",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf",
+      "gpkg",
+      "shapefile"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-11-10",
+    "nota": "Ficha modificada el 2026-11-10; no declara cada cuánto se renueva."
+  },
+  "geometria": "poligono",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 4,
+    "campos_utiles": [
+      "CODIGO_AREA_ACTIVIDAD",
+      "NOMBRE_AREA_ACTIVIDAD",
+      "NORMATIVA",
+      "FECHA_CAPTURA"
+    ],
+    "nota": "4 polígonos en el Centro y 1.198 en la ciudad. En el Centro aparecen AAERVIS (Área de Actividad Estructurante receptora de vivienda de interés social), AAPGSU (de Proximidad generadora de soportes urbanos, dos polígonos) y PEMP (Plan Especial de Manejo y Protección)."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Leí la ficha del portal de datos abiertos (API CKAN) y la ficha JSON de la capa, consulté returnCountOnly en el rectángulo del Centro y en toda la ciudad, y leí los códigos y nombres de los 4 polígonos del Centro."
+  },
+  "limites": [
+    "Los usos del suelo no vienen en una capa aparte: el POT los fija por área de actividad y su norma, y esta capa solo dice cuál área toca cada zona. Un mapa del uso real de cada predio no está aquí (los usos de los predios están en el conjunto «Predios» de Catastro).",
+    "Los números de capa cambian entre servidores de la SDP: sinu usa la 8 y serviciosg la 9. Ambos respondieron el 2026-11-22 con los mismos conteos (4 en el Centro, 1.198 en total).",
+    "El nombre del código PEMP remite a la resolución de cada plan; esta capa no trae esas reglas.",
+    "No revisé la tabla de usos permitidos por área de actividad; solo el código, el nombre y la norma."
+  ]
+}

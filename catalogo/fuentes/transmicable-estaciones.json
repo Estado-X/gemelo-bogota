@@ -1,0 +1,50 @@
+{
+  "id": "transmicable-estaciones",
+  "nombre": "Estaciones de TransMiCable",
+  "entidad": "Empresa de Transporte del Tercer Milenio (TRANSMILENIO S.A.)",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Estaciones del cable aéreo (Ciudad Bolívar) con estado de operación y equipamiento.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/estaciones-cable",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://gis.transmilenio.gov.co/arcgis/rest/services/ConsultaSubgerenciaPlanificacionSITP/Consulta_Planificacion_SITP/FeatureServer/11",
+    "formatos": [
+      "geojson",
+      "json",
+      "pbf"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-10-19",
+    "nota": "Ficha modificada el 2026-10-19."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": 0,
+    "campos_utiles": [
+      "nom_est",
+      "esta_oper",
+      "num_est",
+      "latitud",
+      "longitud"
+    ],
+    "nota": "0 en el Centro es lo esperado: el cable está en Ciudad Bolívar. La capa tiene 4 estaciones en toda la red."
+  },
+  "verificacion": {
+    "fecha": "2026-11-22",
+    "estado": "responde",
+    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+  },
+  "limites": [
+    "Sin un caso con datos porque la zona de muestra queda lejos del cable.",
+    "Las pilonas del cable ya tienen su ficha: «transmicable-pilonas» (23 en la red)."
+  ]
+}
