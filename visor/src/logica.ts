@@ -690,3 +690,231 @@ export function declaraCapa(metadatos: Record<string, unknown> | null | undefine
   const capas = capasDeclaradas(metadatos);
   return capas === null ? null : capas.some((c) => c["id"] === capa);
 }
+
+// ───────────────────────────── El celular (v1.2): dónde estás, cerca de ti y la hoja ─────────────────────────────
+
+export interface Punto {
+  lon: number;
+  lat: number;
+}
+
+/** [oeste, sur, este, norte]. */
+export type Caja = readonly [number, number, number, number];
+
+/**
+ * ¿Sirve esta coordenada para medir distancias? Unos pocos lugares del archivo vienen en (0, 0), que no es un
+ * lugar de Bogotá sino un dato vacío de la fuente: esos no entran en «Cerca de ti» ni en el buscador.
+ */
+export function coordenadaValida(p: Punto): boolean {
+  return Number.isFinite(p.lon) && Number.isFinite(p.lat) && !(p.lon === 0 && p.lat === 0) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180;
+}
+
+export function dentroDeLaCaja(p: Punto, caja: Caja): boolean {
+  return coordenadaValida(p) && p.lon >= caja[0] && p.lon <= caja[2] && p.lat >= caja[1] && p.lat <= caja[3];
+}
+
+/** La caja que encierra los lugares con coordenada válida, o null si no hay ninguno. */
+export function cajaDeLosLugares(todos: readonly Punto[]): Caja | null {
+  let caja: [number, number, number, number] | null = null;
+  for (const x of todos) {
+    if (!coordenadaValida(x)) continue;
+    if (!caja) caja = [x.lon, x.lat, x.lon, x.lat];
+    else caja = [Math.min(caja[0], x.lon), Math.min(caja[1], x.lat), Math.max(caja[2], x.lon), Math.max(caja[3], x.lat)];
+  }
+  return caja;
+}
+
+/**
+ * Qué pasó al pedir la ubicación en el celular:
+ *  - `pidiendo`: el navegador está preguntando o buscando la señal.
+ *  - `aqui`: dio permiso y está dentro de Bogotá (de lo que cubre el mapa).
+ *  - `fuera`: dio permiso pero está fuera.
+ *  - `negada`: dijo que no.
+ *  - `sin-senal`: dijo que sí, pero el teléfono no pudo saber dónde está (o tardó demasiado).
+ *  - `no-se-puede`: el navegador no da la ubicación (por ejemplo, una página sin https).
+ *  - `sin-pedir`: todavía no se ha pedido (en el computador no se pide al abrir).
+ */
+export type EstadoDeUbicacion = "sin-pedir" | "pidiendo" | "aqui" | "fuera" | "negada" | "sin-senal" | "no-se-puede";
+
+/** El estado al recibir una posición: `aqui` si cae dentro de la caja de la ciudad, `fuera` si no. */
+export function estadoConPosicion(p: Punto, caja: Caja | null): "aqui" | "fuera" {
+  return caja !== null && dentroDeLaCaja(p, caja) ? "aqui" : "fuera";
+}
+
+/** El título de la sección de cercanía: «Cerca de ti» con la ubicación; si no, «Cerca del centro del mapa». */
+export function tituloDeCerca(estado: EstadoDeUbicacion): string {
+  return estado === "aqui" ? "Cerca de ti" : "Cerca del centro del mapa";
+}
+
+/**
+ * La línea que explica por qué el mapa no abrió donde estás, o null si no hace falta. `corta`: sin la ayuda para
+ * dar el permiso, para el aviso breve de arriba del mapa.
+ */
+export function fraseDeUbicacion(estado: EstadoDeUbicacion, corta = false): string | null {
+  switch (estado) {
+    case "pidiendo":
+      return "Buscando dónde estás…";
+    case "fuera":
+      return "Estás fuera de Bogotá: el mapa abre en el Centro.";
+    case "negada":
+      return `Sin permiso para ver tu ubicación: el mapa abre en el Centro.${corta ? "" : " Si cambias de idea, dale permiso a esta página en tu navegador."}`;
+    case "sin-senal":
+      return "No pudimos saber dónde estás: el mapa abre en el Centro.";
+    case "no-se-puede":
+      return "Este navegador no da la ubicación: el mapa abre en el Centro.";
+    default:
+      return null;
+  }
+}
+
+/** La distancia como se dice: «350 m» (de 10 en 10), «1,2 km» o, desde 10 km, «12 km». */
+export function textoDeDistancia(metros: number): string {
+  const m = Math.max(0, metros);
+  const redondo = Math.round(m / 10) * 10;
+  if (redondo < 1000) return `${cifra(redondo)} m`;
+  if (m < 9950) return `${(Math.round(m / 100) / 10).toFixed(1).replace(".", ",")} km`;
+  return `${cifra(m / 1000)} km`;
+}
+
+/** Un grupo de «Cerca de ti»: uno por tipo, salvo TransMilenio y el metro, que van juntos. */
+export interface GrupoDeCerca {
+  id: string;
+  nombre: string;
+  categoria: IdCategoriaLiviana;
+  tipos: readonly Subtipo[];
+}
+
+/** Los grupos de «Cerca de ti», en su orden. */
+export const GRUPOS_DE_CERCA: readonly GrupoDeCerca[] = [
+  { id: "colegio", nombre: "Colegio", categoria: "educacion", tipos: ["colegio"] },
+  { id: "ips", nombre: "Salud (IPS)", categoria: "salud", tipos: ["ips"] },
+  { id: "cai", nombre: "CAI", categoria: "seguridad", tipos: ["cai"] },
+  { id: "policia", nombre: "Estación de policía", categoria: "seguridad", tipos: ["policia"] },
+  { id: "bomberos", nombre: "Bomberos", categoria: "seguridad", tipos: ["bomberos"] },
+  { id: "transporte", nombre: "TransMilenio o metro", categoria: "movilidad", tipos: ["transmilenio", "metro"] },
+  { id: "cultural", nombre: "Cultura", categoria: "cultura", tipos: ["cultural"] },
+];
+
+export interface CercaDelGrupo {
+  grupo: GrupoDeCerca;
+  /** Del más cercano al más lejano; el primero es «el más cercano», los demás salen con «Ver más». */
+  lugares: LugarCercano[];
+}
+
+/**
+ * Lo más cercano a un punto, grupo por grupo, solo de los tipos encendidos: hasta `cuantos` lugares por grupo,
+ * del más cercano al más lejano (y por nombre si empatan). Un grupo sin nada encendido, o sin lugares, no sale.
+ */
+export function cercaDeTi(punto: Punto, todos: readonly Equipamiento[], encendidos: readonly Subtipo[], cuantos = 6): CercaDelGrupo[] {
+  if (!coordenadaValida(punto) || cuantos < 1) return [];
+  const porDistancia = (a: LugarCercano, b: LugarCercano) => a.distancia - b.distancia || a.lugar.nombre.localeCompare(b.lugar.nombre, "es");
+  return GRUPOS_DE_CERCA.flatMap((grupo) => {
+    const tipos = grupo.tipos.filter((t) => encendidos.includes(t));
+    if (tipos.length === 0) return [];
+    const mejores: LugarCercano[] = [];
+    for (const lugar of todos) {
+      if (!tipos.includes(lugar.subtipo) || !coordenadaValida(lugar)) continue;
+      const c = { lugar, distancia: distanciaMetros(punto, lugar) };
+      if (mejores.length < cuantos) {
+        mejores.push(c);
+        mejores.sort(porDistancia);
+      } else if (porDistancia(c, mejores[mejores.length - 1]!) < 0) {
+        mejores[mejores.length - 1] = c;
+        mejores.sort(porDistancia);
+      }
+    }
+    return mejores.length > 0 ? [{ grupo, lugares: mejores }] : [];
+  });
+}
+
+/** Un texto sin tildes, en minúsculas y con un solo espacio, para buscar sin que importe cómo se escribió. */
+export function normalizar(texto: string): string {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9ñ]+/g, " ")
+    .trim();
+}
+
+/**
+ * Busca lugares por su nombre, sin que importen las tildes ni las mayúsculas: entran los que tienen todas las
+ * palabras buscadas. Primero los que empiezan por lo buscado, luego los que tienen una palabra que empieza así y
+ * al final los demás; dentro de cada grupo, por nombre. Con menos de dos letras no busca.
+ */
+export function buscarLugares(texto: string, todos: readonly Equipamiento[], tope = 8): Equipamiento[] {
+  const buscado = normalizar(texto);
+  if (buscado.replace(/ /g, "").length < 2) return [];
+  const palabras = buscado.split(" ");
+  const halla: { lugar: Equipamiento; rango: number }[] = [];
+  for (const lugar of todos) {
+    if (!coordenadaValida(lugar)) continue;
+    const nombre = normalizar(lugar.nombre);
+    if (!palabras.every((p) => nombre.includes(p))) continue;
+    const rango = nombre.startsWith(buscado) ? 0 : nombre.split(" ").some((w) => w.startsWith(palabras[0]!)) ? 1 : 2;
+    halla.push({ lugar, rango });
+  }
+  return halla
+    .sort((a, b) => a.rango - b.rango || a.lugar.nombre.localeCompare(b.lugar.nombre, "es") || a.lugar.id - b.lugar.id)
+    .slice(0, Math.max(0, tope))
+    .map((h) => h.lugar);
+}
+
+// ── La hoja de abajo ──
+
+/** Las tres alturas de la hoja de abajo en el celular, de la más baja a la más alta. */
+export const ALTURAS_DE_LA_HOJA = ["asomada", "media", "completa"] as const;
+export type AlturaDeLaHoja = (typeof ALTURAS_DE_LA_HOJA)[number];
+
+/** Lo que se ve de la hoja asomada: el asa, el buscador y el título de «Cerca de ti». */
+export const HOJA_ASOMADA_PX = 156;
+/** Lo que queda libre arriba con la hoja completa, para la barra del título. */
+export const HOJA_LIBRE_ARRIBA_PX = 64;
+
+/**
+ * Cuántos píxeles mide la hoja en cada altura, para una pantalla de `alto` píxeles y sus zonas seguras (la
+ * muesca del iPhone arriba y la barra de inicio abajo). Siempre crecen: asomada < media < completa.
+ */
+export function alturasDeLaHoja(alto: number, seguraArriba = 0, seguraAbajo = 0): Record<AlturaDeLaHoja, number> {
+  const h = Math.max(240, Math.round(alto));
+  const asomada = Math.min(Math.round(HOJA_ASOMADA_PX + seguraAbajo), Math.round(h * 0.4));
+  const completa = Math.max(asomada + 2, Math.round(h - seguraArriba - HOJA_LIBRE_ARRIBA_PX));
+  const media = Math.min(Math.max(Math.round(h * 0.5), asomada + 1), completa - 1);
+  return { asomada, media, completa };
+}
+
+/**
+ * A qué altura queda la hoja al soltarla: con un movimiento rápido (más de 0,4 px por ms; positivo hacia arriba),
+ * a la siguiente en esa dirección; si no, a la más cercana.
+ */
+export function alturaAlSoltar(px: number, velocidad: number, alturas: Record<AlturaDeLaHoja, number>): AlturaDeLaHoja {
+  if (velocidad > 0.4) return ALTURAS_DE_LA_HOJA.find((a) => alturas[a] > px + 4) ?? "completa";
+  if (velocidad < -0.4) return [...ALTURAS_DE_LA_HOJA].reverse().find((a) => alturas[a] < px - 4) ?? "asomada";
+  let mejor: AlturaDeLaHoja = "asomada";
+  for (const a of ALTURAS_DE_LA_HOJA) if (Math.abs(alturas[a] - px) < Math.abs(alturas[mejor] - px)) mejor = a;
+  return mejor;
+}
+
+/** La altura de al lado: `paso` 1 sube, -1 baja; en los extremos se queda. */
+export function otraAltura(actual: AlturaDeLaHoja, paso: 1 | -1): AlturaDeLaHoja {
+  const i = ALTURAS_DE_LA_HOJA.indexOf(actual) + paso;
+  return ALTURAS_DE_LA_HOJA[Math.min(ALTURAS_DE_LA_HOJA.length - 1, Math.max(0, i))]!;
+}
+
+/** Al tocar el asa: sube una altura; desde la completa, vuelve a la asomada. */
+export function alturaAlTocarElAsa(actual: AlturaDeLaHoja): AlturaDeLaHoja {
+  return actual === "completa" ? "asomada" : otraAltura(actual, 1);
+}
+
+/** El nombre de cada altura, para el asa y el lector de pantalla. */
+export const NOMBRE_DE_ALTURA: Record<AlturaDeLaHoja, string> = { asomada: "abajo", media: "a media altura", completa: "completa" };
+
+// ── Lo en vivo (lo llena otra parte del visor; ver en-vivo.ts) ──
+
+/** «hace un momento», «hace 1 min», «hace 25 min», «hace 2 h»: cuánto hace que se actualizó un dato en vivo. */
+export function textoDeHace(desde: number, ahora: number): string {
+  const min = Math.floor(Math.max(0, ahora - desde) / 60_000);
+  if (min < 1) return "hace un momento";
+  if (min < 60) return `hace ${min} min`;
+  return `hace ${Math.floor(min / 60)} h`;
+}

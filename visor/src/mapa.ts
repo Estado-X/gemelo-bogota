@@ -1,5 +1,5 @@
 import "maplibre-gl/dist/maplibre-gl.css";
-import { Map as MapaGL, addProtocol, setWorkerUrl, type ExpressionSpecification, type FilterSpecification, type GeoJSONSource, type MapGeoJSONFeature, type StyleSpecification } from "maplibre-gl";
+import { Map as MapaGL, Marker, addProtocol, setWorkerUrl, type ExpressionSpecification, type FilterSpecification, type GeoJSONSource, type MapGeoJSONFeature, type StyleSpecification } from "maplibre-gl";
 import urlDelTrabajador from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { PMTiles, Protocol } from "pmtiles";
 import type { Feature as FeatureGeo, GeoJSON as GeoJsonDatos, Geometry, Position } from "geojson";
@@ -27,6 +27,16 @@ addProtocol("pmtiles", protocolo.tile);
 
 /** La vista con que abre: La Candelaria y Santa Fe, inclinada, mirando al oriente, hacia Monserrate. */
 export const VISTA_DEL_CENTRO = { center: [-74.0762, 4.5975] as [number, number], zoom: 15, bearing: 70, pitch: 70 };
+
+/**
+ * En el celular (v1.2) el 3D va moderado para que no se trabe: menos inclinación, sin suavizado de bordes, a lo
+ * sumo dos píxeles por punto de pantalla y menos columnas de árboles a la vez.
+ */
+const INCLINACION_CELULAR = 50;
+const INCLINACION_MAXIMA_CELULAR = 60;
+const TOPE_DE_COLUMNAS_CELULAR = 8_000;
+/** El zoom al ir a donde estás: se alcanzan a ver las construcciones de la cuadra y las de alrededor. */
+const ZOOM_DONDE_ESTAS = 16.2;
 
 /** El ritmo de Paradero (src/theme/motion.ts, MIT; ver CREDITOS.md): 500 ms al aparecer, 200 ms al salir. */
 const APARECE_MS = 500;
@@ -117,6 +127,8 @@ export interface CabeceraDeTeselas {
   minzoom: number;
   maxzoom: number;
   metadatos: Record<string, unknown>;
+  /** [oeste, sur, este, norte] de lo que cubre el archivo, según su cabecera. */
+  caja: [number, number, number, number] | null;
 }
 
 async function leerCabecera(url: string): Promise<{ cabecera: CabeceraDeTeselas | null; problema: string | null }> {
@@ -125,7 +137,8 @@ async function leerCabecera(url: string): Promise<{ cabecera: CabeceraDeTeselas 
     const h = await archivo.getHeader();
     const metadatos = ((await archivo.getMetadata()) ?? {}) as Record<string, unknown>;
     protocolo.add(archivo);
-    return { cabecera: { minzoom: h.minZoom, maxzoom: h.maxZoom, metadatos }, problema: null };
+    const caja: [number, number, number, number] | null = [h.minLon, h.minLat, h.maxLon, h.maxLat].every(Number.isFinite) && h.minLon < h.maxLon && h.minLat < h.maxLat ? [h.minLon, h.minLat, h.maxLon, h.maxLat] : null;
+    return { cabecera: { minzoom: h.minZoom, maxzoom: h.maxZoom, metadatos, caja }, problema: null };
   } catch (error) {
     return { cabecera: null, problema: error instanceof Error ? error.message : String(error) };
   }
@@ -169,9 +182,19 @@ export class Mapa {
   /** Cuántas teselas de lo verde han llegado: si llegan más, las columnas se rearman aunque la vista no cambie. */
   private teselasVerdes = 0;
   private esperaDeColumnas: ReturnType<typeof setTimeout> | undefined;
+  /** En el celular el 3D va moderado (ver `INCLINACION_CELULAR`). */
+  private readonly celular: boolean;
+  /** El punto «Tú estás aquí», si hay ubicación. Solo vive en la página: no se guarda ni se manda. */
+  private tuUbicacion: Marker | null = null;
 
-  private constructor(gl: MapaGL) {
+  private constructor(gl: MapaGL, celular: boolean) {
     this.gl = gl;
+    this.celular = celular;
+  }
+
+  /** La vista del Centro: en el celular, con la inclinación moderada. */
+  private vistaDelCentro() {
+    return this.celular ? { ...VISTA_DEL_CENTRO, pitch: INCLINACION_CELULAR } : VISTA_DEL_CENTRO;
   }
 
   /**
@@ -183,6 +206,7 @@ export class Mapa {
     urls: { teselas: string; verde: string; capas: string },
     relieve: Relieve | null,
     margenIzquierdo: number,
+    celular = false,
   ): Promise<{ mapa: Mapa; cabecera: CabeceraDeTeselas | null; problema: string | null; cabeceraVerde: CabeceraDeTeselas | null; problemaVerde: string | null; cabeceraCapas: CabeceraDeTeselas | null }> {
     const [ciudad, verde, capas] = await Promise.all([leerCabecera(urls.teselas), leerCabecera(urls.verde), leerCabecera(urls.capas)]);
 
@@ -195,16 +219,17 @@ export class Mapa {
     const gl = new MapaGL({
       container: contenedor,
       style: estilo,
-      ...VISTA_DEL_CENTRO,
-      maxPitch: 80,
+      ...(celular ? { ...VISTA_DEL_CENTRO, pitch: INCLINACION_CELULAR } : VISTA_DEL_CENTRO),
+      maxPitch: celular ? INCLINACION_MAXIMA_CELULAR : 80,
+      ...(celular ? { pixelRatio: Math.min(globalThis.devicePixelRatio || 1, 2) } : {}),
       minZoom: 10,
       maxZoom: 19,
       attributionControl: false,
       // Sin pedir nada afuera: ni fuentes de letras ni íconos.
       localIdeographFontFamily: false,
-      canvasContextAttributes: { antialias: true },
+      canvasContextAttributes: { antialias: !celular },
     } as ConstructorParameters<typeof MapaGL>[0]);
-    const mapa = new Mapa(gl);
+    const mapa = new Mapa(gl, celular);
     mapa.margen(margenIzquierdo, false);
     // Sin el archivo de las construcciones no hay estrato ni amenaza por construcción, aunque los metadatos lo digan.
     mapa.disponibles = capasDisponibles(ciudad.cabecera?.metadatos, capas.cabecera?.metadatos, capas.cabecera !== null);
@@ -399,7 +424,7 @@ export class Mapa {
         geometry: { type: "Polygon", coordinates: [[[c[0] - dx, c[1] - dy], [c[0] + dx, c[1] - dy], [c[0] + dx, c[1] + dy], [c[0] - dx, c[1] + dy], [c[0] - dx, c[1] - dy]]] },
         properties: Number.isFinite(a) && a > 0 ? { a } : {},
       });
-      if (columnas.length >= TOPE_DE_COLUMNAS) break;
+      if (columnas.length >= (this.celular ? TOPE_DE_COLUMNAS_CELULAR : TOPE_DE_COLUMNAS)) break;
     }
     (this.gl.getSource(COLUMNAS) as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features: columnas });
   }
@@ -648,7 +673,64 @@ export class Mapa {
   }
 
   volverAlCentro(): void {
-    this.gl.flyTo({ ...VISTA_DEL_CENTRO, duration: conMovimiento() ? 1600 : 0, essential: true, easing: asienta });
+    this.gl.flyTo({ ...this.vistaDelCentro(), duration: conMovimiento() ? 1600 : 0, essential: true, easing: asienta });
+  }
+
+  /**
+   * Pone (o quita, con null) el punto «Tú estás aquí». Es un elemento de la página encima del mapa: la ubicación
+   * no sale del teléfono, no se guarda y no va en el enlace.
+   */
+  ponerTuUbicacion(punto: [number, number] | null): void {
+    if (!punto) {
+      this.tuUbicacion?.remove();
+      this.tuUbicacion = null;
+      return;
+    }
+    if (!this.tuUbicacion) {
+      const nodo = document.createElement("div");
+      nodo.className = "tu-ubicacion";
+      nodo.setAttribute("role", "img");
+      nodo.setAttribute("aria-label", "Tú estás aquí");
+      const circulo = document.createElement("span");
+      circulo.className = "tu-punto";
+      const texto = document.createElement("span");
+      texto.className = "tu-texto";
+      texto.textContent = "Tú estás aquí";
+      nodo.append(circulo, texto);
+      this.tuUbicacion = new Marker({ element: nodo, anchor: "left", offset: [-11, 0], pitchAlignment: "viewport", rotationAlignment: "viewport" });
+      this.tuUbicacion.setLngLat(punto).addTo(this.gl);
+    } else this.tuUbicacion.setLngLat(punto);
+  }
+
+  /**
+   * Va a un punto (donde estás) y lo deja en el espacio que deja libre la hoja de abajo. `deUna`: sin vuelo, para
+   * abrir directo ahí.
+   */
+  irA(punto: [number, number], tapa: DOMRect | null, deUna = false): void {
+    const opciones = { center: punto, offset: tapa ? this.corrimiento(tapa) : ([0, 0] as [number, number]), zoom: Math.max(this.gl.getZoom(), ZOOM_DONDE_ESTAS), pitch: this.celular ? Math.min(this.gl.getPitch(), INCLINACION_CON_HOJA) : this.gl.getPitch() };
+    if (deUna || !conMovimiento()) this.gl.jumpTo(opciones);
+    else this.gl.flyTo({ ...opciones, duration: 1200, curve: 1.3, essential: true, easing: asienta });
+  }
+
+  acercar(): void {
+    this.gl.zoomIn({ duration: conMovimiento() ? 250 : 0 });
+  }
+
+  alejar(): void {
+    this.gl.zoomOut({ duration: conMovimiento() ? 250 : 0 });
+  }
+
+  /** Vuelve a mirar al norte, sin cambiar la inclinación. */
+  alNorte(): void {
+    this.gl.easeTo({ bearing: 0, duration: conMovimiento() ? 400 : 0, easing: asienta });
+  }
+
+  /** El punto del suelo en el centro de lo que se ve por encima de la hoja de abajo (`tapa`). */
+  centroVisible(tapa: DOMRect | null): { lon: number; lat: number } {
+    const lienzo = this.gl.getCanvas().getBoundingClientRect();
+    const abajo = tapa && this.esAngosto(tapa) ? Math.max(lienzo.top + 40, Math.min(lienzo.bottom, tapa.top)) : lienzo.bottom;
+    const p = this.gl.unproject([lienzo.width / 2, (abajo - lienzo.top) / 2]);
+    return { lon: p.lng, lat: p.lat };
   }
 
   /** Vuelve a leer los colores de estilos.css: el tema cambió. */

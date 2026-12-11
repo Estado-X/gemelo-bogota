@@ -18,7 +18,9 @@ import fichaPredios from "../../catalogo/fuentes/catastro-predios.json";
 import fichaRelieve from "../../catalogo/fuentes/ideca-modelo-digital-terreno-2025.json";
 import { ARCHIVO_CAPAS, ARCHIVO_EQUIPAMIENTOS, ARCHIVO_TESELAS, ARCHIVO_VERDE, CAPA_AGUA, CAPA_ARBOLES, CAPA_ESTRUCTURA, CAPA_PARQUES, type ArchivoEquipamientos, type Equipamiento, type IdCategoriaLiviana, type Subtipo } from "../../src/ciudad-liviana";
 import { isotipoEstadoX } from "./marca";
-import { avisar, el, variable } from "./dom";
+import { avisar, conMovimiento, el, variable } from "./dom";
+import { Hoja } from "./hoja";
+import { pedirUbicacion, seguirUbicacion, type ResultadoDeUbicacion } from "./ubicacion";
 import {
   AMENAZAS,
   CAPAS,
@@ -68,6 +70,18 @@ import {
   textoDeUso,
   tipo,
   type GrupoDeManzana,
+  buscarLugares,
+  cajaDeLosLugares,
+  cercaDeTi,
+  distanciaMetros,
+  estadoConPosicion,
+  fraseDeUbicacion,
+  textoDeDistancia,
+  tituloDeCerca,
+  type Caja,
+  type CercaDelGrupo,
+  type EstadoDeUbicacion,
+  type Punto,
 } from "./logica";
 import type { CabeceraDeTeselas, EdificioTocado, Mapa, Relieve } from "./mapa";
 import { dibujarSigno, lienzoDelSigno, marcaPara } from "./signos";
@@ -78,6 +92,11 @@ import { dibujarSigno, lienzoDelSigno, marcaPara } from "./signos";
  * en 3D, en gris, con lo verde siempre a la vista y los lugares como puntos de color. Un clic en una
  * construcción o en un punto abre su ficha: la construcción, lo que funciona ahí y, debajo, los otros lugares
  * de su manzana y de las vecinas. Nada se pide afuera: los datos están junto al visor.
+ *
+ * En el celular (v1.2, pantallas de 720 px o menos) es la misma página: el mapa ocupa toda la pantalla, el panel
+ * se vuelve una hoja abajo (hoja.ts) con un buscador, «Cerca de ti» y todo lo del panel, y la ficha y la lista
+ * salen en esa misma hoja. Al abrir pide la ubicación (ubicacion.ts); si la persona dice que sí y está en Bogotá,
+ * el mapa va ahí. La ubicación no sale del teléfono. Lo en vivo tiene su lugar vacío en en-vivo.ts.
  */
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -91,8 +110,12 @@ const URL_RELIEVE = new URL("relieve/", document.baseURI).href;
 
 /** En la lista alternativa se muestran hasta estos lugares a la vez; el resto, al acercarse. */
 const TOPE_DE_LA_LISTA = 60;
-/** Por debajo de este ancho el panel se pliega arriba y las fichas suben desde abajo (igual que estilos.css). */
+/** Por debajo de este ancho va la versión de celular: la hoja de abajo (igual que estilos.css). */
 const ANGOSTO = matchMedia("(max-width: 720px)");
+/** En «Cerca de ti», cuántos lugares por grupo: el más cercano y, con «Ver más», los siguientes. */
+const CERCA_POR_GRUPO = 6;
+/** Si la persona se mueve menos que esto, «Cerca de ti» no se recalcula. */
+const MOVERSE_M = 25;
 
 let mapa: Mapa | null = null;
 let todos: Equipamiento[] = [];
@@ -105,6 +128,17 @@ let capas: IdCapa[] = capasDelEnlace(location.search);
 let disponibles: Disponibles = NADA_DISPONIBLE;
 let desdeLaLista = false;
 let zoomMinimo = 0;
+
+/** Dónde estás: solo en la memoria de esta página. No se guarda, no va en el enlace y no se manda. */
+let ubicacion: Punto | null = null;
+let estadoUbicacion: EstadoDeUbicacion = "sin-pedir";
+let dejarDeSeguir: () => void = () => {};
+/** La caja de lo que cubre el mapa de la ciudad: dentro de ella, «estás en Bogotá». */
+let cajaCiudad: Caja | null = null;
+/** El punto desde donde se calculó «Cerca de ti» la última vez. */
+let ultimoCerca: Punto | null = null;
+/** Los grupos de «Cerca de ti» con «Ver más» abierto. */
+const gruposAbiertos = new Set<string>();
 
 const coloresDelSigno = (s: Subtipo) => {
   const relleno = variable(categoria(tipo(s).categoria).color);
@@ -263,14 +297,43 @@ function ponerEncendidos(tipos: Subtipo[]): void {
   mapa?.encender(encendidos, todos);
   actualizarEnlace();
   if (!$("lista").hidden) pintarLista();
+  pintarCerca(true);
 }
 
-/** En pantallas angostas el panel se pliega arriba para dejar ver la ciudad. */
-function plegarPanel(plegado: boolean): void {
-  $("panel").classList.toggle("plegado", plegado);
-  $("plegar").setAttribute("aria-expanded", String(!plegado));
+// ───────────────────────────── El celular: la hoja de abajo ─────────────────────────────
+
+const hoja = new Hoja($("panel"), $<HTMLButtonElement>("asa"), (altura) => {
+  // Con la hoja completa el mapa no se ve: «Cerca del centro del mapa» se queda como estaba.
+  if (altura !== "completa") programarCerca();
+});
+
+/**
+ * La ficha, la lista y el pie (fuentes y fechas) viven en la hoja en el celular y en su sitio en el computador:
+ * se mueven los mismos nodos, con sus eventos, al cambiar de pantalla.
+ */
+const sitios = new Map<HTMLElement, { padre: Node; siguiente: Node | null }>();
+for (const nodo of [$("menu"), $("lista"), document.querySelector<HTMLElement>(".pie")!]) sitios.set(nodo, { padre: nodo.parentNode!, siguiente: nodo.nextSibling });
+
+function ubicarParaLaPantalla(): void {
+  const celular = ANGOSTO.matches;
+  document.documentElement.classList.toggle("celular", celular);
+  for (const [nodo, sitio] of sitios) {
+    if (celular) (nodo.classList.contains("pie") ? $("panel-cuerpo") : $("panel")).append(nodo);
+    else sitio.padre.insertBefore(nodo, sitio.siguiente);
+  }
+  hoja.activar(celular);
+  marcarVista();
 }
-$("plegar").addEventListener("click", () => plegarPanel(!$("panel").classList.contains("plegado")));
+
+/** En el celular, mientras la ficha o la lista están abiertas, la hoja las muestra en vez de lo demás. */
+function marcarVista(): void {
+  $("panel").classList.toggle("con-vista", ANGOSTO.matches && (!$("menu").hidden || !$("lista").hidden));
+}
+
+/** Lo que tapa lo que se abre: la hoja en el celular (a la altura a la que va), la ficha en el computador. */
+function tapa(cual: "menu" | "lista" = "menu"): DOMRect {
+  return ANGOSTO.matches ? hoja.tapa() : $(cual).getBoundingClientRect();
+}
 
 /** El ancho que tapa el panel a la izquierda, para que el mapa centre lo que se ve. */
 function margenDelPanel(): number {
@@ -279,9 +342,11 @@ function margenDelPanel(): number {
   return Math.round(r.right - $("mapa").getBoundingClientRect().left);
 }
 ANGOSTO.addEventListener("change", () => {
-  plegarPanel(ANGOSTO.matches);
+  ubicarParaLaPantalla();
   mapa?.margen(margenDelPanel());
+  pintarCerca(true);
 });
+ubicarParaLaPantalla();
 
 // ───────────────────────────── Lo verde ─────────────────────────────
 
@@ -455,11 +520,18 @@ function abrirPanel(cual: "menu" | "lista"): void {
   $(otro).hidden = true;
   $(cual).hidden = false;
   $("ver-lista").setAttribute("aria-expanded", String(cual === "lista"));
-  if (ANGOSTO.matches) plegarPanel(true);
+  marcarVista();
+  // En el celular la ficha y la lista salen en la hoja. La ficha, a media altura: así se ve la cámara ir al lugar
+  // (también si se tocó desde la hoja completa); la lista, por lo menos a media altura.
+  if (ANGOSTO.matches) {
+    if (cual === "menu") hoja.poner("media");
+    else hoja.subirHasta("media");
+  }
 }
 
 function cerrarMenu(): void {
   $("menu").hidden = true;
+  marcarVista();
   mapa?.elegir(null);
   if (desdeLaLista) {
     desdeLaLista = false;
@@ -619,7 +691,7 @@ function abrirEdificio(t: EdificioTocado): void {
   if (t.e !== null) mapa?.elegir({ e: t.e });
   else mapa?.elegir({ e: null, forma: t.forma, a: t.a });
   mostrarFicha({ e: t.e, datos: t, lugares, donde: t.donde });
-  mapa?.mostrarJuntoA(t.donde, $("menu").getBoundingClientRect());
+  mapa?.mostrarJuntoA(t.donde, tapa());
 }
 
 /** Un punto tocado: la misma ficha de su lugar (la de su construcción, si está pegado a una). */
@@ -631,8 +703,8 @@ function abrirLugar(lugar: Equipamiento, volar: boolean): void {
     mapa?.elegir({ e: null, punto: [lugar.lon, lugar.lat] });
     mostrarFicha({ e: null, datos: null, lugares: [lugar], donde: [lugar.lon, lugar.lat] });
   }
-  if (volar) mapa?.volarA(lugar.lon, lugar.lat, $("menu").getBoundingClientRect());
-  else mapa?.mostrarJuntoA([lugar.lon, lugar.lat], $("menu").getBoundingClientRect());
+  if (volar) mapa?.volarA(lugar.lon, lugar.lat, tapa());
+  else mapa?.mostrarJuntoA([lugar.lon, lugar.lat], tapa());
 }
 
 function irALugar(lugar: Equipamiento): void {
@@ -687,6 +759,7 @@ function abrirLista(): void {
 function cerrarLista(): void {
   $("lista").hidden = true;
   $("ver-lista").setAttribute("aria-expanded", "false");
+  marcarVista();
 }
 
 $("ver-lista").addEventListener("click", () => ($("lista").hidden ? abrirLista() : cerrarLista()));
@@ -701,18 +774,202 @@ document.querySelector<HTMLAnchorElement>('a[href="#lista"]')?.addEventListener(
   abrirLista();
 });
 document.querySelector<HTMLAnchorElement>('a[href="#bloques"]')?.addEventListener("click", () => {
-  if (ANGOSTO.matches) plegarPanel(false);
+  if (!ANGOSTO.matches) return;
+  if (!$("menu").hidden) cerrarMenu();
+  if (!$("lista").hidden) cerrarLista();
+  hoja.poner("completa");
 });
 document.addEventListener("keydown", (ev) => {
   if (ev.key !== "Escape") return;
   if (!$("menu").hidden) cerrarMenu();
   else if (!$("lista").hidden) $("cerrar-lista").click();
-  else if (ANGOSTO.matches && !$("panel").classList.contains("plegado")) {
-    plegarPanel(true);
-    $("plegar").focus();
+  else if (ANGOSTO.matches && hoja.altura !== "asomada" && document.activeElement !== $("buscar")) {
+    hoja.poner("asomada", { anunciar: true });
+    $("asa").focus();
   }
 });
 $("al-centro").addEventListener("click", () => mapa?.volverAlCentro());
+
+// ───────────────────────────── El celular: dónde estás y «Cerca de ti» ─────────────────────────────
+
+/** Una línea con la dirección de un lugar y cómo se revisó. */
+function direccionCorta(lugar: Equipamiento): HTMLElement {
+  const d = textoDeDireccion(lugar);
+  return el("span", { clase: "cerca-direccion" }, d.direccion ? el("span", {}, d.direccion, " ") : null, el("span", { clase: `revision ${d.estado}` }, d.nota));
+}
+
+/** El botón de un lugar en «Cerca de ti» y en el buscador: signo, nombre, dirección y distancia. */
+function botonDeLugar(lugar: Equipamiento, distancia: number | null): HTMLElement {
+  const boton = el(
+    "button",
+    { type: "button", clase: "lugar cerca-lugar" },
+    lienzoDelSigno(lugar.subtipo, 16, coloresDelSigno(lugar.subtipo)),
+    el("span", { clase: "cerca-texto" }, el("span", { clase: "lugar-nombre" }, lugar.nombre || tipo(lugar.subtipo).uno), direccionCorta(lugar)),
+    distancia !== null ? el("span", { clase: "lugar-distancia" }, el("span", { clase: "solo-lector" }, "a "), textoDeDistancia(distancia)) : el("span", { clase: "lugar-distancia" }, tipo(lugar.subtipo).uno),
+  );
+  boton.addEventListener("click", () => {
+    desdeLaLista = false;
+    irALugar(lugar);
+  });
+  return boton;
+}
+
+function grupoDeCerca(g: CercaDelGrupo): HTMLElement {
+  const [primero, ...resto] = g.lugares;
+  const idMas = `cerca-mas-${g.grupo.id}`;
+  const abierto = gruposAbiertos.has(g.grupo.id);
+  const partes: (HTMLElement | null)[] = [el("h3", { id: `cerca-${g.grupo.id}-titulo` }, g.grupo.nombre), el("ul", { clase: "lugares" }, el("li", {}, botonDeLugar(primero!.lugar, primero!.distancia)))];
+  if (resto.length > 0) {
+    const mas = el("ul", { clase: "lugares", id: idMas, hidden: !abierto }, ...resto.map((l) => el("li", {}, botonDeLugar(l.lugar, l.distancia))));
+    const boton = el("button", { type: "button", clase: "ver-mas", "aria-expanded": String(abierto), "aria-controls": idMas }, abierto ? "Ver menos" : `Ver más (${resto.length})`);
+    boton.addEventListener("click", () => {
+      const abrir = !gruposAbiertos.has(g.grupo.id);
+      if (abrir) gruposAbiertos.add(g.grupo.id);
+      else gruposAbiertos.delete(g.grupo.id);
+      mas.hidden = !abrir;
+      boton.setAttribute("aria-expanded", String(abrir));
+      boton.textContent = abrir ? "Ver menos" : `Ver más (${resto.length})`;
+    });
+    partes.push(mas, boton);
+  }
+  return el("section", { clase: "cerca-grupo", style: `--color: var(${categoria(g.grupo.categoria).color})`, "aria-labelledby": `cerca-${g.grupo.id}-titulo` }, ...partes);
+}
+
+/**
+ * Pinta «Cerca de ti»: lo más cercano de cada grupo encendido, desde donde estás o, sin ubicación, desde el centro
+ * de lo que se ve del mapa. `forzar`: aunque el punto casi no haya cambiado.
+ */
+function pintarCerca(forzar = false): void {
+  if (!ANGOSTO.matches) return;
+  $("cerca-titulo").textContent = tituloDeCerca(estadoUbicacion);
+  const porque = fraseDeUbicacion(estadoUbicacion);
+  $("cerca-porque").textContent = porque ?? "";
+  $("cerca-porque").hidden = porque === null;
+  const cuerpo = $("cerca-cuerpo");
+  if (!mapa || todos.length === 0) {
+    cuerpo.replaceChildren(el("p", { clase: "nota" }, todos.length === 0 && mapa ? "No hay lugares cargados." : "Abriendo los lugares…"));
+    return;
+  }
+  const desde = estadoUbicacion === "aqui" && ubicacion ? ubicacion : mapa.centroVisible(hoja.tapa());
+  if (!forzar && ultimoCerca && distanciaMetros(ultimoCerca, desde) < MOVERSE_M) return;
+  ultimoCerca = desde;
+  if (encendidos.length === 0) {
+    cuerpo.replaceChildren(el("p", { clase: "nota" }, "Todo está apagado. Enciende un bloque más abajo para ver lo que hay cerca."));
+    return;
+  }
+  const grupos = cercaDeTi(desde, todos, encendidos, CERCA_POR_GRUPO);
+  cuerpo.replaceChildren(...(grupos.length > 0 ? grupos.map(grupoDeCerca) : [el("p", { clase: "nota" }, "No hay lugares de lo encendido en el archivo.")]));
+}
+
+let esperaDeCerca: ReturnType<typeof setTimeout> | undefined;
+/** Sin ubicación, «Cerca del centro del mapa» sigue al mapa, con una pausa corta. */
+function programarCerca(): void {
+  if (!ANGOSTO.matches || estadoUbicacion === "aqui") return;
+  clearTimeout(esperaDeCerca);
+  esperaDeCerca = setTimeout(() => pintarCerca(), 300);
+}
+
+/** Por qué no se usa la ubicación: en «Cerca de…», al lector de pantalla y, unos segundos, arriba del mapa. */
+function sinUbicacion(estado: EstadoDeUbicacion): void {
+  estadoUbicacion = estado;
+  ubicacion = null;
+  mapa?.ponerTuUbicacion(null);
+  pintarCerca(true);
+  const corta = fraseDeUbicacion(estado, true);
+  if (!corta) return;
+  avisar(corta);
+  avisoBreve(corta);
+}
+
+/** Recibe la ubicación (o por qué no la hay) y mueve el mapa si la persona está en Bogotá. */
+function recibirUbicacion(r: ResultadoDeUbicacion, alAbrir: boolean): void {
+  if ("problema" in r) return sinUbicacion(r.problema);
+  const estado = estadoConPosicion(r.punto, cajaCiudad);
+  if (estado !== "aqui") return sinUbicacion(estado);
+  estadoUbicacion = estado;
+  ubicacion = r.punto;
+  mapa?.ponerTuUbicacion([r.punto.lon, r.punto.lat]);
+  // Si la ficha ya está abierta, no se le mueve el mapa a la persona: solo aparece su punto.
+  if (!alAbrir || $("menu").hidden) mapa?.irA([r.punto.lon, r.punto.lat], hoja.tapa(), alAbrir && !conMovimiento());
+  pintarCerca(true);
+  avisar(alAbrir ? "El mapa abrió donde estás." : "Mostrando dónde estás.");
+  dejarDeSeguir();
+  dejarDeSeguir = seguirUbicacion(
+    (p) => {
+      if (estadoConPosicion(p, cajaCiudad) !== "aqui") return;
+      ubicacion = p;
+      mapa?.ponerTuUbicacion([p.lon, p.lat]);
+      pintarCerca();
+    },
+    () => recibirUbicacion({ problema: "negada" }, false),
+  );
+}
+
+async function irAMiUbicacion(): Promise<void> {
+  if (estadoUbicacion === "aqui" && ubicacion) {
+    mapa?.irA([ubicacion.lon, ubicacion.lat], hoja.tapa());
+    pintarCerca(true);
+    avisar("Mostrando dónde estás.");
+    return;
+  }
+  estadoUbicacion = "pidiendo";
+  pintarCerca(true);
+  recibirUbicacion(await pedirUbicacion(), false);
+}
+
+$("mi-ubicacion").addEventListener("click", () => void irAMiUbicacion());
+$("acercar").addEventListener("click", () => mapa?.acercar());
+$("alejar").addEventListener("click", () => mapa?.alejar());
+$("norte").addEventListener("click", () => mapa?.alNorte());
+$("en-vivo").addEventListener("click", () => {
+  const seccion = $("hoja-en-vivo");
+  if (seccion.hidden) return;
+  if (!$("menu").hidden) cerrarMenu();
+  if (!$("lista").hidden) cerrarLista();
+  if (ANGOSTO.matches) hoja.subirHasta("media");
+  // Se desplaza solo el cuerpo del panel (no la hoja entera), hasta la sección, debajo del buscador.
+  const cuerpo = $("panel-cuerpo");
+  const buscador = document.querySelector<HTMLElement>(".buscador");
+  const arriba = seccion.offsetTop - cuerpo.offsetTop - (buscador && ANGOSTO.matches ? buscador.offsetHeight : 0);
+  cuerpo.scrollTo({ top: Math.max(0, arriba), behavior: conMovimiento() ? "smooth" : "auto" });
+  $("hoja-en-vivo-titulo").focus({ preventScroll: true });
+});
+
+// ───────────────────────────── El celular: el buscador ─────────────────────────────
+
+const buscar = $<HTMLInputElement>("buscar");
+let esperaDeBusqueda: ReturnType<typeof setTimeout> | undefined;
+
+function pintarBusqueda(): void {
+  const lista = $("buscar-resultados");
+  const texto = buscar.value;
+  const halla = buscarLugares(texto, todos, 8);
+  const vacia = texto.trim().length < 2;
+  lista.hidden = vacia;
+  const cuenta = vacia ? "" : halla.length === 0 ? "No hay lugares con ese nombre." : halla.length === 1 ? "1 lugar encontrado." : `${halla.length} lugares encontrados${halla.length === 8 ? ", los primeros" : ""}.`;
+  $("buscar-cuenta").textContent = cuenta;
+  const desde = estadoUbicacion === "aqui" ? ubicacion : null;
+  lista.replaceChildren(...(halla.length === 0 && !vacia ? [el("li", { clase: "nota" }, "No hay lugares con ese nombre en el archivo.")] : halla.map((l) => el("li", {}, botonDeLugar(l, desde ? distanciaMetros(desde, l) : null)))));
+}
+buscar.addEventListener("input", () => {
+  clearTimeout(esperaDeBusqueda);
+  esperaDeBusqueda = setTimeout(pintarBusqueda, 120);
+});
+buscar.addEventListener("focus", () => {
+  if (ANGOSTO.matches) hoja.poner("completa");
+});
+buscar.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && buscar.value) {
+    ev.stopPropagation();
+    buscar.value = "";
+    pintarBusqueda();
+  }
+});
+// Con el teclado, al entrar a la hoja abajo, se sube para que se vea lo que tiene el foco.
+$("panel").addEventListener("focusin", (ev) => {
+  if (!ANGOSTO.matches || hoja.altura !== "asomada" || ev.target === $("asa") || ev.target === buscar) return;
+  hoja.poner("media");
+});
 
 // ───────────────────────────── Pie: fuentes y fechas ─────────────────────────────
 
@@ -791,6 +1048,19 @@ function estado(texto: string | null): void {
   nodo.hidden = !texto;
 }
 
+/** Lo que dice el aviso de arriba del mapa cuando no hay nada breve que decir (se arma al abrir el mapa). */
+let estadoDeFondo: () => void = () => {};
+let esperaDelAviso: ReturnType<typeof setTimeout> | undefined;
+/** Un aviso que se ve unos segundos arriba del mapa y luego vuelve a lo de siempre. */
+function avisoBreve(texto: string): void {
+  clearTimeout(esperaDelAviso);
+  estado(texto);
+  esperaDelAviso = setTimeout(() => {
+    esperaDelAviso = undefined;
+    estadoDeFondo();
+  }, 7000);
+}
+
 async function leerJson<T>(url: string): Promise<T | null> {
   try {
     const r = await fetch(url);
@@ -804,7 +1074,9 @@ async function leerJson<T>(url: string): Promise<T | null> {
 async function arrancar(): Promise<void> {
   armarPanel();
   pintarPanel();
-  plegarPanel(ANGOSTO.matches);
+  // En el celular, al abrir, se pide la ubicación con el permiso del navegador, mientras abre el mapa.
+  const pedido = ANGOSTO.matches ? pedirUbicacion() : null;
+  if (pedido) estadoUbicacion = "pidiendo";
 
   const [crudo, indiceRelieve, modulo] = await Promise.all([
     leerJson<unknown>(URL_EQUIPAMIENTOS),
@@ -829,7 +1101,7 @@ async function arrancar(): Promise<void> {
   }
 
   const relieve: Relieve | null = indiceRelieve ? { ruta: `${URL_RELIEVE}${indiceRelieve.ruta}`, minzoom: indiceRelieve.minzoom, maxzoom: indiceRelieve.maxzoom, caja: indiceRelieve.caja, codificacion: indiceRelieve.codificacion } : null;
-  const abierto = await modulo.Mapa.abrir($("mapa"), { teselas: URL_TESELAS, verde: URL_VERDE, capas: URL_CAPAS }, relieve, margenDelPanel());
+  const abierto = await modulo.Mapa.abrir($("mapa"), { teselas: URL_TESELAS, verde: URL_VERDE, capas: URL_CAPAS }, relieve, margenDelPanel(), ANGOSTO.matches);
   mapa = abierto.mapa;
   const { cabecera, cabeceraVerde, cabeceraCapas } = abierto;
   disponibles = mapa.disponibles;
@@ -839,6 +1111,8 @@ async function arrancar(): Promise<void> {
   if (abierto.problema || !cabecera) avisos.unshift("No está el archivo de las construcciones de la ciudad: el mapa abre sin edificios.");
   if (!cabeceraVerde) avisos.push("No está el archivo de lo verde: el mapa abre sin árboles ni parques.");
   zoomMinimo = cabecera?.minzoom ?? 0;
+  // «Estás en Bogotá» es estar dentro de lo que cubren las construcciones de la ciudad (o, sin ellas, sus lugares).
+  cajaCiudad = cabecera?.caja ?? cajaDeLosLugares(todos);
   pintarVerde(cabeceraVerde, modulo.ALTURA_ARBOL_SIN_DATO);
 
   const ejemplo = archivo?.ejemplo ?? (cabecera?.metadatos["ejemplo"] || cabeceraVerde?.metadatos["ejemplo"] ? "Datos de ejemplo." : null);
@@ -856,9 +1130,9 @@ async function arrancar(): Promise<void> {
 
   const lienzo = mapa.gl.getCanvas();
   lienzo.setAttribute("aria-label", "Mapa 3D de Bogotá. Flechas para moverte, más y menos para acercarte, Mayúscula con flechas para girar, Enter para ver la ficha de lo que está en el centro. La lista de lugares es la alternativa al mapa.");
-  const tocar = (p: { x: number; y: number }): boolean => {
+  const tocar = (p: { x: number; y: number }, margen?: number): boolean => {
     if (!mapa) return false;
-    const id = mapa.lugarEn(p);
+    const id = mapa.lugarEn(p, margen);
     const lugar = id !== null ? porId.get(id) : undefined;
     if (lugar) {
       desdeLaLista = false;
@@ -880,18 +1154,56 @@ async function arrancar(): Promise<void> {
     const centro = { x: izq + (r.width - izq - der) / 2, y: arr + (r.height - arr - aba) / 2 };
     if (!tocar(centro)) avisar("No hay una construcción ni un lugar en el centro del mapa.");
   });
-  mapa.gl.on("click", (ev) => tocar(ev.point));
+  // El toque en pantalla táctil (v1.2): el navegador no siempre manda el «click» después de un toque sobre el mapa,
+  // así que el toque se reconoce aquí con los eventos de puntero: un dedo, que no se movió y que no se quedó
+  // apretado. Con dedo, el margen para atinarle a un punto es más grande. El «click» que llegue justo después no
+  // vuelve a abrir la ficha.
+  const contenedor = mapa.gl.getCanvasContainer();
+  let toque: { x: number; y: number; t: number; id: number } | null = null;
+  let ultimoToque = -Infinity;
+  contenedor.addEventListener("pointerdown", (ev) => {
+    if (ev.pointerType === "mouse") return;
+    toque = ev.isPrimary && toque === null ? { x: ev.clientX, y: ev.clientY, t: performance.now(), id: ev.pointerId } : null;
+  }, { passive: true });
+  contenedor.addEventListener("pointermove", (ev) => {
+    if (toque && ev.pointerId === toque.id && Math.hypot(ev.clientX - toque.x, ev.clientY - toque.y) > 10) toque = null;
+  }, { passive: true });
+  contenedor.addEventListener("pointerup", (ev) => {
+    const t = toque;
+    toque = null;
+    if (!t || ev.pointerId !== t.id || performance.now() - t.t > 600 || Math.hypot(ev.clientX - t.x, ev.clientY - t.y) > 10) return;
+    const r = lienzo.getBoundingClientRect();
+    ultimoToque = performance.now();
+    tocar({ x: ev.clientX - r.left, y: ev.clientY - r.top }, 16);
+  }, { passive: true });
+  contenedor.addEventListener("pointercancel", () => (toque = null), { passive: true });
+  mapa.gl.on("click", (ev) => {
+    if (performance.now() - ultimoToque < 700) return;
+    tocar(ev.point);
+  });
+  // La aguja del botón «Mirar al norte» gira con el mapa.
+  const aguja = $("aguja");
+  const girarAguja = () => (aguja.style.transform = `rotate(${-(mapa?.gl.getBearing() ?? 0)}deg)`);
+  mapa.gl.on("rotate", girarAguja);
+  girarAguja();
   mapa.gl.on("mousemove", (ev) => {
     lienzo.style.cursor = mapa && (mapa.lugarEn(ev.point) !== null || mapa.edificioEn(ev.point)) ? "pointer" : "";
   });
-  const alMover = () => {
-    if (!mapa) return;
+  estadoDeFondo = () => {
+    if (!mapa || esperaDelAviso !== undefined) return;
     if (avisos.length > 0) estado(avisos.join(" "));
     else estado(cabecera && mapa.gl.getZoom() < zoomMinimo ? "Acércate para ver las construcciones." : null);
+  };
+  const alMover = () => {
+    if (!mapa) return;
+    estadoDeFondo();
     if (!$("lista").hidden) pintarLista();
+    programarCerca();
   };
   mapa.gl.on("moveend", alMover);
   alMover();
+  pintarCerca(true);
+  if (pedido) recibirUbicacion(await pedido, true);
 }
 
 arrancar().catch((error) => {

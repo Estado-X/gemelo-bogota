@@ -54,6 +54,23 @@ import {
   textoDePisos,
   textoDeUso,
   tieneCategoria,
+  ALTURAS_DE_LA_HOJA,
+  GRUPOS_DE_CERCA,
+  alturaAlSoltar,
+  alturaAlTocarElAsa,
+  alturasDeLaHoja,
+  buscarLugares,
+  cajaDeLosLugares,
+  cercaDeTi,
+  coordenadaValida,
+  dentroDeLaCaja,
+  estadoConPosicion,
+  fraseDeUbicacion,
+  normalizar,
+  otraAltura,
+  textoDeDistancia,
+  textoDeHace,
+  tituloDeCerca,
 } from "../visor/src/logica";
 import { marcaPara } from "../visor/src/signos";
 
@@ -540,4 +557,169 @@ test("si un archivo declara una capa se sabe por vector_layers; si no las declar
   assert.equal(declaraCapa({ vector_layers: [{ id: "parques" }] }, "agua"), false);
   assert.equal(declaraCapa({}, "agua"), null);
   assert.equal(declaraCapa(null, "agua"), null);
+});
+
+// ───────────────────────────── El celular (v1.2) ─────────────────────────────
+
+test("las coordenadas vacías (0, 0) no sirven para medir; la caja de los lugares las deja fuera", () => {
+  assert.equal(coordenadaValida({ lon: -74.07, lat: 4.6 }), true);
+  assert.equal(coordenadaValida({ lon: 0, lat: 0 }), false);
+  assert.equal(coordenadaValida({ lon: Number.NaN, lat: 4.6 }), false);
+  const caja = cajaDeLosLugares([lugar(1, { lon: -74.2, lat: 4.5 }), lugar(2, { lon: 0, lat: 0 }), lugar(3, { lon: -74.0, lat: 4.8 })]);
+  assert.deepEqual(caja, [-74.2, 4.5, -74.0, 4.8]);
+  assert.equal(cajaDeLosLugares([lugar(1, { lon: 0, lat: 0 })]), null);
+});
+
+test("dentro o fuera de Bogotá: dentro de la caja de la ciudad es «aqui»; fuera, o sin caja, «fuera»", () => {
+  // La caja de las construcciones de bogota.pmtiles (su cabecera), redondeada.
+  const caja = [-74.3934, 3.8214, -73.9939, 4.8323] as const;
+  const chapinero = { lon: -74.0503, lat: 4.6765 }; // cerca de la calle 92 con carrera 15
+  const medellin = { lon: -75.5812, lat: 6.2442 };
+  assert.equal(dentroDeLaCaja(chapinero, caja), true);
+  assert.equal(dentroDeLaCaja(medellin, caja), false);
+  assert.equal(dentroDeLaCaja({ lon: 0, lat: 0 }, [-1, -1, 1, 1]), false);
+  assert.equal(estadoConPosicion(chapinero, caja), "aqui");
+  assert.equal(estadoConPosicion(medellin, caja), "fuera");
+  assert.equal(estadoConPosicion(chapinero, null), "fuera");
+});
+
+test("la sección de cercanía dice si es cerca de ti o del centro del mapa, y por qué", () => {
+  assert.equal(tituloDeCerca("aqui"), "Cerca de ti");
+  for (const e of ["fuera", "negada", "sin-senal", "no-se-puede", "sin-pedir", "pidiendo"] as const) assert.equal(tituloDeCerca(e), "Cerca del centro del mapa");
+  assert.equal(fraseDeUbicacion("aqui"), null);
+  assert.equal(fraseDeUbicacion("sin-pedir"), null);
+  assert.match(fraseDeUbicacion("fuera")!, /fuera de Bogotá.*Centro/);
+  assert.match(fraseDeUbicacion("negada")!, /Centro.*permiso a esta página/);
+  assert.equal(fraseDeUbicacion("negada", true), "Sin permiso para ver tu ubicación: el mapa abre en el Centro.");
+  assert.match(fraseDeUbicacion("sin-senal")!, /Centro/);
+});
+
+test("las distancias en metros o kilómetros, como se escriben en Colombia", () => {
+  assert.equal(textoDeDistancia(0), "0 m");
+  assert.equal(textoDeDistancia(43), "40 m");
+  assert.equal(textoDeDistancia(346), "350 m");
+  assert.equal(textoDeDistancia(994), "990 m");
+  assert.equal(textoDeDistancia(996), "1,0 km");
+  assert.equal(textoDeDistancia(1240), "1,2 km");
+  assert.equal(textoDeDistancia(9940), "9,9 km");
+  assert.equal(textoDeDistancia(12_400), "12 km");
+  assert.equal(textoDeDistancia(-5), "0 m");
+});
+
+test("cerca de ti: el más cercano de cada grupo encendido, con TransMilenio y el metro juntos", () => {
+  assert.deepEqual(
+    GRUPOS_DE_CERCA.map((g) => g.id),
+    ["colegio", "ips", "cai", "policia", "bomberos", "transporte", "cultural"],
+  );
+  const aqui = { lon: -74.07, lat: 4.6 };
+  const todos = [
+    lugar(1, { lat: AL_NORTE(500), nombre: "IPS lejos" }),
+    lugar(2, { lat: AL_NORTE(120), nombre: "IPS cerca" }),
+    lugar(3, { lat: AL_NORTE(300), categoria: "educacion", subtipo: "colegio" }),
+    lugar(4, { lat: AL_NORTE(900), categoria: "movilidad", subtipo: "transmilenio" }),
+    lugar(5, { lat: AL_NORTE(700), categoria: "movilidad", subtipo: "metro" }),
+    lugar(6, { lon: 0, lat: 0, categoria: "seguridad", subtipo: "cai" }), // sin coordenada: no cuenta
+    lugar(7, { lat: AL_NORTE(50), categoria: "cultura", subtipo: "cultural" }),
+  ];
+  const todo = cercaDeTi(aqui, todos, ["colegio", "ips", "cai", "transmilenio", "metro", "cultural"]);
+  assert.deepEqual(
+    todo.map((g) => [g.grupo.id, g.lugares.map((l) => l.lugar.id)]),
+    [
+      ["colegio", [3]],
+      ["ips", [2, 1]],
+      ["transporte", [5, 4]],
+      ["cultural", [7]],
+    ],
+  );
+  assert.ok(Math.abs(todo[1]!.lugares[0]!.distancia - 120) < 1);
+  // Solo lo encendido: sin IPS ni metro.
+  const parte = cercaDeTi(aqui, todos, ["colegio", "transmilenio"]);
+  assert.deepEqual(
+    parte.map((g) => [g.grupo.id, g.lugares.map((l) => l.lugar.id)]),
+    [
+      ["colegio", [3]],
+      ["transporte", [4]],
+    ],
+  );
+  // Hasta `cuantos` por grupo, los más cercanos.
+  assert.deepEqual(cercaDeTi(aqui, todos, ["ips"], 1)[0]!.lugares.map((l) => l.lugar.id), [2]);
+  assert.deepEqual(cercaDeTi(aqui, todos, []), []);
+  assert.deepEqual(cercaDeTi({ lon: 0, lat: 0 }, todos, ["ips"]), []);
+});
+
+test("cerca de ti recalcula al moverse: otro punto, otro más cercano", () => {
+  const todos = [lugar(1, { lat: AL_NORTE(0) }), lugar(2, { lat: AL_NORTE(2000) })];
+  assert.equal(cercaDeTi({ lon: -74.07, lat: AL_NORTE(100) }, todos, ["ips"])[0]!.lugares[0]!.lugar.id, 1);
+  assert.equal(cercaDeTi({ lon: -74.07, lat: AL_NORTE(1900) }, todos, ["ips"])[0]!.lugares[0]!.lugar.id, 2);
+});
+
+test("el buscador no distingue tildes ni mayúsculas y pone primero lo que empieza igual", () => {
+  assert.equal(normalizar("  Colegio  José   María Córdoba "), "colegio jose maria cordoba");
+  const todos = [
+    lugar(1, { nombre: "Colegio Distrital Simón Bolívar" }),
+    lugar(2, { nombre: "Biblioteca Bolívar" }),
+    lugar(3, { nombre: "CAI Bolivariano" }),
+    lugar(4, { nombre: "Bolívar Centro de Salud" }),
+    lugar(5, { nombre: "Bolívar sin coordenada", lon: 0, lat: 0 }),
+  ];
+  assert.deepEqual(
+    buscarLugares("bolivar", todos).map((l) => l.id),
+    [4, 2, 3, 1],
+  );
+  assert.deepEqual(
+    buscarLugares("simon BOLÍVAR", todos).map((l) => l.id),
+    [1],
+  );
+  assert.deepEqual(buscarLugares("b", todos), []);
+  assert.deepEqual(buscarLugares("bolivar", todos, 2).length, 2);
+  assert.deepEqual(buscarLugares("no existe", todos), []);
+});
+
+test("la hoja tiene tres alturas que siempre crecen, con las zonas seguras del iPhone", () => {
+  const a = alturasDeLaHoja(844);
+  assert.deepEqual(ALTURAS_DE_LA_HOJA, ["asomada", "media", "completa"]);
+  assert.equal(a.asomada, 156);
+  assert.equal(a.media, 422);
+  assert.equal(a.completa, 844 - 64);
+  const iphone = alturasDeLaHoja(844, 47, 34);
+  assert.equal(iphone.asomada, 156 + 34);
+  assert.equal(iphone.completa, 844 - 47 - 64);
+  // En una pantalla muy baja (un celular de lado) siguen creciendo.
+  for (const alto of [240, 300, 390, 500]) {
+    const b = alturasDeLaHoja(alto, 20, 20);
+    assert.ok(b.asomada < b.media && b.media < b.completa, `alto ${alto}: ${JSON.stringify(b)}`);
+  }
+});
+
+test("al soltar la hoja: a la más cercana o, con un movimiento rápido, a la siguiente", () => {
+  const a = alturasDeLaHoja(844); // 156, 422, 780
+  assert.equal(alturaAlSoltar(200, 0, a), "asomada");
+  assert.equal(alturaAlSoltar(380, 0, a), "media");
+  assert.equal(alturaAlSoltar(700, 0, a), "completa");
+  assert.equal(alturaAlSoltar(200, 1.2, a), "media"); // rápido hacia arriba
+  assert.equal(alturaAlSoltar(430, 1.2, a), "completa");
+  assert.equal(alturaAlSoltar(800, 1.2, a), "completa");
+  assert.equal(alturaAlSoltar(700, -1.2, a), "media"); // rápido hacia abajo
+  assert.equal(alturaAlSoltar(400, -1.2, a), "asomada");
+  assert.equal(alturaAlSoltar(100, -1.2, a), "asomada");
+});
+
+test("la hoja con el teclado y el asa: sube, baja y da la vuelta", () => {
+  assert.equal(otraAltura("asomada", 1), "media");
+  assert.equal(otraAltura("media", 1), "completa");
+  assert.equal(otraAltura("completa", 1), "completa");
+  assert.equal(otraAltura("completa", -1), "media");
+  assert.equal(otraAltura("asomada", -1), "asomada");
+  assert.equal(alturaAlTocarElAsa("asomada"), "media");
+  assert.equal(alturaAlTocarElAsa("media"), "completa");
+  assert.equal(alturaAlTocarElAsa("completa"), "asomada");
+});
+
+test("cuánto hace que se actualizó un dato en vivo", () => {
+  const ahora = Date.UTC(2026, 11, 10, 12, 0, 0);
+  assert.equal(textoDeHace(ahora - 20_000, ahora), "hace un momento");
+  assert.equal(textoDeHace(ahora - 60_000, ahora), "hace 1 min");
+  assert.equal(textoDeHace(ahora - 25 * 60_000, ahora), "hace 25 min");
+  assert.equal(textoDeHace(ahora - 125 * 60_000, ahora), "hace 2 h");
+  assert.equal(textoDeHace(ahora + 60_000, ahora), "hace un momento");
 });

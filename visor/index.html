@@ -26,16 +26,43 @@
       <section class="lienzo" aria-label="Mapa 3D de Bogotá">
         <div id="mapa" class="mapa"></div>
         <p class="estado" id="estado" role="status">Abriendo la ciudad…</p>
+        <!-- Lo en vivo (v1.2): vacío y oculto. Lo llena en-vivo.ts (mostrarEnVivo). -->
+        <button type="button" class="en-vivo" id="en-vivo" aria-controls="hoja-en-vivo" hidden><span class="en-vivo-punto" aria-hidden="true"></span><span class="en-vivo-nombre">En vivo</span><span class="en-vivo-texto" id="en-vivo-texto"></span></button>
+        <!-- Los controles del mapa en el celular (v1.2). -->
+        <div class="flotantes solo-celular" role="group" aria-label="Controles del mapa">
+          <button type="button" class="flotante" id="acercar" aria-label="Acercar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" /></svg></button>
+          <button type="button" class="flotante" id="alejar" aria-label="Alejar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" /></svg></button>
+          <button type="button" class="flotante" id="norte" aria-label="Mirar al norte"><svg class="aguja" id="aguja" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="aguja-norte" d="M12 3l4 9h-8z" /><path class="aguja-sur" d="M12 21l-4-9h8z" /></svg></button>
+        </div>
+        <button type="button" class="flotante mi-ubicacion solo-celular" id="mi-ubicacion" aria-label="Ir a mi ubicación"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" /><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.6" fill="none" /><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></button>
       </section>
 
       <aside class="panel" id="panel" aria-labelledby="panel-titulo">
+        <!-- En el celular (v1.2) el panel es la hoja de abajo y esta es su asa. -->
+        <button type="button" class="asa" id="asa" aria-controls="panel" aria-expanded="false" aria-label="Hoja de lugares abajo" hidden><span class="asa-raya" aria-hidden="true"></span></button>
         <div class="panel-cabeza">
           <p class="etiqueta" id="panel-etiqueta">Toda Bogotá</p>
           <h1 class="panel-titulo" id="panel-titulo">Lugares de la ciudad</h1>
           <p class="nota">Cada punto es un lugar, con el signo de su tipo. Toca un punto o una construcción para ver su ficha.</p>
-          <button type="button" class="plegar" id="plegar" aria-controls="panel-cuerpo" aria-expanded="true">Lugares</button>
         </div>
         <div class="panel-cuerpo" id="panel-cuerpo">
+          <div class="buscador solo-celular" role="search">
+            <label class="solo-lector" for="buscar">Buscar un lugar por su nombre</label>
+            <input type="search" id="buscar" placeholder="Buscar un lugar por su nombre" autocomplete="off" enterkeyhint="search" spellcheck="false" aria-controls="buscar-resultados" aria-describedby="buscar-cuenta" />
+            <p class="solo-lector" id="buscar-cuenta" aria-live="polite"></p>
+            <ul class="lugares resultados" id="buscar-resultados" aria-label="Lugares encontrados" hidden></ul>
+          </div>
+          <!-- Lo en vivo (v1.2): vacío y oculto. Lo llena en-vivo.ts (mostrarEnVivo). -->
+          <section class="seccion-en-vivo" id="hoja-en-vivo" aria-labelledby="hoja-en-vivo-titulo" hidden>
+            <h2 id="hoja-en-vivo-titulo" tabindex="-1">En vivo</h2>
+            <div id="hoja-en-vivo-cuerpo"></div>
+          </section>
+          <section class="cerca solo-celular" id="cerca" aria-labelledby="cerca-titulo">
+            <h2 id="cerca-titulo">Cerca de ti</h2>
+            <p class="nota cerca-porque" id="cerca-porque" hidden></p>
+            <div id="cerca-cuerpo"><p class="nota">Abriendo los lugares…</p></div>
+            <p class="nota privacidad">Tu ubicación no sale de este teléfono: no se guarda, no va en el enlace y no se manda a ningún lado.</p>
+          </section>
           <div class="botones" role="group" aria-label="Más opciones">
             <button type="button" class="boton" id="ver-lista" aria-controls="lista" aria-expanded="false">Lista</button>
             <button type="button" class="boton" id="al-centro">Volver al Centro</button>

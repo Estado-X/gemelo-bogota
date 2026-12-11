@@ -72,6 +72,8 @@ npm run visor      # toda Bogotá en 3D: abre la dirección que muestra la termi
 
 El visor abre en el Centro, hacia Monserrate, con toda la ciudad en gris y los lugares encendidos como puntos de color, cada uno con el signo de su tipo. Los árboles, los parques, la estructura ecológica y el agua están siempre a la vista. En el panel de la izquierda apagas o enciendes cada bloque o cada tipo; al encender un bloque, también se pintan sus edificios. Más abajo, en «Capas de la ciudad», enciendes el estrato, el riesgo del POT y la Línea 1 del Metro. Toca un edificio o un punto y verás su ficha.
 
+En el celular es la misma página: el mapa ocupa toda la pantalla y lo del panel va en una hoja que subes desde abajo, con un buscador y «Cerca de ti». Si das permiso, abre donde estás; tu ubicación no sale del teléfono: no se guarda, no va en el enlace y no se manda a ningún lado.
+
 ![La ficha de un colegio: altura, pisos, uso de Catastro y manzana de la construcción, lo que funciona ahí con su dirección revisada, y los lugares cercanos](docs/v1-ficha.jpg)
 
 | Bloque | Tipos | Lugares |
