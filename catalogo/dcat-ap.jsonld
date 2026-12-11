@@ -50,7 +50,7 @@
         }
       },
       "dct:modified": {
-        "@value": "2026-12-10",
+        "@value": "2026-12-11",
         "@type": "xsd:date"
       },
       "dcat:dataset": [
@@ -891,7 +891,7 @@
           "dct:title": "Programación de cortes de agua",
           "dct:description": "Los cortes de agua programados por el Acueducto: fecha, localidad, barrios, tramo de calles, hora de inicio, duración y tipo de trabajo. Solo se publica como una tabla en una página web.\n\nLímites:\n- En pausa (decisión de Juan, 10 dic 2026): el gemelo no la muestra hasta que el Acueducto publique un dato abierto de los cortes programados.\n- No trae coordenadas: habría que ubicar cada corte por barrio.\n- No declara licencia.",
           "dct:publisher": {
-            "@id": "https://estado-x.github.io/gemelo-bogota/catalogo/dcat-ap.jsonld#entidad-empresa-de-acueducto-y-alcantarillado-de-bogota-eaab"
+            "@id": "https://estado-x.github.io/gemelo-bogota/catalogo/dcat-ap.jsonld#entidad-empresa-de-acueducto-y-alcantarillado-de-bogota-eaab-esp"
           },
           "dcat:landingPage": {
             "@id": "https://www.acueducto.com.co/wps/portal/EAB2/Home/atencion-al-usuario/programacion_cortes",
@@ -4119,7 +4119,7 @@
             "@value": "sds-ips-salud"
           },
           "dct:title": "Instituciones prestadoras de salud",
-          "dct:description": "Puntos de IPS habilitadas con tipo y clase de prestador, localidad y UPZ.\n\nLímites:\n- Datos posiblemente desactualizados (archivos de 2020; ficha de 2024).\n- La red adscrita (hospitales públicos) está en la capa 1 y no se probó.",
+          "dct:description": "Puntos de IPS habilitadas con tipo y clase de prestador, localidad y UPZ.\n\nLímites:\n- Datos posiblemente desactualizados (archivos de 2020; ficha de 2024).\n- La red adscrita (hospitales públicos) está en la capa 1 y no se probó.\n- La capa de donde salieron las IPS ya no responde: el gemelo conserva la copia del 23 de noviembre de 2026 (3.059 IPS, con solo el nombre, la clase y la naturaleza del prestador) y no la renueva mientras la capa no vuelva.\n- Esa copia no trae dirección. La dirección de cada IPS en el gemelo sale de las placas domiciliarias de Catastro (ficha `catastro-placa-domiciliaria`): la placa del lote de su construcción o, si el lote no tiene placa, la más cercana a 30 m o menos. Va con `revision: \"solo-catastro\"` y el visor dice «Dirección según Catastro (la fuente no la publica)». No se usan las capas viejas de la Secretaría de Salud (2021 y 2024).",
           "dct:publisher": {
             "@id": "https://estado-x.github.io/gemelo-bogota/catalogo/dcat-ap.jsonld#entidad-secretaria-distrital-de-salud-sds"
           },
@@ -4175,7 +4175,7 @@
               "@id": "https://estado-x.github.io/gemelo-bogota/catalogo/dcat-ap.jsonld#fuente-sds-ips-salud-acceso",
               "@type": "dcat:Distribution",
               "dct:title": "Instituciones prestadoras de salud · acceso",
-              "dct:description": "Servicio de mapas de la entidad. Formatos: geojson, json, pbf. El 2026-11-22 respondía (Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN).)",
+              "dct:description": "Servicio de mapas de la entidad. Formatos: geojson, json, pbf. El 2026-12-11 no respondía (La capa 0 del servicio de instituciones de salud responde «Layer not found»: lo vio el vigilante de fuentes el 7 de diciembre de 2026 y se comprobó el 11 de diciembre. El servicio sigue vivo, pero con otras capas (3, 4 y 5: territorios, consultorios y farmacias); la capa 0 de las IPS ya no está.)",
               "dcat:accessURL": {
                 "@id": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/salud/instituciones/MapServer/0"
               },
@@ -5910,7 +5910,7 @@
             "@type": "dct:Frequency"
           },
           "dct:modified": {
-            "@value": "2026-12-03",
+            "@value": "2026-12-11",
             "@type": "xsd:date"
           },
           "dct:source": [
@@ -5959,7 +5959,7 @@
                 "@type": "dct:MediaTypeOrExtent"
               },
               "dcat:byteSize": {
-                "@value": "2005778",
+                "@value": "2063501",
                 "@type": "xsd:nonNegativeInteger"
               },
               "spdx:checksum": {
@@ -5969,7 +5969,7 @@
                   "@type": "spdx:ChecksumAlgorithm"
                 },
                 "spdx:checksumValue": {
-                  "@value": "481206a89546d63b01e51d34980884e00a03e1b6cf45db71d2ef43ace4fd4896",
+                  "@value": "72c1b0aa8675762e5e224a595bdd3e83770e5d2d99069de4adb4cd0455175cff",
                   "@type": "xsd:hexBinary"
                 }
               },
@@ -5978,7 +5978,7 @@
                 "@type": "dct:LicenseDocument"
               },
               "dct:modified": {
-                "@value": "2026-12-03",
+                "@value": "2026-12-11",
                 "@type": "xsd:date"
               }
             }
@@ -6334,19 +6334,6 @@
         "@type": "skos:Concept",
         "skos:prefLabel": {
           "@value": "National authority",
-          "@language": "en"
-        }
-      }
-    },
-    {
-      "@id": "https://estado-x.github.io/gemelo-bogota/catalogo/dcat-ap.jsonld#entidad-empresa-de-acueducto-y-alcantarillado-de-bogota-eaab",
-      "@type": "foaf:Agent",
-      "foaf:name": "Empresa de Acueducto y Alcantarillado de Bogotá (EAAB)",
-      "dct:type": {
-        "@id": "http://purl.org/adms/publishertype/LocalAuthority",
-        "@type": "skos:Concept",
-        "skos:prefLabel": {
-          "@value": "Local Authority",
           "@language": "en"
         }
       }

@@ -167,3 +167,92 @@ export function direccionDePlaca(nvial: unknown, texto: unknown): string {
   const [gen, ...resto] = numero.split(" ");
   return resto.length > 0 ? `${via} # ${gen} - ${resto.join(" ")}` : `${via} ${numero}`;
 }
+
+// ───────────────────────────── La placa del predio ─────────────────────────────
+
+/** Una placa de Catastro ya leída: su punto, su dirección para leer (`direccionDePlaca`) y el código de su lote. */
+export interface PlacaLeida {
+  lon: number;
+  lat: number;
+  texto: string;
+  lote: string | null;
+}
+
+/** Las placas indexadas por lote y en celdas de unos 50 m, para buscar la del predio de un lugar. */
+export interface IndiceDePlacas {
+  placas: PlacaLeida[];
+  porLote: Map<string, number[]>;
+  celdas: Map<string, number[]>;
+}
+
+/** El lado de cada celda, en grados (unos 55 m en Bogotá): con 30 m de radio basta mirar la celda y sus vecinas. */
+export const CELDA_PLACAS = 0.0005;
+const M_LAT = 110_574;
+const M_LON = 111_320;
+
+export function indexarPlacas(placas: PlacaLeida[]): IndiceDePlacas {
+  const porLote = new Map<string, number[]>();
+  const celdas = new Map<string, number[]>();
+  placas.forEach((p, i) => {
+    if (p.lote) {
+      const x = porLote.get(p.lote);
+      if (x) x.push(i);
+      else porLote.set(p.lote, [i]);
+    }
+    const k = `${Math.floor(p.lon / CELDA_PLACAS)}:${Math.floor(p.lat / CELDA_PLACAS)}`;
+    const x = celdas.get(k);
+    if (x) x.push(i);
+    else celdas.set(k, [i]);
+  });
+  return { placas, porLote, celdas };
+}
+
+/** Metros entre un punto y otro cercano (aproximación plana en la latitud del primero, suficiente a unos cientos de metros). */
+export function metrosCerca(lon1: number, lat1: number, lon2: number, lat2: number): number {
+  return Math.hypot((lon2 - lon1) * M_LON * Math.cos((lat1 * Math.PI) / 180), (lat2 - lat1) * M_LAT);
+}
+
+/** Las placas a `limite_m` metros o menos de un punto. */
+export function placasCerca(indice: IndiceDePlacas, lon: number, lat: number, limite_m: number): number[] {
+  const salida: number[] = [];
+  const cx = Math.floor(lon / CELDA_PLACAS);
+  const cy = Math.floor(lat / CELDA_PLACAS);
+  for (let x = cx - 1; x <= cx + 1; x++)
+    for (let y = cy - 1; y <= cy + 1; y++)
+      for (const i of indice.celdas.get(`${x}:${y}`) ?? []) {
+        const p = indice.placas[i]!;
+        if (metrosCerca(lon, lat, p.lon, p.lat) <= limite_m) salida.push(i);
+      }
+  return salida;
+}
+
+/** La placa elegida para un lugar sin dirección en su fuente, y cómo se eligió. */
+export interface PlacaDelPredio {
+  texto: string;
+  /** `mismo-lote`: una placa del lote de su construcción; `a-30-m`: el lote no tiene placa y es la más cercana a 30 m o menos. */
+  como: "mismo-lote" | "a-30-m";
+  distancia_m: number;
+}
+
+/**
+ * La placa del predio de un lugar: si el lote tiene placas, la más cercana al punto; si no tiene, la más cercana
+ * a `limite_m` metros o menos; si no hay ninguna, null. Con dos a la misma distancia gana la primera del archivo.
+ * Solo cuentan las placas que se leen como una dirección de la malla (vía, generadora y número): una placa como
+ * «CL 127A # MJ - 1» no es una dirección que alguien pueda buscar, y se hace como si no estuviera.
+ */
+export function placaDelPredio(indice: IndiceDePlacas, lon: number, lat: number, lote: string | null, limite_m: number): PlacaDelPredio | null {
+  const masCercana = (lista: readonly number[]) => {
+    let mejor: { i: number; d: number } | null = null;
+    for (const i of lista) {
+      const p = indice.placas[i]!;
+      if (variantesDeDireccion(p.texto).length === 0) continue;
+      const d = metrosCerca(lon, lat, p.lon, p.lat);
+      if (mejor === null || d < mejor.d) mejor = { i, d };
+    }
+    return mejor;
+  };
+  const delLote = masCercana(lote ? (indice.porLote.get(lote) ?? []) : []);
+  if (delLote) return { texto: indice.placas[delLote.i]!.texto, como: "mismo-lote", distancia_m: delLote.d };
+  const m = masCercana(placasCerca(indice, lon, lat, limite_m));
+  return m ? { texto: indice.placas[m.i]!.texto, como: "a-30-m", distancia_m: m.d } : null;
+}

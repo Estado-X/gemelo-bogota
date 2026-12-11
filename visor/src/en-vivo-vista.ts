@@ -215,7 +215,8 @@ function seccionAgenda(aqui: Punto, ahora: number): HTMLElement | null {
   return grupo(
     titulo,
     cerca.length > 0 ? lista : nota(`No hay eventos ubicados a menos de ${textoDeDistancia(RADIO_AGENDA)}.`),
-    nota(`Copia de la agenda de bogota.gov.co del ${horaDeCopia.format(Date.parse(agenda.datos.origen.copiada))}; no es en vivo. ${vigentes.length} eventos vigentes${sinUbicar > 0 ? `, ${sinUbicar} sin un lugar que se pudiera ubicar en el mapa` : ""}.`),
+    // Desde el 11 dic 2026 la copia solo se guarda cuando cambian los eventos: la fecha es la del último cambio, no la de la última revisión.
+    nota(`Copia diaria de la agenda de bogota.gov.co: se revisa cada mañana y cambió por última vez el ${horaDeCopia.format(Date.parse(agenda.datos.origen.copiada))}. No es en vivo. ${vigentes.length} eventos vigentes${sinUbicar > 0 ? `, ${sinUbicar} sin un lugar que se pudiera ubicar en el mapa` : ""}.`),
   );
 }
 

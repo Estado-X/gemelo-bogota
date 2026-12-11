@@ -6,10 +6,20 @@ import { test } from "node:test";
 import { ARCHIVO_AGENDA, CARPETA_COPIAS, type ArchivoAgenda } from "../src/ciudad-liviana";
 import { RAIZ } from "../src/datos";
 import { fechasEscritas, leerDetalle, leerTarjetas, sigueVigente } from "../scripts/copias/agenda";
+import { soloCambiaLaHora } from "../scripts/copias/cambio";
 import { esPaginaDeBloqueo, leerCortes } from "../scripts/copias/cortes";
 
 const muestra = (nombre: string) => readFile(join(RAIZ, "pruebas", "fixtures", nombre), "utf8");
 const HOY = "2026-12-10";
+
+test("si la copia nueva solo cambia la hora, no se reescribe; si cambia un evento, sí", () => {
+  const anterior = { version: 1, origen: { fuente: "alcaldia-agenda-cultural", copiada: "2026-12-10T10:30:00.000Z", nota: "n" }, eventos: [{ titulo: "Feria" }] };
+  const otraHora = { ...anterior, origen: { ...anterior.origen, copiada: "2026-12-11T10:30:00.000Z" } };
+  const otroEvento = { ...otraHora, eventos: [{ titulo: "Feria" }, { titulo: "Concierto" }] };
+  assert.equal(soloCambiaLaHora(anterior, otraHora), true);
+  assert.equal(soloCambiaLaHora(anterior, otroEvento), false);
+  assert.equal(soloCambiaLaHora(null, otraHora), false, "sin copia anterior se escribe la nueva");
+});
 
 test("la portada de la agenda se lee en tarjetas con título, enlace y fechas", async () => {
   const tarjetas = leerTarjetas(await muestra("agenda-portada.html"), HOY);

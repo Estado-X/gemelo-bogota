@@ -1,7 +1,7 @@
 {
   "id": "eaab-cortes-programados",
   "nombre": "Programación de cortes de agua",
-  "entidad": "Empresa de Acueducto y Alcantarillado de Bogotá (EAAB)",
+  "entidad": "Empresa de Acueducto y Alcantarillado de Bogotá (EAAB-ESP)",
   "dominio": "servicios",
   "sistema": "servicios",
   "descripcion": "Los cortes de agua programados por el Acueducto: fecha, localidad, barrios, tramo de calles, hora de inicio, duración y tipo de trabajo. Solo se publica como una tabla en una página web.",

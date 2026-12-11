@@ -1,4 +1,5 @@
 import { strict as assert } from "node:assert";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -33,7 +34,9 @@ import { AMENAZAS, categoriaAmenaza, IndicePoligonos, puntoEnHuella } from "../s
 import { CAPAS_EQUIPAMIENTO } from "../scripts/ciudad-liviana/lugares";
 import { aligerarPuntos, alturaDeArbol, propiedadesVerde, textoVerde } from "../scripts/ciudad-liviana/verde";
 import { escribirPmtiles, numeroDeTesela } from "../scripts/ciudad-liviana/pmtiles";
-import { direccionDePlaca, direccionesCasan, normalizarDireccion, variantesDeDireccion } from "../scripts/ciudad-liviana/direcciones";
+import { direccionDePlaca, direccionesCasan, indexarPlacas, metrosCerca, normalizarDireccion, placaDelPredio, variantesDeDireccion } from "../scripts/ciudad-liviana/direcciones";
+import { DIRECCION_POR_CAPA, SOLO_CATASTRO } from "../scripts/ciudad-liviana/direcciones-bajar";
+import { TEXTO_REVISION } from "../src/lugares-ciudad";
 
 /**
  * La ciudad liviana (`npm run ciudad-liviana`): el escritor propio de PMTiles v3 se comprueba leyendo de vuelta
@@ -399,6 +402,36 @@ test("el punto de una huella cae adentro aunque el centro de su caja quede afuer
   assert.ok(hx < 2 || hx > 8, `x = ${hx}, no en el hueco`);
 });
 
+test("v1.4: la placa del predio de un lugar sin dirección en su fuente", () => {
+  // Un punto en Bogotá y placas a unos metros: 0,00001° de latitud son unos 1,1 m.
+  const [lon, lat] = [-74.06, 4.65];
+  const placa = (dLat: number, texto: string, lote: string | null) => ({ lon, lat: lat + dLat, texto, lote });
+  const indice = indexarPlacas([
+    placa(0.0002, "CL 1 # 2 - 30", "A"), // 22 m, del lote A
+    placa(0.0001, "CL 1 # 2 - 20", "A"), // 11 m, del lote A: la más cercana del lote
+    placa(0.00002, "CL 1 # 2 - 10", "B"), // 2 m, de otro lote
+    placa(0.0004, "CL 1 # 2 - 50", null), // 44 m, sin lote
+  ]);
+  // Si el lote tiene placas, gana la más cercana del lote, aunque haya una de otro lote más cerca.
+  assert.deepEqual(
+    { ...placaDelPredio(indice, lon, lat, "A", 30)!, distancia_m: Math.round(placaDelPredio(indice, lon, lat, "A", 30)!.distancia_m) },
+    { texto: "CL 1 # 2 - 20", como: "mismo-lote", distancia_m: 11 },
+  );
+  // Si el lote no tiene placas (o no se sabe), la más cercana a 30 m o menos.
+  assert.equal(placaDelPredio(indice, lon, lat, "Z", 30)!.texto, "CL 1 # 2 - 10");
+  assert.equal(placaDelPredio(indice, lon, lat, null, 30)!.como, "a-30-m");
+  // Más allá de 30 m no hay placa: queda sin dato.
+  assert.equal(placaDelPredio(indexarPlacas([placa(0.0004, "CL 1 # 2 - 50", null)]), lon, lat, null, 30), null);
+  // Una placa que no es una dirección de la malla («MJ») no cuenta: se busca otra del lote o cerca.
+  const conMejora = indexarPlacas([placa(0.00001, direccionDePlaca("CL 127A", "MJ 1"), "C"), placa(0.0001, "CL 127A # 7 - 10", null)]);
+  assert.deepEqual({ ...placaDelPredio(conMejora, lon, lat, "C", 30)!, distancia_m: 0 }, { texto: "CL 127A # 7 - 10", como: "a-30-m", distancia_m: 0 });
+  assert.ok(Math.abs(metrosCerca(lon, lat, lon, lat + 0.0004) - 44.2) < 0.1);
+  // Las IPS ya no piden dirección a su servicio (la capa no responde): van con la placa de Catastro.
+  assert.ok(SOLO_CATASTRO.includes("salud"));
+  assert.ok(!DIRECCION_POR_CAPA.some((c) => (c.capa as string) === "salud"));
+  assert.ok(TEXTO_REVISION["solo-catastro"].includes("Catastro"));
+});
+
 // ───────────────────────────── v1: los archivos de muestras/toda-bogota ─────────────────────────────
 
 const CARPETA = join(RAIZ, CARPETA_CIUDAD_LIVIANA);
@@ -422,6 +455,33 @@ test("equipamientos.json es la versión 2: cada lugar con su subtipo, sin teléf
   // Los de `servicios.json` (v1.3) no salen de la copia de la ciudad: se prueban en en-vivo-visor.test.ts.
   for (const s of Object.values(SUBTIPOS).flat().filter((s) => !["urgencias", "vacunacion", "wifi"].includes(s))) assert.ok(a.equipamientos.some((e) => e.subtipo === s), `hay al menos un lugar «${s}»`);
   for (const f of a.fuentes) assert.ok(f.licencia.length > 0 && f.bajada.length === 10, f.id);
+});
+
+test("v1.4: las IPS llevan la dirección de la placa de Catastro de su predio", { skip: !existsSync(join(CARPETA, ARCHIVO_EQUIPAMIENTOS)) }, () => {
+  const a = JSON.parse(readFileSync(join(CARPETA, ARCHIVO_EQUIPAMIENTOS), "utf8")) as ArchivoEquipamientos;
+  const ips = a.equipamientos.filter((e) => e.fuente === "sds-ips-salud");
+  assert.equal(ips.length, 3059, "las 3.059 IPS de la copia del 23 de noviembre de 2026");
+  for (const e of ips) {
+    assert.equal(e.subtipo, "ips");
+    assert.equal(e.direccion_fuente, null, `${e.id}: la fuente no publica dirección`);
+    assert.ok(e.revision === "solo-catastro" || e.revision === "sin-dato", `${e.id}: ${e.revision}`);
+    assert.equal(e.revision === "solo-catastro", typeof e.direccion_catastro === "string" && e.direccion_catastro.trim() !== "", `${e.id}: con dirección si y solo si es solo-catastro`);
+    if (e.direccion_catastro) assert.ok(variantesDeDireccion(e.direccion_catastro).length > 0, `${e.id}: ${e.direccion_catastro} se lee como una dirección de la malla`);
+  }
+  const conDireccion = ips.filter((e) => e.revision === "solo-catastro").length;
+  assert.ok(conDireccion >= 2900, `${conDireccion} IPS con dirección de Catastro`);
+  // Solo las capas sin dirección en su fuente llevan «solo-catastro».
+  for (const e of a.equipamientos) if (e.fuente !== "sds-ips-salud") assert.notEqual(e.revision, "solo-catastro", `${e.id} (${e.fuente})`);
+  assert.ok(a.fuentes.some((f) => f.id === "catastro-placa-domiciliaria"), "las placas están entre las fuentes del archivo");
+});
+
+test("los tres PMTiles son los que describe resumen.json (rehacer las direcciones no los toca)", { skip: !existsSync(join(CARPETA, "resumen.json")) }, () => {
+  const resumen = JSON.parse(readFileSync(join(CARPETA, "resumen.json"), "utf8")) as Record<"teselas" | "verde" | "capas", { archivo?: string; sha256: string }>;
+  for (const [parte, archivo] of [["teselas", "bogota.pmtiles"], ["verde", ARCHIVO_VERDE], ["capas", ARCHIVO_CAPAS]] as const) {
+    if (!existsSync(join(CARPETA, archivo))) continue;
+    const huella = createHash("sha256").update(readFileSync(join(CARPETA, archivo))).digest("hex");
+    assert.equal(huella, resumen[parte].sha256, `${archivo} tiene la huella que dice resumen.json`);
+  }
 });
 
 /** Las ids de `fuentes` en los metadatos de un PMTiles, comprobando su forma (la de `ArchivoEquipamientos.fuentes`) y que cada una tenga ficha. */

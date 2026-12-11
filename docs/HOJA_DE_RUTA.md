@@ -2,6 +2,14 @@
 
 El gemelo crece por los siete sistemas de [`MARCO.md`](MARCO.md). Antes de la versión 1.0 hubo versiones de prueba, entre noviembre y diciembre de 2026; de ellas quedaron el catálogo, lo en vivo y la forma de trabajar.
 
+## v1.4 · La dirección de las IPS y la casa en orden (11 dic 2026)
+
+- **La dirección de las IPS, desde las placas de Catastro.** La capa de donde salieron las 3.059 IPS ya no responde («Layer not found», visto el 7 de diciembre de 2026 y comprobado el 11) y la copia que conserva el gemelo, del 23 de noviembre, no trae dirección. Ahora cada IPS lleva la placa de Catastro de su predio: la del lote de su construcción (2.956) o, si el lote no tiene placa, la más cercana a 30 m o menos (45). Van con un valor nuevo del contrato, `revision: "solo-catastro"`, porque no es una dirección revisada sino la del predio, y la ficha del visor lo dice: «Dirección según Catastro (la fuente no la publica)». 58 quedan sin dirección. No se usan las capas viejas de la Secretaría de Salud (2021 y 2024).
+- **`npm run ciudad-liviana -- --solo-direcciones`** rehace solo las direcciones de `equipamientos.json`, y su parte de `resumen.json` y del LEEME de los datos, con lo que ya está en el disco y sin internet, en unos segundos. Los PMTiles no se tocan.
+- **El vigilante de las fuentes se corre desde un computador en Colombia** (`npm run vigilar`), ya no los lunes en GitHub: el 11 de diciembre, desde los servidores de GitHub, 16 fuentes del Distrito y del DANE salían «sin conexión» mientras desde Bogotá respondían en menos de un segundo.
+- **La copia diaria de la agenda solo se guarda cuando cambian los eventos,** no cada día por la hora de la copia. El visor dice cuándo cambió por última vez.
+- El Acueducto aparece con un solo nombre en el catálogo (EAAB-ESP).
+
 ## El catálogo en el estándar europeo (dic 2026)
 
 - **DCAT-AP 3.0.1** en `catalogo/dcat-ap.jsonld` (`npm run dcat`), publicado junto al visor: las 69 fuentes, cada una con su entidad, su forma de acceso, su licencia, su frecuencia y sus límites, y los siete archivos que produce el gemelo (los tres PMTiles, los lugares, los servicios, el relieve y la copia de la agenda), cada uno con las fuentes de las que sale, leídas del propio archivo, y su tamaño y huella cuando no cambian cada día. Los códigos de formato, tema, frecuencia, idioma y licencia son los de los vocabularios de la Unión Europea. Una licencia sin confirmar no se presenta como licencia: va como aviso.
@@ -47,7 +55,7 @@ El gemelo crece por los siete sistemas de [`MARCO.md`](MARCO.md). Antes de la ve
 
 ### Datos que faltan
 
-- **La dirección de las IPS.** Su servicio de mapas no respondió el día en que se pidió, así que las 3.059 van sin dirección. Hay que volver a correr `npm run ciudad-liviana -- --bajar` cuando responda.
+- **Una fuente viva para las IPS.** Hoy van con la copia del 23 de noviembre de 2026 y la placa de Catastro de su predio. Falta encontrar dónde publica ahora la Secretaría de Salud su capa de IPS con dirección, sin teléfonos ni correos.
 - **Revisar contra Catastro las direcciones de las urgencias, la vacunación y el wifi,** que hoy van como las publica la fuente.
 - **Los cortes de agua del Acueducto,** cuando el Acueducto publique datos abiertos.
 - **Confirmar con la Secretaría de Movilidad la licencia** de las obras, los desvíos y las bicicletas compartidas.

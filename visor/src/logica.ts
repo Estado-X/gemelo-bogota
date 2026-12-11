@@ -192,8 +192,8 @@ export interface TextoDeDireccion {
   direccion: string | null;
   /** Qué tan confiable es, en palabras claras. */
   nota: string;
-  /** Para el estilo: revisada, con aviso o sin dato. */
-  estado: "revisada" | "aviso" | "sin-dato";
+  /** Para el estilo: revisada, con aviso, solo de Catastro (v1.4) o sin dato. */
+  estado: "revisada" | "aviso" | "catastro" | "sin-dato";
 }
 
 /**
@@ -201,6 +201,7 @@ export interface TextoDeDireccion {
  *  - `casa`: «Dirección revisada con Catastro» (se muestra la de la placa; si no vino, la de la fuente).
  *  - `no-casa`: la de la fuente, con el aviso «No casa con las placas de Catastro».
  *  - `sin-revisar` (v1.3): la de la fuente, con «Como la publica la fuente; sin revisar con Catastro».
+ *  - `solo-catastro` (v1.4): la de la placa del predio, con «Dirección según Catastro (la fuente no la publica)».
  *  - `sin-dato`: «La fuente no publica la dirección».
  */
 export function textoDeDireccion(e: Pick<Equipamiento, "revision" | "direccion_fuente" | "direccion_catastro">): TextoDeDireccion {
@@ -210,6 +211,7 @@ export function textoDeDireccion(e: Pick<Equipamiento, "revision" | "direccion_f
   if (e.revision === "casa" && (catastro ?? fuente)) return { direccion: catastro ?? fuente, nota: "Dirección revisada con Catastro", estado: "revisada" };
   if (e.revision === "no-casa" && fuente) return { direccion: fuente, nota: "No casa con las placas de Catastro", estado: "aviso" };
   if (e.revision === "sin-revisar" && fuente) return { direccion: fuente, nota: "Como la publica la fuente; sin revisar con Catastro", estado: "aviso" };
+  if (e.revision === "solo-catastro" && catastro) return { direccion: catastro, nota: "Dirección según Catastro (la fuente no la publica)", estado: "catastro" };
   return { direccion: null, nota: "La fuente no publica la dirección", estado: "sin-dato" };
 }
 
@@ -445,7 +447,7 @@ export function revisarArchivo(datos: unknown): { archivo: ArchivoEquipamientos 
       typeof x["lon"] === "number" &&
       typeof x["lat"] === "number" &&
       (x["edificio"] === null || typeof x["edificio"] === "number") &&
-      ["casa", "no-casa", "sin-dato", "sin-revisar"].includes(String(x["revision"]));
+      ["casa", "no-casa", "sin-dato", "sin-revisar", "solo-catastro"].includes(String(x["revision"]));
     if (!bien) return mal(`El lugar número ${i + 1} del archivo de equipamientos no tiene la forma del contrato.`);
   }
   return { archivo: d as unknown as ArchivoEquipamientos & { ejemplo?: string }, problema: null };

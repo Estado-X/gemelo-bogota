@@ -671,6 +671,10 @@ canvas.signo {
 .revision.sin-dato {
   color: var(--apagado);
 }
+/* v1.4: la fuente no publica dirección y se muestra la placa de Catastro del predio: no es una revisión. */
+.revision.catastro {
+  color: var(--apagado);
+}
 
 .cercanos {
   margin-top: 16px;

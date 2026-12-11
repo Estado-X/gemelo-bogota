@@ -40,12 +40,14 @@
     "nota": "Existe también la «Red adscrita de salud» (capa 1, ficha de 2025-06-13)."
   },
   "verificacion": {
-    "fecha": "2026-11-22",
-    "estado": "responde",
-    "como": "Consulté la capa con returnCountOnly en el rectángulo del Centro, leí la ficha JSON de la capa (supportedQueryFormats incluye geoJSON) y la ficha del portal de datos abiertos (API CKAN)."
+    "fecha": "2026-12-11",
+    "estado": "no-responde",
+    "como": "La capa 0 del servicio de instituciones de salud responde «Layer not found»: lo vio el vigilante de fuentes el 7 de diciembre de 2026 y se comprobó el 11 de diciembre. El servicio sigue vivo, pero con otras capas (3, 4 y 5: territorios, consultorios y farmacias); la capa 0 de las IPS ya no está."
   },
   "limites": [
     "Datos posiblemente desactualizados (archivos de 2020; ficha de 2024).",
-    "La red adscrita (hospitales públicos) está en la capa 1 y no se probó."
+    "La red adscrita (hospitales públicos) está en la capa 1 y no se probó.",
+    "La capa de donde salieron las IPS ya no responde: el gemelo conserva la copia del 23 de noviembre de 2026 (3.059 IPS, con solo el nombre, la clase y la naturaleza del prestador) y no la renueva mientras la capa no vuelva.",
+    "Esa copia no trae dirección. La dirección de cada IPS en el gemelo sale de las placas domiciliarias de Catastro (ficha `catastro-placa-domiciliaria`): la placa del lote de su construcción o, si el lote no tiene placa, la más cercana a 30 m o menos. Va con `revision: \"solo-catastro\"` y el visor dice «Dirección según Catastro (la fuente no la publica)». No se usan las capas viejas de la Secretaría de Salud (2021 y 2024)."
   ]
 }

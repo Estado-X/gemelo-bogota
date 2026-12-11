@@ -40,6 +40,7 @@ export const TEXTO_REVISION = {
   "no-casa": "La fuente trae esta dirección, pero ninguna placa de Catastro cercana dice lo mismo.",
   "sin-dato": "La fuente no trae dirección.",
   "sin-revisar": "Dirección como la publica la fuente; no se revisó con las placas de Catastro.",
+  "solo-catastro": "La fuente no publica la dirección: es la placa de Catastro del predio (la del lote de su construcción, o la más cercana a 30 m o menos).",
 } as const;
 
 let leido: Promise<ArchivoEquipamientos> | null = null;
@@ -131,7 +132,7 @@ export function resumen(archivo: ArchivoEquipamientos) {
           tipo: s,
           nombre: NOMBRE_SUBTIPO[s],
           lugares: de.length,
-          direcciones: { casan: de.filter((e) => e.revision === "casa").length, no_casan: de.filter((e) => e.revision === "no-casa").length, sin_dato: de.filter((e) => e.revision === "sin-dato").length },
+          direcciones: { casan: de.filter((e) => e.revision === "casa").length, no_casan: de.filter((e) => e.revision === "no-casa").length, solo_catastro: de.filter((e) => e.revision === "solo-catastro").length, sin_dato: de.filter((e) => e.revision === "sin-dato").length },
         };
       }),
     };

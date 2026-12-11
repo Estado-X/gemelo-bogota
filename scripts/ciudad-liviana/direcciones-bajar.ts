@@ -21,7 +21,7 @@ import { pipeline } from "node:stream/promises";
 import type { ArchivoEquipamientos, RevisionDireccion } from "../../src/ciudad-liviana";
 import { CARPETA_CIUDAD } from "../../src/ciudad/lectura";
 import { LIMITE_CERCANIA_M } from "../../src/edificios";
-import { direccionDePlaca, direccionesCasan, normalizarDireccion } from "./direcciones";
+import { direccionDePlaca, direccionesCasan, indexarPlacas, placaDelPredio, placasCerca, type PlacaLeida } from "./direcciones";
 
 const AGENTE = "gemelo-bogota/0.0.1 (repositorio abierto de datos de Bogota)";
 const CRUDOS = join(CARPETA_CIUDAD, "crudos");
@@ -41,16 +41,26 @@ export const PLACAS = {
 
 /**
  * El campo de dirección de cada capa de equipamientos, en su servicio oficial. Las estaciones de TransMilenio y del
- * metro no están: sus fuentes no traen dirección, y quedan `sin-dato` (`sin_campo_direccion` en el resumen).
+ * metro no están: sus fuentes no traen dirección, y quedan `sin-dato` (`sin_campo_direccion` en el resumen). Las IPS
+ * tampoco: ver `SOLO_CATASTRO`.
  */
 export const DIRECCION_POR_CAPA = [
-  { capa: "salud", servicio: "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/salud/instituciones/MapServer/0", campo: "DIRECCIÓN", id: "OBJECTID" },
   { capa: "colegios", servicio: "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/educacion/infraestructuraeducativa/MapServer/0", campo: "DIRECCION", id: "OBJECTID" },
   { capa: "estaciones-policia", servicio: "https://oaiee.scj.gov.co/agc/rest/services/Tematicos_NR/EquipamientoPMSDSCJ/MapServer/23", campo: "EPODIR_SITIO", id: "OBJECTID" },
   { capa: "cai", servicio: "https://oaiee.scj.gov.co/agc/rest/services/Tematicos_NR/EquipamientoPMSDSCJ/MapServer/22", campo: "CAIDIR_SIT", id: "OBJECTID" },
   { capa: "estaciones-bomberos", servicio: "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/emergencias/bomberos/MapServer/0", campo: "DIRECCION", id: "OBJECTID_1" },
   { capa: "equipamientos-culturales", servicio: "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/recreaciondeporte/culturaidartes/MapServer/1", campo: "DIRECCION", id: "OBJECTID" },
 ] as const;
+
+/**
+ * Las capas cuya fuente no publica dirección y que llevan la de la placa de Catastro de su predio, con
+ * `revision: "solo-catastro"` (v1.4 del contrato). Hoy, solo las IPS: la capa 0 del servicio de instituciones de
+ * salud (`sds-ips-salud`) responde «Layer not found» desde el 7 de diciembre de 2026, y la copia de la ciudad del
+ * 23 de noviembre trae solo el nombre, la clase y la naturaleza del prestador, sin dirección. La placa es la del lote
+ * de la construcción a la que quedó pegado el lugar (la más cercana al punto, si el lote tiene varias); si el lote
+ * no tiene placa, la más cercana a 30 m o menos del punto; si no hay ninguna, queda `sin-dato`.
+ */
+export const SOLO_CATASTRO: readonly string[] = ["salud"];
 
 interface ManifiestoDirecciones {
   placas?: { url: string; publicado: string; bajada: string; bytes: number; sha256: string; placas: number; archivo: string; sha256_ndjson: string };
@@ -229,16 +239,6 @@ export interface ResultadoDirecciones {
   resumen: Record<string, unknown>;
 }
 
-interface Placa {
-  lon: number;
-  lat: number;
-  texto: string;
-  lote: string | null;
-}
-
-const M_LAT = 110_574;
-const M_LON = 111_320;
-
 export async function revisarDirecciones(equipos: readonly EquipoParaRevisar[], log: (t: string) => void): Promise<ResultadoDirecciones> {
   const m = await leerManifiesto();
   const vacio = (): ResultadoDirecciones => ({
@@ -274,10 +274,7 @@ export async function revisarDirecciones(equipos: readonly EquipoParaRevisar[], 
   }
 
   // Las placas, por lote y en celdas de unos 50 m.
-  const placas: Placa[] = [];
-  const porLote = new Map<string, number[]>();
-  const celdas = new Map<string, number[]>();
-  const CELDA = 0.0005;
+  const placas: PlacaLeida[] = [];
   const lineas = createInterface({ input: createReadStream(join(CRUDOS, m.placas.archivo), { encoding: "utf8" }), crlfDelay: Infinity });
   for await (const l of lineas) {
     if (!l) continue;
@@ -286,25 +283,29 @@ export async function revisarDirecciones(equipos: readonly EquipoParaRevisar[], 
     const texto = direccionDePlaca(p.PDONVIAL, p.PDOTEXTO);
     if (!texto) continue;
     const lote = typeof p.PDOCLOTE === "string" && p.PDOCLOTE.trim() !== "" ? p.PDOCLOTE.trim() : null;
-    const i = placas.length;
     placas.push({ lon: p.lon, lat: p.lat, texto, lote });
-    if (lote) {
-      const x = porLote.get(lote);
-      if (x) x.push(i);
-      else porLote.set(lote, [i]);
-    }
-    const k = `${Math.floor(p.lon / CELDA)}:${Math.floor(p.lat / CELDA)}`;
-    const x = celdas.get(k);
-    if (x) x.push(i);
-    else celdas.set(k, [i]);
   }
-  log(`placas: ${placas.length.toLocaleString("es-CO")} con dirección, en ${porLote.size.toLocaleString("es-CO")} lotes`);
+  const indice = indexarPlacas(placas);
+  log(`placas: ${placas.length.toLocaleString("es-CO")} con dirección, en ${indice.porLote.size.toLocaleString("es-CO")} lotes`);
 
   const usados = new Map<string, number>();
-  const cuenta = { casa_mismo_lote: 0, casa_a_30_m: 0, no_casa: 0, sin_dato: 0, sin_unir: 0, sin_placas_cerca: 0 };
+  const cuenta = { casa_mismo_lote: 0, casa_a_30_m: 0, no_casa: 0, solo_catastro_mismo_lote: 0, solo_catastro_a_30_m: 0, sin_dato: 0, sin_unir: 0, sin_placas_cerca: 0 };
   const conServicio = new Set<string>(DIRECCION_POR_CAPA.map((c) => c.capa));
+  const soloCatastro = new Set(SOLO_CATASTRO);
   const sinCampo: Record<string, number> = {};
+  const soloCatastroSinPlaca: Record<string, number> = {};
   const porEquipo = equipos.map((e) => {
+    if (soloCatastro.has(e.capa)) {
+      const placa = placaDelPredio(indice, e.lon, e.lat, e.lote, LIMITE_CERCANIA_M);
+      if (!placa) {
+        soloCatastroSinPlaca[e.capa] = (soloCatastroSinPlaca[e.capa] ?? 0) + 1;
+        cuenta.sin_dato += 1;
+        return { fuente: null, catastro: null, revision: "sin-dato" as const };
+      }
+      if (placa.como === "mismo-lote") cuenta.solo_catastro_mismo_lote += 1;
+      else cuenta.solo_catastro_a_30_m += 1;
+      return { fuente: null, catastro: placa.texto, revision: "solo-catastro" as const };
+    }
     if (!conServicio.has(e.capa)) {
       sinCampo[e.capa] = (sinCampo[e.capa] ?? 0) + 1;
       cuenta.sin_dato += 1;
@@ -326,16 +327,8 @@ export async function revisarDirecciones(equipos: readonly EquipoParaRevisar[], 
       return { fuente, catastro: null, revision: "sin-dato" as const };
     }
     // Las placas candidatas: las del mismo lote y las que están a 30 m o menos del punto.
-    const candidatas: { i: number; mismoLote: boolean }[] = (e.lote ? (porLote.get(e.lote) ?? []) : []).map((i) => ({ i, mismoLote: true }));
-    const kx = M_LON * Math.cos((e.lat * Math.PI) / 180);
-    const cx = Math.floor(e.lon / CELDA);
-    const cy = Math.floor(e.lat / CELDA);
-    for (let x = cx - 1; x <= cx + 1; x++)
-      for (let y = cy - 1; y <= cy + 1; y++)
-        for (const i of celdas.get(`${x}:${y}`) ?? []) {
-          const p = placas[i]!;
-          if (Math.hypot((p.lon - e.lon) * kx, (p.lat - e.lat) * M_LAT) <= LIMITE_CERCANIA_M) candidatas.push({ i, mismoLote: false });
-        }
+    const candidatas: { i: number; mismoLote: boolean }[] = (e.lote ? (indice.porLote.get(e.lote) ?? []) : []).map((i) => ({ i, mismoLote: true }));
+    for (const i of placasCerca(indice, e.lon, e.lat, LIMITE_CERCANIA_M)) candidatas.push({ i, mismoLote: false });
     if (candidatas.length === 0) cuenta.sin_placas_cerca += 1;
     const caso = candidatas.find((c) => direccionesCasan(fuente, placas[c.i]!.texto));
     if (caso) {
@@ -358,6 +351,8 @@ export async function revisarDirecciones(equipos: readonly EquipoParaRevisar[], 
       ...cuenta,
       sin_unir_por_capa: sinUnir,
       sin_campo_direccion: sinCampo,
+      solo_catastro_capas: [...SOLO_CATASTRO],
+      solo_catastro_sin_placa: soloCatastroSinPlaca,
       capas_sin_bajar: sinBajar,
       placas: { archivo: `crudos/${m.placas.archivo}`, placas: m.placas.placas, url: m.placas.url, publicado: m.placas.publicado, bajada: m.placas.bajada, sha256_zip: m.placas.sha256 },
       capas: m.capas,

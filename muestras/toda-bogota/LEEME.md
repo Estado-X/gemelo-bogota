@@ -1,15 +1,15 @@
 # Toda Bogotá, liviana
 
-Toda Bogotá en 3D en cuatro archivos, para que quien clone el repositorio la vea sin cuenta, sin llaves y sin bajar la copia completa de la ciudad. Los arma `npm run ciudad-liviana` (`scripts/ciudad-liviana.ts`) con la copia de la ciudad que baja `npm run ciudad`, y los lee el visor (`visor/`). El contrato entre los dos está en `src/ciudad-liviana.ts` (versión 1.1).
+Toda Bogotá en 3D en cuatro archivos, para que quien clone el repositorio la vea sin cuenta, sin llaves y sin bajar la copia completa de la ciudad. Los arma `npm run ciudad-liviana` (`scripts/ciudad-liviana.ts`) con la copia de la ciudad que baja `npm run ciudad`, y los lee el visor (`visor/`). El contrato entre los dos está en `src/ciudad-liviana.ts` (versión 1.4).
 
-**No son datos en vivo.** Son una foto: las construcciones y los predios de Catastro de la versión 10.26 (publicada en noviembre de 2026), el censo del arbolado publicado en octubre de 2026, y los parques, la estructura ecológica, el agua, el estrato, las amenazas del POT, el trazado del metro, los lugares y sus direcciones bajados entre noviembre y diciembre de 2026. Este archivo se generó el 2026-12-04.
+**No son datos en vivo.** Son una foto: las construcciones y los predios de Catastro de la versión 10.26 (publicada en noviembre de 2026), el censo del arbolado publicado en octubre de 2026, y los parques, la estructura ecológica, el agua, el estrato, las amenazas del POT, el trazado del metro, los lugares y sus direcciones bajados entre noviembre y diciembre de 2026. Este archivo se generó el 2026-12-11.
 
 | Archivo | Qué es | Peso | Huella SHA-256 |
 | --- | --- | --- | --- |
 | `bogota.pmtiles` | Las 2.422.631 construcciones de Catastro en teselas vectoriales (PMTiles v3) | 81,0 MB | `c1f57e9de3abca06791b41cd94b6612644d8682a1098e9cf59f953cae11c940a` |
 | `verde.pmtiles` | Los 1.472.670 árboles del Jardín Botánico, 5.311 parques del IDRD, 4.553 zonas de la estructura ecológica principal y 677 cuerpos de agua del Acueducto, en teselas vectoriales (PMTiles v3) | 18,1 MB | `f6b92d96148d1c26e9ede47c122d5119144f23ce12557828887aa4afc76458ba` |
 | `capas.pmtiles` | Las cuatro amenazas del POT con su categoría y el trazado de la Línea 1 del Metro, las capas que se encienden en el panel, en teselas vectoriales (PMTiles v3) | 1,9 MB | `87f8cbf84c841856384411459605bb08b96ba7671a16acb65ba012bad15babeb` |
-| `equipamientos.json` | 5.647 lugares de salud, educación, seguridad y emergencias, cultura y movilidad, con su tipo, su construcción, su manzana y su dirección revisada | 2,0 MB | `481206a89546d63b01e51d34980884e00a03e1b6cf45db71d2ef43ace4fd4896` |
+| `equipamientos.json` | 5.647 lugares de salud, educación, seguridad y emergencias, cultura y movilidad, con su tipo, su construcción, su manzana y su dirección revisada | 2,1 MB | `72c1b0aa8675762e5e224a595bdd3e83770e5d2d99069de4adb4cd0455175cff` |
 | `resumen.json` | Las mismas cifras de este LEEME, para leerlas con un programa | — | — |
 
 Los megabytes son de 1.000.000 de bytes.
@@ -31,7 +31,7 @@ Los megabytes son de 1.000.000 de bytes.
 | Amenaza por movimiento en masa (POT) | `pot-amenaza-movimiento-masa-urbano` | bajada el 2026-11-23 | El servicio de mapas del POT, por páginas: la categoría de la amenaza (y la clase de suelo), con los bordes simplificados a unos 3 m por el servidor | Creative Commons Atribución 4.0 |
 | Amenaza por incendio forestal (POT) | `pot-amenaza-incendio-forestal-urbano` | bajada el 2026-11-23 | El servicio de mapas del POT, por páginas: la categoría de la amenaza (y la clase de suelo), con los bordes simplificados a unos 3 m por el servidor | Creative Commons Atribución 4.0 |
 | Trazado de la Línea 1 del Metro | `metro-linea1-trazado` | bajada el 2026-11-23 | El servicio de mapas de Catastro: la línea y su nombre | Creative Commons Atribución 4.0 |
-| Instituciones prestadoras de salud | `sds-ips-salud` | bajada el 2026-11-23; la dirección no se pudo pedir | El servicio de mapas, por páginas: nombre y tipo; la dirección se pidió aparte, sola | Creative Commons Atribución 4.0 |
+| Instituciones prestadoras de salud | `sds-ips-salud` | bajada el 2026-11-23; la dirección, de las placas de Catastro | El servicio de mapas, por páginas: nombre, clase y naturaleza; la copia no trae dirección y la capa ya no responde, así que va la placa de Catastro de su predio | Creative Commons Atribución 4.0 |
 | Colegios de Bogotá | `sed-colegios` | bajada el 2026-11-23; la dirección, el 2026-12-03 | El servicio de mapas, por páginas: nombre y tipo; la dirección se pidió aparte, sola | Creative Commons Atribución-CompartirIgual 4.0 |
 | Estaciones de Policía (equipamientos de seguridad) | `scj-estaciones-policia` | bajada el 2026-11-23; la dirección, el 2026-12-03 | El servicio de mapas, por páginas: nombre y tipo; la dirección se pidió aparte, sola | Creative Commons Atribución-CompartirIgual 4.0 |
 | Comandos de Atención Inmediata (CAI) | `scj-cai` | bajada el 2026-12-03; la dirección, el 2026-12-03 | El servicio de mapas, por páginas: nombre y tipo; la dirección se pidió aparte, sola | Creative Commons Atribución-CompartirIgual 4.0 |
@@ -143,27 +143,27 @@ Cada lugar se pega con la regla del repositorio (`pegarEquipamiento` en `src/edi
 
 La manzana es el código del lote de su construcción (los 9 primeros dígitos de LOTECODIGO: sector y manzana), comprobado contra la capa de manzanas de Catastro: 5.260 casaron con una manzana de la capa que está a 30 m o menos del punto y 2 con una más lejana. En 76 el código del lote no está en la capa: esos, y los de una construcción sin código de lote, llevan la manzana donde cae su construcción, la misma `m` de las teselas (2). Los sueltos llevan la manzana que contiene su punto (59). 324 se quedaron sin manzana.
 
-| Bloque | Lugares | Adentro | A 30 m o menos | Sueltos | Con manzana | Dirección: casa | No casa | Sin dato |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Salud | 3.059 | 2.128 | 846 | 85 | 2.990 | 0 | 0 | 3.059 |
-| Educación | 2.211 | 911 | 1.256 | 44 | 2.119 | 1.662 | 547 | 2 |
-| Seguridad y emergencias | 198 | 85 | 103 | 10 | 191 | 65 | 133 | 0 |
-| Cultura | 11 | 4 | 5 | 2 | 9 | 7 | 4 | 0 |
-| Movilidad | 168 | 1 | 0 | 167 | 14 | 0 | 0 | 168 |
-| **Todos** | 5.647 | 3.129 | 2.210 | 308 | 5.323 | 1.734 | 684 | 3.229 |
+| Bloque | Lugares | Adentro | A 30 m o menos | Sueltos | Con manzana | Dirección: casa | No casa | Solo Catastro | Sin dato |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Salud | 3.059 | 2.128 | 846 | 85 | 2.990 | 0 | 0 | 3.001 | 58 |
+| Educación | 2.211 | 911 | 1.256 | 44 | 2.119 | 1.662 | 547 | 0 | 2 |
+| Seguridad y emergencias | 198 | 85 | 103 | 10 | 191 | 65 | 133 | 0 | 0 |
+| Cultura | 11 | 4 | 5 | 2 | 9 | 7 | 4 | 0 | 0 |
+| Movilidad | 168 | 1 | 0 | 167 | 14 | 0 | 0 | 0 | 168 |
+| **Todos** | 5.647 | 3.129 | 2.210 | 308 | 5.323 | 1.734 | 684 | 3.001 | 228 |
 
 Por tipo de lugar:
 
-| Tipo (`subtipo`) | Lugares | Adentro | A 30 m o menos | Sueltos | Con manzana | Dirección: casa | No casa | Sin dato |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Instituciones de salud (IPS) (`ips`) | 3.059 | 2.128 | 846 | 85 | 2.990 | 0 | 0 | 3.059 |
-| Sedes de colegio (`colegio`) | 2.211 | 911 | 1.256 | 44 | 2.119 | 1.662 | 547 | 2 |
-| Estaciones de policía (`policia`) | 21 | 14 | 7 | 0 | 20 | 12 | 9 | 0 |
-| CAI (`cai`) | 158 | 59 | 89 | 10 | 152 | 40 | 118 | 0 |
-| Estaciones de bomberos (`bomberos`) | 19 | 12 | 7 | 0 | 19 | 13 | 6 | 0 |
-| Equipamientos culturales (`cultural`) | 11 | 4 | 5 | 2 | 9 | 7 | 4 | 0 |
-| Estaciones troncales de TransMilenio (`transmilenio`) | 152 | 1 | 0 | 151 | 12 | 0 | 0 | 152 |
-| Estaciones de la Línea 1 del Metro (`metro`) | 16 | 0 | 0 | 16 | 2 | 0 | 0 | 16 |
+| Tipo (`subtipo`) | Lugares | Adentro | A 30 m o menos | Sueltos | Con manzana | Dirección: casa | No casa | Solo Catastro | Sin dato |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Instituciones de salud (IPS) (`ips`) | 3.059 | 2.128 | 846 | 85 | 2.990 | 0 | 0 | 3.001 | 58 |
+| Sedes de colegio (`colegio`) | 2.211 | 911 | 1.256 | 44 | 2.119 | 1.662 | 547 | 0 | 2 |
+| Estaciones de policía (`policia`) | 21 | 14 | 7 | 0 | 20 | 12 | 9 | 0 | 0 |
+| CAI (`cai`) | 158 | 59 | 89 | 10 | 152 | 40 | 118 | 0 | 0 |
+| Estaciones de bomberos (`bomberos`) | 19 | 12 | 7 | 0 | 19 | 13 | 6 | 0 | 0 |
+| Equipamientos culturales (`cultural`) | 11 | 4 | 5 | 2 | 9 | 7 | 4 | 0 | 0 |
+| Estaciones troncales de TransMilenio (`transmilenio`) | 152 | 1 | 0 | 151 | 12 | 0 | 0 | 0 | 152 |
+| Estaciones de la Línea 1 del Metro (`metro`) | 16 | 0 | 0 | 16 | 2 | 0 | 0 | 0 | 16 |
 
 ### La revisión de la dirección
 
@@ -173,7 +173,8 @@ Las dos direcciones se llevan a una sola forma (`scripts/ciudad-liviana/direccio
 
 - `casa`: una de esas placas dice lo mismo (1.558 con una placa del mismo lote y 176 con una a 30 m o menos). `direccion_catastro` trae esa placa: la vía (PDONVIAL) y el número (PDOTEXTO), con # y - para leerla.
 - `no-casa`: la fuente trae dirección, pero ninguna placa cercana dice lo mismo. No quiere decir que esté mal: puede ser otra entrada del predio, una avenida con nombre («Avenida Chile») que no se traduce a número, una dirección escrita de otra forma o un cruce de vías. Casi todos los CAI quedan así: su dirección suele ser un cruce («KR 4 CL 187A»), no una placa. Se muestra con ese aviso.
-- `sin-dato`: no hay dirección para revisar. Las estaciones de TransMilenio y del metro quedan todas así: sus fuentes no publican dirección.
+- `solo-catastro` (v1.4): la fuente no publica dirección, así que no hay nada que revisar; `direccion_catastro` trae la placa de Catastro del predio y `direccion_fuente` va vacía. Es la placa del lote de su construcción (la más cercana al punto, si el lote tiene varias): 2.956; o, si el lote no tiene placa, la más cercana a 30 m o menos del punto: 45. Así quedan las IPS: la capa de donde salieron dejó de responder («Layer not found») en diciembre de 2026 y la copia que conserva el gemelo, del 23 de noviembre, no trae dirección. El visor lo dice: «Dirección según Catastro (la fuente no la publica)».
+- `sin-dato`: no hay dirección. Las estaciones de TransMilenio y del metro quedan todas así: sus fuentes no publican dirección; tampoco 58 de salud, que no tienen placa en su lote ni a 30 m o menos.
 
 ## Límites
 
@@ -181,7 +182,6 @@ Las dos direcciones se llevan a una sola forma (`scripts/ciudad-liviana/direccio
 - Los paraderos del SITP no entran: son más de 7.000 puntos y llenarían el mapa. Quedan para después.
 - La categoría sale de los puntos de lugares pegados a la construcción, no del uso de Catastro: tres ópticas en un centro comercial le dan «salud» a la construcción. El uso del lote va aparte, en `u`, para que el visor decida.
 - No se extiende un equipamiento a las demás construcciones de su lote (la regla «mismo lote» no está en el contrato): en una sede con varias construcciones se pinta solo la que tiene el punto.
-- **Sin dirección de salud.** El 2026-12-03, cuando se pidieron las direcciones, el servicio de mapas de esa capa no respondió ninguna consulta (ni siquiera contar), y el archivo que está en su ficha del portal trae teléfonos y correos, así que no se bajó. Sus equipamientos quedan con `sin-dato` aunque la fuente sí publica dirección: hay que volver a correr `npm run ciudad-liviana -- --bajar` cuando responda.
 - No se pudo unir la dirección de 2 de colegios: su punto cambió entre la copia de la ciudad y el día en que se pidió la dirección. Quedan con `sin-dato`.
 - Las placas del archivo (versión 10.26) no son la misma foto que el servicio de mapas (los límites de la ficha `catastro-placa-domiciliaria` dicen cuántas cuenta cada uno). Algunas placas no traen una dirección de la malla («MJ», «IN 8») y no se usan para comparar.
 - La altura de los árboles es la que publica el Jardín Botánico en su censo; no se midió de nuevo.

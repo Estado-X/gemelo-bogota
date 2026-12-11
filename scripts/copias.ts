@@ -28,6 +28,7 @@ import { join } from "node:path";
 import { ARCHIVO_AGENDA, ARCHIVO_CORTES, CARPETA_COPIAS, type ArchivoAgenda, type ArchivoCortes, type EventoAgenda } from "../src/ciudad-liviana";
 import { RAIZ } from "../src/datos";
 import { armarEvento, leerDetalle, leerTarjetas, ordenarEventos, sigueVigente, tarjetaVencida, URL_AGENDA, type DetalleAgenda } from "./copias/agenda";
+import { soloCambiaLaHora } from "./copias/cambio";
 import { armarCorte, corteVigente, esPaginaDeBloqueo, leerCortes, URL_CORTES } from "./copias/cortes";
 import { dormir, pedirPagina } from "./copias/red";
 import { decodificarPagina, hoyEnBogota } from "./copias/texto";
@@ -57,13 +58,26 @@ const carpeta = join(RAIZ, CARPETA_COPIAS);
 
 const NOTA = "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página.";
 
-/** Escribe primero a un archivo temporal y luego lo cambia de nombre: si algo se cae a medias, la copia anterior queda entera. */
-async function guardar(archivo: string, datos: unknown): Promise<void> {
+/**
+ * Escribe primero a un archivo temporal y luego lo cambia de nombre: si algo se cae a medias, la copia anterior
+ * queda entera. Si la copia nueva es igual a la anterior salvo la hora, no escribe nada y devuelve `false`.
+ */
+async function guardar(archivo: string, datos: unknown): Promise<boolean> {
   const ruta = join(carpeta, archivo);
+  let anterior: unknown = null;
+  try {
+    anterior = JSON.parse(await readFile(ruta, "utf8"));
+  } catch {
+    // No hay copia anterior (o no se pudo leer): se escribe la nueva.
+  }
+  if (soloCambiaLaHora(anterior, datos)) return false;
   await mkdir(carpeta, { recursive: true });
   await writeFile(`${ruta}.tmp`, `${JSON.stringify(datos, null, 2)}\n`, "utf8");
   await rename(`${ruta}.tmp`, ruta);
+  return true;
 }
+
+const IGUAL = " Igual a la copia anterior: el archivo no se reescribe.";
 
 async function leerIndice<T>(archivo: string): Promise<T> {
   try {
@@ -111,9 +125,9 @@ async function copiarAgenda(): Promise<string> {
     origen: { fuente: "alcaldia-agenda-cultural", nombre: "Agenda cultural de Bogotá (bogota.gov.co)", url: URL_AGENDA, copiada: new Date().toISOString(), nota: NOTA },
     eventos: ordenarEventos(eventos),
   };
-  if (escribir) await guardar(ARCHIVO_AGENDA, archivo);
+  const igual = escribir && !(await guardar(ARCHIVO_AGENDA, archivo));
   const ubicados = eventos.filter((e) => e.lon !== null).length;
-  return `Agenda: ${tarjetas.length} tarjetas, ${tarjetas.length - eventos.length} ya terminaron, ${eventos.length} eventos vigentes, ${ubicados} ubicados en el mapa (${abiertas} páginas abiertas${fallidas ? `, ${fallidas} fallaron` : ""}).`;
+  return `Agenda: ${tarjetas.length} tarjetas, ${tarjetas.length - eventos.length} ya terminaron, ${eventos.length} eventos vigentes, ${ubicados} ubicados en el mapa (${abiertas} páginas abiertas${fallidas ? `, ${fallidas} fallaron` : ""}).${igual ? IGUAL : ""}`;
 }
 
 async function copiarCortes(): Promise<string> {
@@ -147,9 +161,9 @@ async function copiarCortes(): Promise<string> {
     },
     cortes,
   };
-  if (escribir) await guardar(ARCHIVO_CORTES, archivo);
+  const igual = escribir && !(await guardar(ARCHIVO_CORTES, archivo));
   const ubicados = cortes.filter((c) => c.lon !== null).length;
-  return `Cortes de agua: ${filas.length} en la tabla, ${cortes.length} todavía no terminan, ${ubicados} ubicados por barrio.`;
+  return `Cortes de agua: ${filas.length} en la tabla, ${cortes.length} todavía no terminan, ${ubicados} ubicados por barrio.${igual ? IGUAL : ""}`;
 }
 
 const tareas: Array<[string, () => Promise<string>]> = [];

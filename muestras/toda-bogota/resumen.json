@@ -307,8 +307,8 @@
   },
   "equipamientos": {
     "archivo": "equipamientos.json",
-    "bytes": 2005778,
-    "sha256": "481206a89546d63b01e51d34980884e00a03e1b6cf45db71d2ef43ace4fd4896",
+    "bytes": 2063501,
+    "sha256": "72c1b0aa8675762e5e224a595bdd3e83770e5d2d99069de4adb4cd0455175cff",
     "total": 5647,
     "varias_construcciones": 13,
     "por_categoria": {
@@ -320,7 +320,8 @@
         "con_manzana": 2990,
         "casa": 0,
         "no_casa": 0,
-        "sin_dato": 3059
+        "solo_catastro": 3001,
+        "sin_dato": 58
       },
       "educacion": {
         "total": 2211,
@@ -330,6 +331,7 @@
         "con_manzana": 2119,
         "casa": 1662,
         "no_casa": 547,
+        "solo_catastro": 0,
         "sin_dato": 2
       },
       "seguridad": {
@@ -340,6 +342,7 @@
         "con_manzana": 191,
         "casa": 65,
         "no_casa": 133,
+        "solo_catastro": 0,
         "sin_dato": 0
       },
       "cultura": {
@@ -350,6 +353,7 @@
         "con_manzana": 9,
         "casa": 7,
         "no_casa": 4,
+        "solo_catastro": 0,
         "sin_dato": 0
       },
       "movilidad": {
@@ -360,6 +364,7 @@
         "con_manzana": 14,
         "casa": 0,
         "no_casa": 0,
+        "solo_catastro": 0,
         "sin_dato": 168
       }
     },
@@ -372,7 +377,8 @@
         "con_manzana": 2990,
         "casa": 0,
         "no_casa": 0,
-        "sin_dato": 3059
+        "solo_catastro": 3001,
+        "sin_dato": 58
       },
       "colegio": {
         "total": 2211,
@@ -382,6 +388,7 @@
         "con_manzana": 2119,
         "casa": 1662,
         "no_casa": 547,
+        "solo_catastro": 0,
         "sin_dato": 2
       },
       "policia": {
@@ -392,6 +399,7 @@
         "con_manzana": 20,
         "casa": 12,
         "no_casa": 9,
+        "solo_catastro": 0,
         "sin_dato": 0
       },
       "cai": {
@@ -402,6 +410,7 @@
         "con_manzana": 152,
         "casa": 40,
         "no_casa": 118,
+        "solo_catastro": 0,
         "sin_dato": 0
       },
       "bomberos": {
@@ -412,6 +421,7 @@
         "con_manzana": 19,
         "casa": 13,
         "no_casa": 6,
+        "solo_catastro": 0,
         "sin_dato": 0
       },
       "cultural": {
@@ -422,6 +432,7 @@
         "con_manzana": 9,
         "casa": 7,
         "no_casa": 4,
+        "solo_catastro": 0,
         "sin_dato": 0
       },
       "transmilenio": {
@@ -432,6 +443,7 @@
         "con_manzana": 12,
         "casa": 0,
         "no_casa": 0,
+        "solo_catastro": 0,
         "sin_dato": 152
       },
       "metro": {
@@ -442,6 +454,7 @@
         "con_manzana": 2,
         "casa": 0,
         "no_casa": 0,
+        "solo_catastro": 0,
         "sin_dato": 16
       }
     },
@@ -457,20 +470,25 @@
       "casa_mismo_lote": 1558,
       "casa_a_30_m": 176,
       "no_casa": 684,
-      "sin_dato": 3229,
-      "sin_unir": 3061,
+      "solo_catastro_mismo_lote": 2956,
+      "solo_catastro_a_30_m": 45,
+      "sin_dato": 228,
+      "sin_unir": 2,
       "sin_placas_cerca": 85,
       "sin_unir_por_capa": {
-        "salud": 3059,
         "colegios": 2
       },
       "sin_campo_direccion": {
         "estaciones-transmilenio": 152,
         "metro-estaciones": 16
       },
-      "capas_sin_bajar": [
+      "solo_catastro_capas": [
         "salud"
       ],
+      "solo_catastro_sin_placa": {
+        "salud": 58
+      },
+      "capas_sin_bajar": [],
       "placas": {
         "archivo": "crudos/placas.ndjson",
         "placas": 1804263,

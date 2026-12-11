@@ -1,6 +1,6 @@
 # Para agentes de IA que trabajan en este repositorio
 
-Este repositorio es el Gemelo de Bogotá, versión 1.3: toda la ciudad en 3D dentro del repositorio, en cuatro archivos más `servicios.json`, un visor de una pantalla (en computador y en celular, con una parte «En vivo») y «Pregúntale a Bogotá», un conector para asistentes de IA. Si eres un agente de IA (Claude, Codex, Gemini, Cursor, Copilot u otro), sigue estas reglas además de las instrucciones de la persona que te pidió el trabajo. Valen igual para todos los asistentes: ninguno tiene reglas aparte.
+Este repositorio es el Gemelo de Bogotá, versión 1.4: toda la ciudad en 3D dentro del repositorio, en cuatro archivos más `servicios.json`, un visor de una pantalla (en computador y en celular, con una parte «En vivo») y «Pregúntale a Bogotá», un conector para asistentes de IA. Si eres un agente de IA (Claude, Codex, Gemini, Cursor, Copilot u otro), sigue estas reglas además de las instrucciones de la persona que te pidió el trabajo. Valen igual para todos los asistentes: ninguno tiene reglas aparte.
 
 Es una **propuesta de Estado X para Croma, no un producto de Croma.** No escribas como si Croma lo hubiera hecho, aprobado o publicado.
 

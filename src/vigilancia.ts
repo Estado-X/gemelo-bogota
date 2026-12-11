@@ -195,6 +195,8 @@ export function informe({ ahora, mediciones, fuentes, anterior, limiteMs, pausaM
     "",
     `Lo genera \`node node_modules/tsx/dist/cli.mjs scripts/vigilar-fuentes.ts\` y no se edita a mano. Última revisión: ${horaDeBogota(ahora)} (hora de Bogotá).`,
     "",
+    "Se corre a mano desde un computador en Colombia (`npm run vigilar`), no en GitHub: varios servidores del Distrito y del DANE no les contestan a servidores de fuera del país.",
+    "",
     `**${mediciones.length} fuentes** · ${responden} responden · ${mediciones.length - responden} no responden · ${v.cayeron.length} dejaron de responder · ${v.volvieron.length} volvieron a responder.`,
     "",
     `Cada fuente se prueba con una petición liviana: la ficha JSON si es un servicio de mapas ArcGIS, y solo los encabezados (o un byte) si es una descarga. No se baja ningún dato. Hay una pausa de ${pausaMs / 1000} s entre peticiones, un tiempo límite de ${limiteMs / 1000} s y un reintento antes de dar una fuente por caída. Responder aquí no prueba que sus datos sean buenos ni frescos: eso lo dice el [catálogo](CATALOGO.md).`,

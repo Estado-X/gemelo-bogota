@@ -242,6 +242,13 @@ test("la dirección dice su revisión en palabras claras", () => {
   assert.equal(textoDeDireccion({ revision: "casa", direccion_fuente: "Cl 1", direccion_catastro: null }).direccion, "Cl 1");
   // Un texto vacío no es una dirección.
   assert.equal(textoDeDireccion({ revision: "no-casa", direccion_fuente: "  ", direccion_catastro: null }).estado, "sin-dato");
+  // v1.4: la fuente no publica dirección (las IPS) y se muestra la placa de Catastro del predio, sin decir que se revisó.
+  assert.deepEqual(textoDeDireccion({ revision: "solo-catastro", direccion_fuente: null, direccion_catastro: "CL 72 # 10 - 34" }), {
+    direccion: "CL 72 # 10 - 34",
+    nota: "Dirección según Catastro (la fuente no la publica)",
+    estado: "catastro",
+  });
+  assert.equal(textoDeDireccion({ revision: "solo-catastro", direccion_fuente: null, direccion_catastro: null }).estado, "sin-dato");
 });
 
 test("altura, pisos y uso de una construcción gris", () => {

@@ -1,5 +1,5 @@
 /**
- * Contrato de la ciudad liviana (v1.3).
+ * Contrato de la ciudad liviana (v1.4).
  *
  * Toda Bogotá en 3D cabe en cuatro archivos dentro del repositorio, para que quien lo clone la vea
  * sin cuenta, sin llaves y sin la copia completa de la ciudad:
@@ -14,7 +14,9 @@
  *    amenazas del POT con su categoría y el trazado de la Línea 1 del Metro.
  *  - `equipamientos.json`: los lugares por bloques (educación, salud, seguridad y emergencias,
  *    movilidad, cultura) con su nombre oficial, su tipo, su dirección revisada contra las placas
- *    de Catastro y su manzana. El visor los dibuja como puntos de color y pinta su edificio.
+ *    de Catastro y su manzana. El visor los dibuja como puntos de color y pinta su edificio. Desde la
+ *    v1.4, los lugares cuya fuente no publica dirección (hoy, las IPS) llevan la de la placa de Catastro
+ *    de su predio, con `revision: "solo-catastro"`.
  *
  * Los tres PMTiles traen en sus metadatos `fuentes`: una lista de
  * `{ id, nombre, bajada, licencia, url }` (la forma de `ArchivoEquipamientos.fuentes`), con cada
@@ -238,7 +240,14 @@ export type RevisionDireccion =
   /** La fuente no trae dirección. */
   | "sin-dato"
   /** v1.3: la fuente trae dirección, pero no se revisó contra las placas (los lugares de `servicios.json`). */
-  | "sin-revisar";
+  | "sin-revisar"
+  /**
+   * v1.4: la fuente no publica dirección; es la placa de Catastro del predio. `direccion_fuente` es null y
+   * `direccion_catastro` trae la placa del lote de su construcción (la más cercana al punto, si hay varias) o, si el
+   * lote no tiene placa, la más cercana a 30 m o menos del punto. Si no hay ninguna, el lugar queda `sin-dato`.
+   * Hoy la llevan las IPS (`sds-ips-salud`): la copia que conserva el gemelo no trae dirección y la capa ya no responde.
+   */
+  | "solo-catastro";
 
 export interface Equipamiento {
   /** Id estable dentro del archivo. */
@@ -261,7 +270,7 @@ export interface Equipamiento {
   manzana: string | null;
   /** La dirección como la publica la fuente, o null. */
   direccion_fuente: string | null;
-  /** La dirección de la placa de Catastro que casó, o null. */
+  /** La dirección de la placa de Catastro que casó (`casa`) o la del predio (`solo-catastro`), o null. */
   direccion_catastro: string | null;
   revision: RevisionDireccion;
 }

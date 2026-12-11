@@ -14,6 +14,8 @@ interface Conteo {
   suelto: number;
   casa: number;
   no_casa: number;
+  /** v1.4: la fuente no publica dirección y va la placa de Catastro del predio. */
+  solo_catastro: number;
   sin_dato: number;
   con_manzana: number;
 }
@@ -69,7 +71,7 @@ const NOMBRE_SUBTIPO: Record<string, string> = {
   transmilenio: "Estaciones troncales de TransMilenio",
   metro: "Estaciones de la Línea 1 del Metro",
 };
-const fila = (nombre: string, v: Conteo) => `| ${nombre} | ${miles(v.total)} | ${miles(v.adentro)} | ${miles(v.a_30_m)} | ${miles(v.suelto)} | ${miles(v.con_manzana)} | ${miles(v.casa)} | ${miles(v.no_casa)} | ${miles(v.sin_dato)} |`;
+const fila = (nombre: string, v: Conteo) => `| ${nombre} | ${miles(v.total)} | ${miles(v.adentro)} | ${miles(v.a_30_m)} | ${miles(v.suelto)} | ${miles(v.con_manzana)} | ${miles(v.casa)} | ${miles(v.no_casa)} | ${miles(v.solo_catastro)} | ${miles(v.sin_dato)} |`;
 const NOMBRE_AMENAZA: Record<IdAmenaza, string> = {
   inundacion: "Inundación por desbordamiento",
   jarillon: "Inundación por rompimiento de jarillón",
@@ -89,6 +91,9 @@ export function escribirLeeme(d: DatosLeeme): string {
     sin_unir_por_capa?: Record<string, number>;
     casa_mismo_lote?: number;
     casa_a_30_m?: number;
+    solo_catastro_mismo_lote?: number;
+    solo_catastro_a_30_m?: number;
+    solo_catastro_sin_placa?: Record<string, number>;
     placas?: { placas: number; publicado: string; bajada: string };
     capas?: Record<string, { bajada: string }>;
   };
@@ -106,7 +111,7 @@ export function escribirLeeme(d: DatosLeeme): string {
   l.push(
     "# Toda Bogotá, liviana",
     "",
-    "Toda Bogotá en 3D en cuatro archivos, para que quien clone el repositorio la vea sin cuenta, sin llaves y sin bajar la copia completa de la ciudad. Los arma `npm run ciudad-liviana` (`scripts/ciudad-liviana.ts`) con la copia de la ciudad que baja `npm run ciudad`, y los lee el visor (`visor/`). El contrato entre los dos está en `src/ciudad-liviana.ts` (versión 1.1).",
+    "Toda Bogotá en 3D en cuatro archivos, para que quien clone el repositorio la vea sin cuenta, sin llaves y sin bajar la copia completa de la ciudad. Los arma `npm run ciudad-liviana` (`scripts/ciudad-liviana.ts`) con la copia de la ciudad que baja `npm run ciudad`, y los lee el visor (`visor/`). El contrato entre los dos está en `src/ciudad-liviana.ts` (versión 1.4).",
     "",
     `**No son datos en vivo.** Son una foto: las construcciones y los predios de Catastro de la versión 10.26 (publicada en noviembre de 2026), el censo del arbolado publicado en octubre de 2026, y los parques, la estructura ecológica, el agua, el estrato, las amenazas del POT, el trazado del metro, los lugares y sus direcciones bajados entre noviembre y diciembre de 2026. Este archivo se generó el ${d.generado.slice(0, 10)}.`,
     "",
@@ -212,15 +217,15 @@ export function escribirLeeme(d: DatosLeeme): string {
     "",
     `La manzana es el código del lote de su construcción (los 9 primeros dígitos de LOTECODIGO: sector y manzana), comprobado contra la capa de manzanas de Catastro: ${miles(d.equipamientos.manzana.lote_y_capa)} casaron con una manzana de la capa que está a ${LIMITE_CERCANIA_M} m o menos del punto y ${miles(d.equipamientos.manzana.lote_lejos)} con una más lejana. En ${miles(d.equipamientos.manzana.lote_sin_manzana)} el código del lote no está en la capa: esos, y los de una construcción sin código de lote, llevan la manzana donde cae su construcción, la misma \`m\` de las teselas (${miles(d.equipamientos.manzana.por_construccion)}). Los sueltos llevan la manzana que contiene su punto (${miles(d.equipamientos.manzana.por_punto)}). ${miles(d.equipamientos.manzana.ninguna)} se quedaron sin manzana.`,
     "",
-    "| Bloque | Lugares | Adentro | A 30 m o menos | Sueltos | Con manzana | Dirección: casa | No casa | Sin dato |",
-    "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    "| Bloque | Lugares | Adentro | A 30 m o menos | Sueltos | Con manzana | Dirección: casa | No casa | Solo Catastro | Sin dato |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ...cats.map(([c, v]) => fila(NOMBRE[c] ?? c, v)),
-    `| **Todos** | ${miles(suma("total"))} | ${miles(suma("adentro"))} | ${miles(suma("a_30_m"))} | ${miles(suma("suelto"))} | ${miles(suma("con_manzana"))} | ${miles(suma("casa"))} | ${miles(suma("no_casa"))} | ${miles(suma("sin_dato"))} |`,
+    `| **Todos** | ${miles(suma("total"))} | ${miles(suma("adentro"))} | ${miles(suma("a_30_m"))} | ${miles(suma("suelto"))} | ${miles(suma("con_manzana"))} | ${miles(suma("casa"))} | ${miles(suma("no_casa"))} | ${miles(suma("solo_catastro"))} | ${miles(suma("sin_dato"))} |`,
     "",
     "Por tipo de lugar:",
     "",
-    "| Tipo (`subtipo`) | Lugares | Adentro | A 30 m o menos | Sueltos | Con manzana | Dirección: casa | No casa | Sin dato |",
-    "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    "| Tipo (`subtipo`) | Lugares | Adentro | A 30 m o menos | Sueltos | Con manzana | Dirección: casa | No casa | Solo Catastro | Sin dato |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ...Object.entries(d.equipamientos.por_subtipo).map(([t, v]) => fila(`${NOMBRE_SUBTIPO[t] ?? t} (\`${t}\`)`, v)),
     "",
     "### La revisión de la dirección",
@@ -231,7 +236,8 @@ export function escribirLeeme(d: DatosLeeme): string {
     "",
     `- \`casa\`: una de esas placas dice lo mismo (${miles(dir.casa_mismo_lote ?? 0)} con una placa del mismo lote y ${miles(dir.casa_a_30_m ?? 0)} con una a ${LIMITE_CERCANIA_M} m o menos). \`direccion_catastro\` trae esa placa: la vía (PDONVIAL) y el número (PDOTEXTO), con # y - para leerla.`,
     "- `no-casa`: la fuente trae dirección, pero ninguna placa cercana dice lo mismo. No quiere decir que esté mal: puede ser otra entrada del predio, una avenida con nombre («Avenida Chile») que no se traduce a número, una dirección escrita de otra forma o un cruce de vías. Casi todos los CAI quedan así: su dirección suele ser un cruce («KR 4 CL 187A»), no una placa. Se muestra con ese aviso.",
-    "- `sin-dato`: no hay dirección para revisar. Las estaciones de TransMilenio y del metro quedan todas así: sus fuentes no publican dirección.",
+    `- \`solo-catastro\` (v1.4): la fuente no publica dirección, así que no hay nada que revisar; \`direccion_catastro\` trae la placa de Catastro del predio y \`direccion_fuente\` va vacía. Es la placa del lote de su construcción (la más cercana al punto, si el lote tiene varias): ${miles(dir.solo_catastro_mismo_lote ?? 0)}; o, si el lote no tiene placa, la más cercana a ${LIMITE_CERCANIA_M} m o menos del punto: ${miles(dir.solo_catastro_a_30_m ?? 0)}. Así quedan las IPS: la capa de donde salieron dejó de responder («Layer not found») en diciembre de 2026 y la copia que conserva el gemelo, del 23 de noviembre, no trae dirección. El visor lo dice: «Dirección según Catastro (la fuente no la publica)».`,
+    `- \`sin-dato\`: no hay dirección. Las estaciones de TransMilenio y del metro quedan todas así: sus fuentes no publican dirección${Object.keys(dir.solo_catastro_sin_placa ?? {}).length > 0 ? `; tampoco ${Object.entries(dir.solo_catastro_sin_placa ?? {}).map(([c, n]) => `${miles(n)} de ${c}`).join(" ni ")}, que no tienen placa en su lote ni a ${LIMITE_CERCANIA_M} m o menos` : ""}.`,
     "",
     "## Límites",
     "",

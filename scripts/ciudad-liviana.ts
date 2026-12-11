@@ -1,5 +1,5 @@
 /**
- * La ciudad liviana (v1.1): toda Bogotá en 3D dentro del repositorio, en cuatro archivos (`src/ciudad-liviana.ts`).
+ * La ciudad liviana (v1.4): toda Bogotá en 3D dentro del repositorio, en cuatro archivos (`src/ciudad-liviana.ts`).
  *
  *  1. `muestras/toda-bogota/bogota.pmtiles`: las 2,4 millones de construcciones de Catastro, en teselas
  *     vectoriales de los niveles 11 a 15 (una capa, `construcciones`), con solo `a`, `c`, `u`, `e`, `m`, `s` y `x`.
@@ -16,8 +16,13 @@
  *   npm run ciudad-liviana -- --solo-teselas   solo el archivo de las construcciones
  *   npm run ciudad-liviana -- --solo-verde     solo el archivo de lo verde (se puede juntar con --solo-capas)
  *   npm run ciudad-liviana -- --solo-capas     solo el archivo de las amenazas y el metro
+ *   npm run ciudad-liviana -- --solo-direcciones   solo las direcciones de `equipamientos.json` (v1.4)
  *
  * Con --solo-verde o --solo-capas se actualiza su parte de `resumen.json`; el LEEME se rehace con la corrida completa.
+ * Con --solo-direcciones se reescribe solo `equipamientos.json`: los lugares, sus ids, su construcción y su manzana
+ * quedan como están, y se vuelve a revisar su dirección contra las placas que ya están en `crudos/` (sin tráfico).
+ * No toca los PMTiles, ni `resumen.json`, ni el LEEME: esos dos siguen hablando del archivo anterior hasta la
+ * próxima corrida completa.
  *
  * Usa lo que ya hace el repositorio: el uso del lote sale de la tabla «Predios» (`src/edificios.ts`, como en
  * `npm run calcular`) y cada equipamiento se pega a la construcción que lo contiene o a la más cercana a 30 m
@@ -68,7 +73,7 @@ import { CENTRO, envolver } from "../src/zona";
 import { aMercator, cortarPoligonos, escribirTesela, type ElementoDeTesela, type Poligono } from "./ciudad-liviana/mvt";
 import { escribirPmtiles, type TeselaParaArchivo } from "./ciudad-liviana/pmtiles";
 import { ListaF64, ListaI32 } from "./ciudad-liviana/memoria";
-import { revisarDirecciones, bajarDirecciones, PLACAS, type ResultadoDirecciones } from "./ciudad-liviana/direcciones-bajar";
+import { revisarDirecciones, bajarDirecciones, PLACAS, SOLO_CATASTRO, type ResultadoDirecciones } from "./ciudad-liviana/direcciones-bajar";
 import { escribirLeeme } from "./ciudad-liviana/leeme";
 import { armarVerde, type ResumenVerde } from "./ciudad-liviana/verde";
 import { CAPAS_EQUIPAMIENTO } from "./ciudad-liviana/lugares";
@@ -79,6 +84,7 @@ const BAJAR = process.argv.includes("--bajar");
 const SOLO_TESELAS = process.argv.includes("--solo-teselas");
 const SOLO_VERDE = process.argv.includes("--solo-verde");
 const SOLO_CAPAS = process.argv.includes("--solo-capas");
+const SOLO_DIRECCIONES = process.argv.includes("--solo-direcciones");
 const log = (texto: string) => console.log(`${new Date().toISOString().slice(11, 19)} ${texto}`);
 const miles = (n: number) => n.toLocaleString("es-CO");
 const CARPETA = join(RAIZ, CARPETA_CIUDAD_LIVIANA);
@@ -111,6 +117,137 @@ const capaDe = (id: string): CapaBajada => {
 };
 await mkdir(CARPETA, { recursive: true });
 const mib = (bytes: number) => bytes / 1024 / 1024;
+
+/** Escribe `equipamientos.json`: un lugar por línea, que se lee igual como JSON y deja ver los cambios por renglón. */
+async function escribirEquipamientos(salida: ArchivoEquipamientos): Promise<string> {
+  const cabeza = JSON.stringify({ ...salida, equipamientos: [] }).replace(/\]\}$/, "");
+  const texto = `${cabeza}\n${salida.equipamientos.map((e) => JSON.stringify(e)).join(",\n")}\n]}\n`;
+  JSON.parse(texto); // que siga siendo JSON
+  await writeFile(join(CARPETA, ARCHIVO_EQUIPAMIENTOS), texto);
+  return texto;
+}
+
+const huella = async (nombre: string) => createHash("sha256").update(await readFile(join(CARPETA, nombre))).digest("hex");
+
+/** Cuántos lugares hay por bloque y por tipo, cómo quedaron pegados a su construcción y cómo quedó su dirección (para `resumen.json`). */
+function contarLugares(lista: readonly Equipamiento[]) {
+  const contar = (de: readonly Equipamiento[]) => {
+    const cuenta = (f: (e: Equipamiento) => boolean) => de.filter(f).length;
+    return { total: de.length, adentro: cuenta((e) => e.como === "adentro"), a_30_m: cuenta((e) => e.como === "a-30-m"), suelto: cuenta((e) => e.como === "suelto"), con_manzana: cuenta((e) => e.manzana !== null), casa: cuenta((e) => e.revision === "casa"), no_casa: cuenta((e) => e.revision === "no-casa"), solo_catastro: cuenta((e) => e.revision === "solo-catastro"), sin_dato: cuenta((e) => e.revision === "sin-dato") };
+  };
+  return {
+    // Solo los bloques que tienen lugares en este archivo: «servicios» (v1.3) vive en `servicios.json`.
+    por_categoria: Object.fromEntries((Object.keys(BIT_CATEGORIA) as IdCategoriaLiviana[]).filter((c) => lista.some((e) => e.categoria === c)).map((c) => [c, contar(lista.filter((e) => e.categoria === c))])),
+    por_subtipo: Object.fromEntries(CAPAS_EQUIPAMIENTO.map(({ subtipo }) => [subtipo, contar(lista.filter((e) => e.subtipo === subtipo))])),
+  };
+}
+
+/** Las fuentes que lista el LEEME, con su fecha y cómo se bajó cada una. */
+function fuentesDelLeeme(fuentes: ArchivoEquipamientos["fuentes"], resumenDirecciones: ResultadoDirecciones["resumen"]) {
+  const licencia = (id: string) => capaDe(id).licencia;
+  const dirBajada = (capa: string) => {
+    const c = (resumenDirecciones.capas as Record<string, { bajada: string }> | undefined)?.[capa];
+    return c ? `; la dirección, el ${c.bajada.slice(0, 10)}` : "; la dirección no se pudo pedir";
+  };
+  const placas = resumenDirecciones.placas as { bajada: string; publicado: string } | undefined;
+  const arbolado = capaDe("arbolado");
+  return [
+    { id: "catastro-construccion", nombre: "Construcciones (Catastro)", fecha: `publicada el ${capaDe("construcciones").origen.publicado ?? "[sin fecha]"}`, como: "El archivo completo del portal de datos abiertos (versión 10.26)", licencia: licencia("construcciones") },
+    { id: "catastro-predios", nombre: "Predios: uso de cada predio (Catastro)", fecha: `publicada el ${capaDe("predios").origen.publicado ?? "[sin fecha]"}`, como: "El archivo completo del portal (versión 10.26): código de lote, uso y área", licencia: licencia("predios") },
+    { id: "catastro-manzana", nombre: "Manzanas catastrales", fecha: `bajada el ${capaDe("manzanas").bajada.slice(0, 10)}`, como: "El servicio de mapas, por páginas", licencia: licencia("manzanas") },
+    { id: "jbb-arbolado-urbano", nombre: "Arbolado urbano (Jardín Botánico)", fecha: `publicado el ${arbolado.origen.publicado ?? "[sin fecha]"}`, como: "El archivo completo del portal: especie y altura", licencia: licencia("arbolado") },
+    { id: "idrd-parques", nombre: "Parques (IDRD)", fecha: `bajada el ${capaDe("parques").bajada.slice(0, 10)}`, como: "El servicio de mapas, por páginas: nombre y tipo", licencia: licencia("parques") },
+    { id: "sdp-estructura-ecologica-principal", nombre: "Estructura ecológica principal (POT)", fecha: `bajada el ${capaDe("estructura-ecologica").bajada.slice(0, 10)}`, como: "El servicio de mapas, por páginas: componente, categoría, elemento y nombre", licencia: licencia("estructura-ecologica") },
+    { id: "eaab-cuerpos-de-agua", nombre: "Cuerpos de agua (Acueducto)", fecha: `bajada el ${capaDe("cuerpos-de-agua").bajada.slice(0, 10)}`, como: "El servicio de mapas, por páginas: nombre y tipo (un código)", licencia: licencia("cuerpos-de-agua") },
+    { id: "sdp-estratificacion-manzana", nombre: "Estratificación por manzana (Planeación)", fecha: `bajada el ${capaDe("estratificacion").bajada.slice(0, 10)}`, como: "El servicio de datos abiertos de Planeación, por páginas: solo el código de la manzana y su estrato, sin formas", licencia: licencia("estratificacion") },
+    ...AMENAZAS.map((a) => ({
+      id: capaDe(a.capa).fuente,
+      nombre: `${capaDe(a.capa).nombre} (POT)`,
+      fecha: `bajada el ${capaDe(a.capa).bajada.slice(0, 10)}`,
+      como: "El servicio de mapas del POT, por páginas: la categoría de la amenaza (y la clase de suelo), con los bordes simplificados a unos 3 m por el servidor",
+      licencia: licencia(a.capa),
+    })),
+    { id: "metro-linea1-trazado", nombre: "Trazado de la Línea 1 del Metro", fecha: `bajada el ${capaDe("metro-linea-1").bajada.slice(0, 10)}`, como: "El servicio de mapas de Catastro: la línea y su nombre", licencia: licencia("metro-linea-1") },
+    ...CAPAS_EQUIPAMIENTO.map(({ capa, fuente, soloAdentro }) => ({
+      id: fuente,
+      nombre: fuentes.find((f) => f.id === fuente)?.nombre ?? fuente,
+      fecha: `bajada el ${capaDe(capa).bajada.slice(0, 10)}${soloAdentro ? "" : SOLO_CATASTRO.includes(capa) ? "; la dirección, de las placas de Catastro" : dirBajada(capa)}`,
+      como: soloAdentro
+        ? "El servicio de mapas, por páginas: nombre y troncal o estado; la fuente no trae dirección"
+        : SOLO_CATASTRO.includes(capa)
+          ? "El servicio de mapas, por páginas: nombre, clase y naturaleza; la copia no trae dirección y la capa ya no responde, así que va la placa de Catastro de su predio"
+          : "El servicio de mapas, por páginas: nombre y tipo; la dirección se pidió aparte, sola",
+      licencia: licencia(capa),
+    })),
+    { id: PLACAS.fuente, nombre: "Placas domiciliarias (Catastro)", fecha: placas ? `publicada el ${placas.publicado}; bajada el ${placas.bajada.slice(0, 10)}` : "[no se ha bajado]", como: "El archivo completo del portal (versión 10.26), una sola vez", licencia: PLACAS.licencia },
+  ];
+}
+
+// ───────── Solo las direcciones: equipamientos.json desde lo que ya está en el disco ─────────
+if (SOLO_DIRECCIONES) {
+  const ruta = join(CARPETA, ARCHIVO_EQUIPAMIENTOS);
+  const anterior = JSON.parse(await readFile(ruta, "utf8")) as ArchivoEquipamientos;
+  const capaDeFuente = new Map<string, string>(CAPAS_EQUIPAMIENTO.map(({ capa, fuente }) => [fuente, capa]));
+  // El orden dentro de su capa: el archivo los trae por capa, en el orden de CAPAS_EQUIPAMIENTO y de la copia.
+  const vistos = new Map<string, number>();
+  const conOrden = anterior.equipamientos.map((e) => {
+    const capa = capaDeFuente.get(e.fuente);
+    if (!capa) throw new Error(`El lugar ${e.id} viene de «${e.fuente}», que no está en CAPAS_EQUIPAMIENTO.`);
+    const orden = vistos.get(capa) ?? 0;
+    vistos.set(capa, orden + 1);
+    return { e, capa, orden };
+  });
+  // El código del lote de cada construcción con lugares: su línea en la copia de la ciudad (`edificio` = línea, desde 1).
+  log("construcciones: el código del lote de las que tienen lugares");
+  const faltan = new Set(anterior.equipamientos.flatMap((e) => (e.edificio !== null ? [e.edificio] : [])));
+  const loteDe = new Map<number, string | null>();
+  {
+    let linea = 0;
+    for await (const f of recorrerCapa(capaDe("construcciones"))) {
+      linea += 1;
+      if (!faltan.has(linea)) continue;
+      const l = f.properties?.LOTECODIGO;
+      loteDe.set(linea, typeof l === "string" && l.trim() !== "" ? l.trim() : null);
+      faltan.delete(linea);
+      if (faltan.size === 0) break;
+    }
+  }
+  if (faltan.size > 0) throw new Error(`${miles(faltan.size)} construcciones de equipamientos.json no están en la copia de la ciudad: no es la misma copia. Corre la corrida completa.`);
+  // Comprobación: la manzana de cada lugar suele ser los 9 primeros dígitos del lote de su construcción.
+  const conLote = anterior.equipamientos.filter((e) => e.edificio !== null && loteDe.get(e.edificio));
+  const casanManzana = conLote.filter((e) => e.manzana === loteDe.get(e.edificio!)!.slice(0, 9)).length;
+  log(`construcciones: ${miles(loteDe.size)} con lugares; en ${miles(casanManzana)} de ${miles(conLote.length)} lugares con lote, la manzana es la de su lote`);
+  if (conLote.length > 0 && casanManzana / conLote.length < 0.9) throw new Error("Las construcciones no cuadran con las manzanas de equipamientos.json: no es la misma copia de la ciudad.");
+
+  const direcciones = await revisarDirecciones(
+    conOrden.map(({ e, capa, orden }) => ({ capa, orden, lon: e.lon, lat: e.lat, lote: e.edificio !== null ? (loteDe.get(e.edificio) ?? null) : null })),
+    log,
+  );
+  const cambios: Record<string, number> = {};
+  const lista: Equipamiento[] = anterior.equipamientos.map((e, k) => {
+    const d = direcciones.porEquipo[k]!;
+    const nuevo: Equipamiento = { ...e, direccion_fuente: d.fuente, direccion_catastro: d.catastro, revision: d.revision };
+    if (nuevo.direccion_fuente !== e.direccion_fuente || nuevo.direccion_catastro !== e.direccion_catastro || nuevo.revision !== e.revision) cambios[e.subtipo] = (cambios[e.subtipo] ?? 0) + 1;
+    return nuevo;
+  });
+  const deDirecciones = new Set(direcciones.fuentes.map((f) => f.id));
+  const fuentes = [...anterior.fuentes.filter((f) => !deDirecciones.has(f.id)), ...direcciones.fuentes];
+  const generado = new Date().toISOString();
+  const texto = await escribirEquipamientos({ version: 2, generado, fuentes, equipamientos: lista });
+  const porRevision: Record<string, number> = {};
+  for (const e of lista) porRevision[e.revision] = (porRevision[e.revision] ?? 0) + 1;
+  log(`${ARCHIVO_EQUIPAMIENTOS}: ${miles(lista.length)} lugares; cambiaron ${JSON.stringify(cambios)}; revisión: ${JSON.stringify(porRevision)}`);
+  // La parte de equipamientos de resumen.json y el LEEME, para que sigan hablando del archivo que hay. Lo demás
+  // (construcciones, verde y capas) no cambió: se toma tal cual del resumen.
+  const actual = JSON.parse(await readFile(join(CARPETA, "resumen.json"), "utf8")) as Record<string, Record<string, unknown>>;
+  if (!actual.teselas || !actual.verde || !actual.capas || !actual.equipamientos) throw new Error("resumen.json no tiene sus cuatro partes: corre la corrida completa.");
+  const equipamientos = { ...actual.equipamientos, bytes: Buffer.byteLength(texto), sha256: await huella(ARCHIVO_EQUIPAMIENTOS), total: lista.length, ...contarLugares(lista), direcciones: direcciones.resumen };
+  await actualizarResumen({ equipamientos });
+  const datosLeeme = { generado, teselas: actual.teselas, verde: actual.verde, capas: actual.capas, equipamientos, fuentes: fuentesDelLeeme(fuentes, direcciones.resumen), pisos_alta: PISOS_ALTA };
+  await writeFile(join(CARPETA, "LEEME.md"), escribirLeeme(datosLeeme as unknown as Parameters<typeof escribirLeeme>[0]));
+  log("resumen.json (su parte de equipamientos) y LEEME.md, al día");
+  process.exit(0);
+}
 
 /** Con --solo-verde o --solo-capas: cambia solo esa parte de `resumen.json`, para que siga hablando de los archivos que hay. */
 async function actualizarResumen(partes: Record<string, unknown>): Promise<void> {
@@ -638,20 +775,10 @@ const fuentes: ArchivoEquipamientos["fuentes"] = [];
 for (const { capa, fuente } of CAPAS_EQUIPAMIENTO) fuentes.push({ ...(await fuenteDeCapa(capaDe(capa))), id: fuente });
 fuentes.push(...direcciones.fuentes);
 const salida: ArchivoEquipamientos = { version: 2, generado: new Date().toISOString(), fuentes, equipamientos: lista };
-// Un equipamiento por línea: se lee igual como JSON y los cambios se ven por renglón.
-const cabeza = JSON.stringify({ ...salida, equipamientos: [] }).replace(/\]\}$/, "");
-const textoEquipos = `${cabeza}\n${lista.map((e) => JSON.stringify(e)).join(",\n")}\n]}\n`;
-JSON.parse(textoEquipos); // que siga siendo JSON
-await writeFile(join(CARPETA, ARCHIVO_EQUIPAMIENTOS), textoEquipos);
+const textoEquipos = await escribirEquipamientos(salida);
 
 // ───────── El resumen y el LEEME ─────────
-const huella = async (nombre: string) => createHash("sha256").update(await readFile(join(CARPETA, nombre))).digest("hex");
-const contar = (de: readonly Equipamiento[]) => {
-  const cuenta = (f: (e: Equipamiento) => boolean) => de.filter(f).length;
-  return { total: de.length, adentro: cuenta((e) => e.como === "adentro"), a_30_m: cuenta((e) => e.como === "a-30-m"), suelto: cuenta((e) => e.como === "suelto"), con_manzana: cuenta((e) => e.manzana !== null), casa: cuenta((e) => e.revision === "casa"), no_casa: cuenta((e) => e.revision === "no-casa"), sin_dato: cuenta((e) => e.revision === "sin-dato") };
-};
-const porCategoria = Object.fromEntries((Object.keys(BIT_CATEGORIA) as IdCategoriaLiviana[]).map((c) => [c, contar(lista.filter((e) => e.categoria === c))]));
-const porSubtipo = Object.fromEntries(CAPAS_EQUIPAMIENTO.map(({ subtipo }) => [subtipo, contar(lista.filter((e) => e.subtipo === subtipo))]));
+const { por_categoria: porCategoria, por_subtipo: porSubtipo } = contarLugares(lista);
 const generado = salida.generado;
 if (!resumenVerde) throw new Error("Falta lo verde.");
 if (!resumenCapas) throw new Error("Faltan las capas.");
@@ -687,39 +814,7 @@ const resumen = {
 await writeFile(join(CARPETA, "resumen.json"), `${JSON.stringify(resumen, null, 2)}
 `);
 
-const licencia = (id: string) => capaDe(id).licencia;
-const dirBajada = (capa: string) => {
-  const c = (direcciones.resumen.capas as Record<string, { bajada: string }> | undefined)?.[capa];
-  return c ? `; la dirección, el ${c.bajada.slice(0, 10)}` : "; la dirección no se pudo pedir";
-};
-const placas = direcciones.resumen.placas as { bajada: string; publicado: string } | undefined;
-const arbolado = capaDe("arbolado");
-const fuentesLeeme = [
-  { id: "catastro-construccion", nombre: "Construcciones (Catastro)", fecha: `publicada el ${capaDe("construcciones").origen.publicado ?? "[sin fecha]"}`, como: "El archivo completo del portal de datos abiertos (versión 10.26)", licencia: licencia("construcciones") },
-  { id: "catastro-predios", nombre: "Predios: uso de cada predio (Catastro)", fecha: `publicada el ${capaDe("predios").origen.publicado ?? "[sin fecha]"}`, como: "El archivo completo del portal (versión 10.26): código de lote, uso y área", licencia: licencia("predios") },
-  { id: "catastro-manzana", nombre: "Manzanas catastrales", fecha: `bajada el ${capaDe("manzanas").bajada.slice(0, 10)}`, como: "El servicio de mapas, por páginas", licencia: licencia("manzanas") },
-  { id: "jbb-arbolado-urbano", nombre: "Arbolado urbano (Jardín Botánico)", fecha: `publicado el ${arbolado.origen.publicado ?? "[sin fecha]"}`, como: "El archivo completo del portal: especie y altura", licencia: licencia("arbolado") },
-  { id: "idrd-parques", nombre: "Parques (IDRD)", fecha: `bajada el ${capaDe("parques").bajada.slice(0, 10)}`, como: "El servicio de mapas, por páginas: nombre y tipo", licencia: licencia("parques") },
-  { id: "sdp-estructura-ecologica-principal", nombre: "Estructura ecológica principal (POT)", fecha: `bajada el ${capaDe("estructura-ecologica").bajada.slice(0, 10)}`, como: "El servicio de mapas, por páginas: componente, categoría, elemento y nombre", licencia: licencia("estructura-ecologica") },
-  { id: "eaab-cuerpos-de-agua", nombre: "Cuerpos de agua (Acueducto)", fecha: `bajada el ${capaDe("cuerpos-de-agua").bajada.slice(0, 10)}`, como: "El servicio de mapas, por páginas: nombre y tipo (un código)", licencia: licencia("cuerpos-de-agua") },
-  { id: "sdp-estratificacion-manzana", nombre: "Estratificación por manzana (Planeación)", fecha: `bajada el ${capaDe("estratificacion").bajada.slice(0, 10)}`, como: "El servicio de datos abiertos de Planeación, por páginas: solo el código de la manzana y su estrato, sin formas", licencia: licencia("estratificacion") },
-  ...AMENAZAS.map((a) => ({
-    id: capaDe(a.capa).fuente,
-    nombre: `${capaDe(a.capa).nombre} (POT)`,
-    fecha: `bajada el ${capaDe(a.capa).bajada.slice(0, 10)}`,
-    como: "El servicio de mapas del POT, por páginas: la categoría de la amenaza (y la clase de suelo), con los bordes simplificados a unos 3 m por el servidor",
-    licencia: licencia(a.capa),
-  })),
-  { id: "metro-linea1-trazado", nombre: "Trazado de la Línea 1 del Metro", fecha: `bajada el ${capaDe("metro-linea-1").bajada.slice(0, 10)}`, como: "El servicio de mapas de Catastro: la línea y su nombre", licencia: licencia("metro-linea-1") },
-  ...CAPAS_EQUIPAMIENTO.map(({ capa, fuente, soloAdentro }) => ({
-    id: fuente,
-    nombre: fuentes.find((f) => f.id === fuente)?.nombre ?? fuente,
-    fecha: `bajada el ${capaDe(capa).bajada.slice(0, 10)}${soloAdentro ? "" : dirBajada(capa)}`,
-    como: soloAdentro ? "El servicio de mapas, por páginas: nombre y troncal o estado; la fuente no trae dirección" : "El servicio de mapas, por páginas: nombre y tipo; la dirección se pidió aparte, sola",
-    licencia: licencia(capa),
-  })),
-  { id: PLACAS.fuente, nombre: "Placas domiciliarias (Catastro)", fecha: placas ? `publicada el ${placas.publicado}; bajada el ${placas.bajada.slice(0, 10)}` : "[no se ha bajado]", como: "El archivo completo del portal (versión 10.26), una sola vez", licencia: PLACAS.licencia },
-];
+const fuentesLeeme = fuentesDelLeeme(fuentes, direcciones.resumen);
 await writeFile(
   join(CARPETA, "LEEME.md"),
   escribirLeeme({ generado, teselas: resumen.teselas, verde: resumen.verde, capas: resumen.capas, equipamientos: resumen.equipamientos, fuentes: fuentesLeeme, pisos_alta: PISOS_ALTA }),

@@ -12,6 +12,10 @@
  * Escribe `docs/VIGILANCIA.md` con la fecha, el estado y el tiempo de respuesta de cada fuente. Sale con
  * error (código 1) si una fuente que respondía —según su ficha o el informe anterior— dejó de hacerlo.
  * No baja datos y no usa llaves ni cuentas.
+ *
+ * Se corre a mano desde un computador en Colombia (`npm run vigilar`), no en GitHub: varios servidores del
+ * Distrito y del DANE no les contestan a servidores de fuera del país. El 11 de diciembre de 2026, desde
+ * GitHub, 16 fuentes salían «sin conexión» mientras desde Bogotá respondían en menos de un segundo.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
