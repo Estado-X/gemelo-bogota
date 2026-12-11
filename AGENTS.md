@@ -25,7 +25,7 @@ Necesita Node.js 22 o más nuevo. El mapa del repositorio, en pocas líneas, est
 3. **Sin datos personales.** No agregues fuentes con datos de personas ni cruces que permitan identificarlas. De los lugares se guarda el nombre, el tipo y la dirección, nunca teléfonos ni correos.
 4. **Cuida las fuentes.** No bajes la ciudad para probar. La copia completa de la ciudad (`npm run ciudad`) se baja una vez, con permiso de quien mantiene el repositorio, y prefiere el archivo completo que publique la entidad. Las direcciones y las placas se piden una sola vez (`npm run ciudad-liviana -- --bajar`); después, `npm run ciudad-liviana` rehace todo sin tráfico.
 5. **Cada fuente, en su sistema.** Toda ficha declara su `sistema`, uno de los siete de `docs/MARCO.md`.
-6. **El catálogo es dato.** Para agregar una fuente, crea `catalogo/fuentes/<id>.json` con el esquema de `src/catalogo/esquema.ts`. No cambies el esquema para que pase una ficha.
+6. **El catálogo es dato.** Para agregar una fuente, crea `catalogo/fuentes/<id>.json` con el esquema de `src/catalogo/esquema.ts`. No cambies el esquema para que pase una ficha. Después de cambiar una ficha o de rehacer un archivo de `muestras/`, corre `npm run dcat`: el catálogo europeo (`catalogo/dcat-ap.jsonld`) sale de ellos y una prueba avisa si quedó atrás.
 7. **Toda Bogotá tiene contrato.** Los archivos de `muestras/toda-bogota/` siguen `src/ciudad-liviana.ts`. Si cambias el contrato, cambia en los dos lados: `scripts/ciudad-liviana.ts`, que los escribe, y quienes los leen: `visor/` y `src/lugares-ciudad.ts` (el conector). Ningún archivo de teselas puede pasar de 95 MB.
 8. **Español claro.** Textos de pantalla, mensajes y documentos en español, como hablaría un vecino, sin jerga. Los nombres del código también van en español.
 9. **Antes de un cambio:** `npm run check` debe pasar (tipos, catálogo y pruebas).
@@ -41,7 +41,7 @@ Necesita Node.js 22 o más nuevo. El mapa del repositorio, en pocas líneas, est
 - `muestras/copias/`: la agenda cultural copiada cada día (`agenda.json`) y el índice para ubicar sus eventos (`lugares-conocidos.json`).
 - `muestras/relieve/`: el relieve de los cerros en teselas, con su índice (`npm run relieve`).
 - `mcp/servidor.ts`: «Pregúntale a Bogotá», el conector MCP, con ocho herramientas de solo lectura. Cómo conectarlo desde cada asistente: `docs/OTRAS_IA.md`.
-- `catalogo/fuentes/`: una ficha por fuente. `catalogo/ciudad.json`: las capas de la copia completa de la ciudad.
+- `catalogo/fuentes/`: una ficha por fuente. `catalogo/ciudad.json`: las capas de la copia completa de la ciudad. `catalogo/dcat-ap.jsonld`: el catálogo en DCAT-AP 3.0.1, el perfil europeo, con las fuentes y los archivos que produce el gemelo (`npm run dcat`; lo arman `src/catalogo/dcat.ts` y `src/catalogo/dcat-archivos.ts`).
 - `ciudad/` (no va al repositorio): la copia completa de la ciudad que baja `npm run ciudad`, o la carpeta que diga `GEMELO_CIUDAD`.
 - `scripts/`: `bajar-ciudad.ts`, `ciudad-liviana.ts` (con sus piezas en `scripts/ciudad-liviana/`), `servicios.ts`, `copias.ts`, `copias-lugares.ts`, `relieve.ts`, `revisar-catalogo.ts` y `vigilar-fuentes.ts`.
 - `src/`: el contrato de la ciudad liviana (`ciudad-liviana.ts`), las preguntas sobre los lugares (`lugares-ciudad.ts`), qué tiene adentro cada construcción (`edificios.ts`), el esquema del catálogo (`catalogo/`), la lectura de la copia de la ciudad (`ciudad/`), lo en vivo (`en-vivo/`), la frescura, el relieve, la geometría, las zonas, los siete sistemas y la vigilancia de las fuentes.

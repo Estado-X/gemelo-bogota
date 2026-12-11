@@ -16,6 +16,7 @@
     "ciudad-liviana": "node --max-old-space-size=12288 --import tsx scripts/ciudad-liviana.ts",
     "relieve": "tsx scripts/relieve.ts",
     "catalogo": "tsx scripts/revisar-catalogo.ts",
+    "dcat": "node --import tsx scripts/dcat.ts",
     "vigilar": "tsx scripts/vigilar-fuentes.ts",
     "copias": "node --import tsx scripts/copias.ts",
     "copias:lugares": "node --import tsx scripts/copias-lugares.ts",

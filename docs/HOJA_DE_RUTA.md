@@ -2,6 +2,12 @@
 
 El gemelo crece por los siete sistemas de [`MARCO.md`](MARCO.md). Antes de la versión 1.0 hubo versiones de prueba, entre noviembre y diciembre de 2026; de ellas quedaron el catálogo, lo en vivo y la forma de trabajar.
 
+## El catálogo en el estándar europeo (dic 2026)
+
+- **DCAT-AP 3.0.1** en `catalogo/dcat-ap.jsonld` (`npm run dcat`), publicado junto al visor: las 69 fuentes, cada una con su entidad, su forma de acceso, su licencia, su frecuencia y sus límites, y los siete archivos que produce el gemelo (los tres PMTiles, los lugares, los servicios, el relieve y la copia de la agenda), cada uno con las fuentes de las que sale, leídas del propio archivo, y su tamaño y huella cuando no cambian cada día. Los códigos de formato, tema, frecuencia, idioma y licencia son los de los vocabularios de la Unión Europea. Una licencia sin confirmar no se presenta como licencia: va como aviso.
+- **Validado el 10 de diciembre de 2026** con el validador oficial de la Comisión Europea: sin errores en las validaciones básica, de tipos y de vocabularios. La validación completa marca once errores que el validador también da con un catálogo mínimo de prueba, porque vienen de su propio conocimiento de fondo, y recomendaciones que las fichas no pueden llenar (contacto de cada entidad, periodo que cubren los datos).
+- Es el formato que piden los gemelos digitales locales de la Unión Europea para catalogar sus datos y conectarse entre sí.
+
 ## v1.3 · En vivo, urgencias, vacunación, wifi y agenda (10 dic 2026)
 
 - **Lugares nuevos** en `muestras/toda-bogota/servicios.json`, que arma `npm run servicios` directo de los servicios de mapas de las entidades, sin teléfonos ni correos: 82 urgencias (IPS con servicio de urgencias, Secretaría de Salud) y 308 puntos de vacunación (Secretaría de Salud), en el bloque Salud, y 588 puntos de wifi gratis (Secretaría General), en un sexto bloque, «Servicios». Sus direcciones van como las publica la fuente, sin revisar contra las placas de Catastro. En total son 6.625 lugares (5.647 más 978).

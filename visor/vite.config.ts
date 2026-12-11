@@ -1,11 +1,12 @@
 import { createReadStream, realpathSync } from "node:fs";
 import { cp, mkdir, stat } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { defineConfig, type Plugin } from "vite";
 
+import { RUTA_DCAT } from "../src/catalogo/dcat";
 import { ARCHIVO_AGENDA, ARCHIVO_CAPAS, ARCHIVO_EQUIPAMIENTOS, ARCHIVO_SERVICIOS, ARCHIVO_TESELAS, ARCHIVO_VERDE, CARPETA_CIUDAD_LIVIANA, CARPETA_COPIAS } from "../src/ciudad-liviana";
 
 /**
@@ -37,6 +38,7 @@ const PERMITIDO_RELIEVE = /^\/(indice\.json|\d{1,2}\/\d{1,7}\/\d{1,7}\.png)$/;
 const TIPOS: Record<string, string> = {
   ".pmtiles": "application/vnd.pmtiles",
   ".json": "application/json; charset=utf-8",
+  ".jsonld": "application/ld+json; charset=utf-8",
   ".png": "image/png",
 };
 
@@ -98,6 +100,7 @@ const datosDeLaCiudad: Plugin = {
     servidor.middlewares.use("/datos", servirDesde(DATOS, (r) => PERMITIDO_DATOS.has(r)));
     servidor.middlewares.use("/relieve", servirDesde(RELIEVE, (r) => PERMITIDO_RELIEVE.test(r)));
     servidor.middlewares.use("/copias", servirDesde(COPIAS, (r) => PERMITIDO_COPIAS.has(r)));
+    servidor.middlewares.use(`/${dirname(RUTA_DCAT)}`, servirDesde(join(RAIZ, dirname(RUTA_DCAT)), (r) => r === `/${basename(RUTA_DCAT)}`));
     servidor.config.logger.info(`  Datos de la ciudad liviana: ${DATOS}`);
   },
   // Al construir, los datos y el relieve van al lado del visor, para servirse juntos.
@@ -120,6 +123,9 @@ const datosDeLaCiudad: Plugin = {
         this.warn(`No está ${join(COPIAS, archivo)}: el visor construido abrirá sin esa copia.`);
       }
     }
+    // El catálogo en DCAT-AP (npm run dcat) se publica en la misma ruta que tiene en el repositorio.
+    await mkdir(join(salida, dirname(RUTA_DCAT)), { recursive: true });
+    await cp(join(RAIZ, RUTA_DCAT), join(salida, RUTA_DCAT));
   },
 };
 

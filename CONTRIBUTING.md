@@ -56,7 +56,7 @@ El catálogo es dato, no código. Para agregar una fuente:
 
 1. Crea `catalogo/fuentes/<id>.json` con el esquema de `src/catalogo/esquema.ts`. Mira una ficha que ya exista como ejemplo.
 2. No cambies el esquema para que pase tu ficha.
-3. Corre `npm run catalogo` para revisarla y reescribir [`docs/CATALOGO.md`](docs/CATALOGO.md), y luego `npm run check`.
+3. Corre `npm run catalogo` para revisarla y reescribir [`docs/CATALOGO.md`](docs/CATALOGO.md), `npm run dcat` para ponerla en el catálogo europeo ([`catalogo/dcat-ap.jsonld`](catalogo/dcat-ap.jsonld)), y luego `npm run check`.
 
 ## Agregar una pregunta al conector
 

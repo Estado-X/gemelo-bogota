@@ -31,6 +31,7 @@ Reglas que valen para cualquier asistente: no inventar datos, repetir la procede
 - [docs/MARCO.md](docs/MARCO.md): los siete sistemas urbanos, qué cubre la versión 1.3 y qué no
 - [docs/CATALOGO.md](docs/CATALOGO.md): cada fuente oficial, con su entidad, licencia, frescura y límites (generado por `npm run catalogo`)
 - [src/catalogo/esquema.ts](src/catalogo/esquema.ts): el esquema de cada ficha de `catalogo/fuentes/`
+- [catalogo/dcat-ap.jsonld](catalogo/dcat-ap.jsonld): el catálogo en DCAT-AP 3.0.1 (JSON-LD), el perfil europeo de catálogos de datos abiertos: las fuentes y los archivos del gemelo, con las fuentes de las que sale cada uno (`npm run dcat`)
 - [muestras/LEEME.md](muestras/LEEME.md): lo que el repositorio guarda de la ciudad
 
 ## Más
