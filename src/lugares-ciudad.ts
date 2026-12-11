@@ -3,9 +3,9 @@
  * `src/ciudad-liviana.ts`). Las usa «Pregúntale a Bogotá» (`mcp/servidor.ts`): funciones puras, sin red.
  */
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
-import { ARCHIVO_EQUIPAMIENTOS, CARPETA_CIUDAD_LIVIANA, SUBTIPOS, type ArchivoEquipamientos, type Equipamiento, type IdCategoriaLiviana, type Subtipo } from "./ciudad-liviana";
+import { ARCHIVO_EQUIPAMIENTOS, ARCHIVO_SERVICIOS, CARPETA_CIUDAD_LIVIANA, SUBTIPOS, type ArchivoEquipamientos, type Equipamiento, type IdCategoriaLiviana, type Subtipo } from "./ciudad-liviana";
 import { RAIZ } from "./datos";
 
 export const NOMBRE_BLOQUE: Record<IdCategoriaLiviana, string> = {
@@ -14,6 +14,7 @@ export const NOMBRE_BLOQUE: Record<IdCategoriaLiviana, string> = {
   seguridad: "Seguridad y emergencias",
   movilidad: "Movilidad",
   cultura: "Cultura",
+  servicios: "Servicios",
 };
 
 export const NOMBRE_SUBTIPO: Record<Subtipo, string> = {
@@ -25,6 +26,9 @@ export const NOMBRE_SUBTIPO: Record<Subtipo, string> = {
   cultural: "Equipamiento cultural",
   transmilenio: "Estación de TransMilenio",
   metro: "Estación del metro",
+  urgencias: "Servicio de urgencias",
+  vacunacion: "Punto de vacunación",
+  wifi: "Wifi gratis",
 };
 
 export const BLOQUES = Object.keys(SUBTIPOS) as IdCategoriaLiviana[];
@@ -35,13 +39,17 @@ export const TEXTO_REVISION = {
   casa: "Dirección revisada con Catastro: casa con una placa del mismo lote o a 30 m o menos.",
   "no-casa": "La fuente trae esta dirección, pero ninguna placa de Catastro cercana dice lo mismo.",
   "sin-dato": "La fuente no trae dirección.",
+  "sin-revisar": "Dirección como la publica la fuente; no se revisó con las placas de Catastro.",
 } as const;
 
 let leido: Promise<ArchivoEquipamientos> | null = null;
 
-/** Lee el archivo una vez por proceso. */
+/** Lee el archivo una vez por proceso, junto con `servicios.json` (v1.3) si está al lado. */
 export function cargarLugares(ruta = join(RAIZ, CARPETA_CIUDAD_LIVIANA, ARCHIVO_EQUIPAMIENTOS)): Promise<ArchivoEquipamientos> {
-  leido ??= readFile(ruta, "utf8").then((t) => JSON.parse(t) as ArchivoEquipamientos);
+  leido ??= Promise.all([
+    readFile(ruta, "utf8").then((t) => JSON.parse(t) as ArchivoEquipamientos),
+    readFile(join(dirname(ruta), ARCHIVO_SERVICIOS), "utf8").then((t) => JSON.parse(t) as ArchivoEquipamientos, () => null),
+  ]).then(([a, s]) => (s ? { ...a, fuentes: [...a.fuentes, ...s.fuentes], equipamientos: [...a.equipamientos, ...s.equipamientos] } : a));
   leido.catch(() => (leido = null));
   return leido;
 }

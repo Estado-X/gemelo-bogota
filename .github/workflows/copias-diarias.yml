@@ -1,0 +1,69 @@
+# ─────────────────────────────────────────────────────────────
+# Copia diaria de la agenda cultural · Estado X
+#
+# Cada día a las 5:30 a. m. de Bogotá lee la agenda cultural pública de
+# bogota.gov.co (unas 50 páginas, con una pausa de un segundo entre cada
+# una y un nombre claro: GemeloDeBogota/1.3), arma muestras/copias/agenda.json
+# y, si cambió, lo guarda en main y vuelve a publicar el visor. Es una copia
+# del día, no un dato en vivo: el archivo dice cuándo se copió y de dónde.
+#
+# Los cortes de agua del Acueducto están en pausa: su página responde a los
+# programas con una verificación de robots y no se intenta pasarla.
+#
+# No usa secretos ni cuentas. Decisión de Juan (10 dic 2026). Versiones de
+# las acciones fijas, con al menos dos semanas de publicadas.
+# ─────────────────────────────────────────────────────────────
+name: copias diarias
+
+on:
+  schedule:
+    - cron: "30 10 * * *"   # 5:30 a. m. Bogotá
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: copias-diarias
+  cancel-in-progress: false
+
+jobs:
+  agenda:
+    name: copiar la agenda
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias (las del package-lock, sin cambios)
+        run: npm ci --ignore-scripts
+
+      - name: Copiar la agenda de hoy
+        run: npm run copias
+
+      - name: Guardar la copia si cambió
+        id: guardar
+        run: |
+          if git diff --quiet -- muestras/copias/agenda.json; then
+            echo "La agenda no cambió."
+            echo "cambio=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "gemelo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add muestras/copias/agenda.json
+          git commit -m "Copia diaria: agenda cultural ($(TZ=America/Bogota date +%F))"
+          git push
+          echo "cambio=si" >> "$GITHUB_OUTPUT"
+
+      - name: Volver a publicar el visor
+        if: steps.guardar.outputs.cambio == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Un push hecho con el token de GitHub no dispara otros flujos: se pide a mano.
+        run: gh workflow run publicar-visor.yml --ref main

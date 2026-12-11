@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import { defineConfig, type Plugin } from "vite";
 
-import { ARCHIVO_CAPAS, ARCHIVO_EQUIPAMIENTOS, ARCHIVO_TESELAS, ARCHIVO_VERDE, CARPETA_CIUDAD_LIVIANA } from "../src/ciudad-liviana";
+import { ARCHIVO_AGENDA, ARCHIVO_CAPAS, ARCHIVO_EQUIPAMIENTOS, ARCHIVO_SERVICIOS, ARCHIVO_TESELAS, ARCHIVO_VERDE, CARPETA_CIUDAD_LIVIANA, CARPETA_COPIAS } from "../src/ciudad-liviana";
 
 /**
  * El visor liviano: una sola pantalla con toda Bogotá en 3D, en gris, leída de cuatro archivos.
@@ -28,7 +28,10 @@ const RAIZ = fileURLToPath(new URL("..", import.meta.url));
 const DATOS = resolve(RAIZ, process.env["GEMELO_LIVIANO_DATOS"]?.trim() || CARPETA_CIUDAD_LIVIANA);
 const RELIEVE = join(RAIZ, "muestras", "relieve");
 
-const PERMITIDO_DATOS = new Set([`/${ARCHIVO_TESELAS}`, `/${ARCHIVO_VERDE}`, `/${ARCHIVO_CAPAS}`, `/${ARCHIVO_EQUIPAMIENTOS}`]);
+const PERMITIDO_DATOS = new Set([`/${ARCHIVO_TESELAS}`, `/${ARCHIVO_VERDE}`, `/${ARCHIVO_CAPAS}`, `/${ARCHIVO_EQUIPAMIENTOS}`, `/${ARCHIVO_SERVICIOS}`]);
+/** v1.3: la copia diaria de la agenda, servida en `/copias/` (los cortes de agua están en pausa). */
+const COPIAS = join(RAIZ, CARPETA_COPIAS);
+const PERMITIDO_COPIAS = new Set([`/${ARCHIVO_AGENDA}`]);
 const PERMITIDO_RELIEVE = /^\/(indice\.json|\d{1,2}\/\d{1,7}\/\d{1,7}\.png)$/;
 
 const TIPOS: Record<string, string> = {
@@ -94,13 +97,14 @@ const datosDeLaCiudad: Plugin = {
   configureServer(servidor) {
     servidor.middlewares.use("/datos", servirDesde(DATOS, (r) => PERMITIDO_DATOS.has(r)));
     servidor.middlewares.use("/relieve", servirDesde(RELIEVE, (r) => PERMITIDO_RELIEVE.test(r)));
+    servidor.middlewares.use("/copias", servirDesde(COPIAS, (r) => PERMITIDO_COPIAS.has(r)));
     servidor.config.logger.info(`  Datos de la ciudad liviana: ${DATOS}`);
   },
   // Al construir, los datos y el relieve van al lado del visor, para servirse juntos.
   async writeBundle(opciones) {
     const salida = opciones.dir ?? join(RAIZ, "visor", "dist");
     await mkdir(join(salida, "datos"), { recursive: true });
-    for (const archivo of [ARCHIVO_TESELAS, ARCHIVO_VERDE, ARCHIVO_CAPAS, ARCHIVO_EQUIPAMIENTOS]) {
+    for (const archivo of [ARCHIVO_TESELAS, ARCHIVO_VERDE, ARCHIVO_CAPAS, ARCHIVO_EQUIPAMIENTOS, ARCHIVO_SERVICIOS]) {
       try {
         await cp(join(DATOS, archivo), join(salida, "datos", archivo));
       } catch {
@@ -108,6 +112,14 @@ const datosDeLaCiudad: Plugin = {
       }
     }
     await cp(RELIEVE, join(salida, "relieve"), { recursive: true });
+    await mkdir(join(salida, "copias"), { recursive: true });
+    for (const archivo of PERMITIDO_COPIAS) {
+      try {
+        await cp(join(COPIAS, archivo), join(salida, "copias", archivo));
+      } catch {
+        this.warn(`No está ${join(COPIAS, archivo)}: el visor construido abrirá sin esa copia.`);
+      }
+    }
   },
 };
 

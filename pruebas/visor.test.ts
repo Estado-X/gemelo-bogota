@@ -146,19 +146,20 @@ function lugar(id: number, mas: Partial<Equipamiento> = {}): Equipamiento {
 // 1 grado de latitud son unos 110,6 km: 0,001° son unos 110 m.
 const AL_NORTE = (m: number) => 4.6 + m / 110_574;
 
-test("los bloques son los cinco del contrato, con su bit, sus tipos y en el orden del panel", () => {
+test("los bloques son los seis del contrato, con su bit, sus tipos y en el orden del panel", () => {
   assert.deepEqual(
     CATEGORIAS.map((c) => [c.id, c.bit, [...c.tipos]]),
     [
       ["educacion", 2, ["colegio"]],
-      ["salud", 1, ["ips"]],
+      ["salud", 1, ["ips", "urgencias", "vacunacion"]],
       ["seguridad", 4, ["policia", "cai", "bomberos"]],
       ["movilidad", 16, ["transmilenio", "metro"]],
       ["cultura", 8, ["cultural"]],
+      ["servicios", 32, ["wifi"]],
     ],
   );
-  assert.deepEqual(CATEGORIAS.map((c) => c.nombre), ["Educación", "Salud", "Seguridad y emergencias", "Movilidad", "Cultura"]);
-  assert.deepEqual(TODOS_LOS_TIPOS, ["colegio", "ips", "policia", "cai", "bomberos", "transmilenio", "metro", "cultural"]);
+  assert.deepEqual(CATEGORIAS.map((c) => c.nombre), ["Educación", "Salud", "Seguridad y emergencias", "Movilidad", "Cultura", "Servicios"]);
+  assert.deepEqual(TODOS_LOS_TIPOS, ["colegio", "ips", "urgencias", "vacunacion", "policia", "cai", "bomberos", "transmilenio", "metro", "cultural", "wifi"]);
 });
 
 test("los nombres copiados al visor siguen iguales a los de src/edificios.ts", () => {
@@ -189,7 +190,7 @@ test("encender y apagar por bloque o por tipo", () => {
   assert.equal(estadoDelBloque("seguridad", ["cai"]), "parte");
   assert.equal(estadoDelBloque("seguridad", ["ips"]), "nada");
   // Un bloque entero se apaga; uno a medias se enciende entero.
-  assert.deepEqual(alternarBloque("seguridad", todo), ["colegio", "ips", "transmilenio", "metro", "cultural"]);
+  assert.deepEqual(alternarBloque("seguridad", todo), ["colegio", "ips", "urgencias", "vacunacion", "transmilenio", "metro", "cultural", "wifi"]);
   assert.deepEqual(alternarBloque("seguridad", ["cai", "ips"]), ["ips", "policia", "cai", "bomberos"]);
   assert.deepEqual(alternarTipo("metro", ["cultural", "metro"]), ["cultural"]);
   assert.deepEqual(alternarTipo("colegio", ["cultural"]), ["colegio", "cultural"]);
@@ -361,13 +362,14 @@ test("lo encendido viaja en el enlace", () => {
   assert.deepEqual(filtrosDelEnlace(""), [...TODOS_LOS_TIPOS]);
   assert.deepEqual(filtrosDelEnlace("?ver=nada"), []);
   // Bloques enteros y tipos sueltos; lo que no es ninguno se ignora. Los enlaces de la v0.5 siguen sirviendo.
-  assert.deepEqual(filtrosDelEnlace("?ver=cultura,salud,otra"), ["ips", "cultural"]);
-  assert.deepEqual(filtrosDelEnlace("?ver=salud,cai,bomberos,movilidad"), ["ips", "cai", "bomberos", "transmilenio", "metro"]);
+  // Desde la v1.3, «salud» trae también urgencias y vacunación.
+  assert.deepEqual(filtrosDelEnlace("?ver=cultura,salud,otra"), ["ips", "urgencias", "vacunacion", "cultural"]);
+  assert.deepEqual(filtrosDelEnlace("?ver=salud,cai,bomberos,movilidad"), ["ips", "urgencias", "vacunacion", "cai", "bomberos", "transmilenio", "metro"]);
   const base = "http://127.0.0.1:8830/?tema=oscuro";
   assert.equal(enlaceConFiltros(base, [...TODOS_LOS_TIPOS]), base);
   assert.equal(enlaceConFiltros("http://127.0.0.1:8830/?ver=salud", [...TODOS_LOS_TIPOS]), "http://127.0.0.1:8830/");
   assert.equal(enlaceConFiltros(base, []), `${base}&ver=nada`);
-  assert.equal(enlaceConFiltros(base, ["cultural", "ips", "cai", "bomberos", "transmilenio", "metro"]), `${base}&ver=salud,cai,bomberos,movilidad,cultura`);
+  assert.equal(enlaceConFiltros(base, ["cultural", "ips", "cai", "bomberos", "transmilenio", "metro"]), `${base}&ver=ips,cai,bomberos,movilidad,cultura`);
   // Ida y vuelta: el enlace devuelve lo mismo que se encendió.
   const mezcla = alternarTipo("policia", alternarBloque("educacion", [...TODOS_LOS_TIPOS]));
   assert.deepEqual(filtrosDelEnlace(new URL(enlaceConFiltros(base, mezcla)).search), mezcla);
@@ -609,7 +611,7 @@ test("las distancias en metros o kilómetros, como se escriben en Colombia", () 
 test("cerca de ti: el más cercano de cada grupo encendido, con TransMilenio y el metro juntos", () => {
   assert.deepEqual(
     GRUPOS_DE_CERCA.map((g) => g.id),
-    ["colegio", "ips", "cai", "policia", "bomberos", "transporte", "cultural"],
+    ["colegio", "urgencias", "ips", "vacunacion", "cai", "policia", "bomberos", "transporte", "cultural", "wifi"],
   );
   const aqui = { lon: -74.07, lat: 4.6 };
   const todos = [

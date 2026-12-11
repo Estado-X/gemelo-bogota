@@ -12,10 +12,13 @@
     "visor": "vite visor",
     "visor:construir": "vite build visor",
     "ciudad": "tsx scripts/bajar-ciudad.ts",
+    "servicios": "node --import tsx scripts/servicios.ts",
     "ciudad-liviana": "node --max-old-space-size=12288 --import tsx scripts/ciudad-liviana.ts",
     "relieve": "tsx scripts/relieve.ts",
     "catalogo": "tsx scripts/revisar-catalogo.ts",
     "vigilar": "tsx scripts/vigilar-fuentes.ts",
+    "copias": "node --import tsx scripts/copias.ts",
+    "copias:lugares": "node --import tsx scripts/copias-lugares.ts",
     "pregunta": "tsx mcp/servidor.ts",
     "probar": "tsx --test pruebas/*.test.ts",
     "check": "tsc --noEmit && tsx scripts/revisar-catalogo.ts --solo-revisar && tsx --test pruebas/*.test.ts"

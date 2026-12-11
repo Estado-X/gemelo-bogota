@@ -34,6 +34,8 @@
   --cat-seguridad: light-dark(#9c7410, #f5c61e);
   --cat-cultura: light-dark(#590d28, #c72c65);
   --cat-movilidad: light-dark(#6a4fb0, #a48ad6);
+  /* v1.3: Servicios (el wifi gratis), en cacao: lejos del ocre de Seguridad, del vino de Cultura y del naranja de la selección. */
+  --cat-servicios: light-dark(#5b4636, #c9a98a);
 
   /* Lo verde, de la v0.1: parques en un verde quieto, árboles algo más fuertes, la estructura ecológica apenas teñida. */
   --verde-parque: light-dark(#dfe6d6, #17211a);
@@ -809,6 +811,7 @@ canvas.signo {
 }
 .en-vivo-nombre {
   font-weight: 600;
+  white-space: nowrap;
 }
 .en-vivo-texto:not(:empty)::before {
   content: "· ";
@@ -1381,4 +1384,40 @@ canvas.signo {
   .muestra-leyenda {
     forced-color-adjust: none;
   }
+}
+
+/* ── v1.3: lo en vivo ── */
+.vivo-grupo {
+  margin: 0 0 14px;
+}
+.vivo-grupo h3 {
+  margin: 0 0 4px;
+  font: 500 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--apagado);
+}
+.vivo-lista {
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.vivo-fila {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  margin: 4px 0;
+  border-radius: 8px;
+  background: var(--relleno);
+}
+.vivo-principal {
+  font-weight: 600;
+}
+.vivo-detalle,
+.vivo-extra {
+  font-size: 13px;
+  color: var(--apagado);
+}
+.vivo-extra {
+  font: 500 12px var(--mono);
 }

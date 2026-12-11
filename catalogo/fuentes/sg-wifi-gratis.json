@@ -1,0 +1,49 @@
+{
+  "id": "sg-wifi-gratis",
+  "nombre": "Conectividad pública gratuita a internet",
+  "entidad": "Secretaría General de la Alcaldía Mayor de Bogotá",
+  "dominio": "servicios",
+  "sistema": "servicios",
+  "descripcion": "Los puntos de conexión gratuita a internet en Bogotá (zonas wifi y otros equipamientos), con nombre, tipo de equipamiento, dirección o lugar y localidad.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/conectividad-publica-gratuita-a-internet",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/serviciospublicos/conectividad/MapServer/0",
+    "formatos": [
+      "json",
+      "geojson"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-11-17",
+    "nota": "La ficha del portal fue modificada el 2026-11-17."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": null,
+    "campos_utiles": [
+      "CONNOMBRE",
+      "CONEQUIPAMIENTO",
+      "CONTIPOEQUIPAMIENTO",
+      "CONDIRECCION",
+      "LOCALIDAD"
+    ],
+    "nota": "589 puntos en toda la ciudad, urbanos y rurales (returnCountOnly, 2026-12-10); 1 viene sin nombre y no entra."
+  },
+  "verificacion": {
+    "fecha": "2026-12-10",
+    "estado": "responde",
+    "como": "Leí la ficha JSON de la capa 0, la conté con returnCountOnly, pedí dos puntos de muestra y leí la ficha del portal (API CKAN: licencia CC BY 4.0, modificada el 2026-11-17). La bajó `npm run servicios`."
+  },
+  "limites": [
+    "No dice si el punto está funcionando hoy ni su horario.",
+    "En los puntos rurales, el campo de dirección trae el nombre del lugar (por ejemplo, una escuela rural)."
+  ]
+}

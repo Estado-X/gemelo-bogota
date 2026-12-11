@@ -1,0 +1,38 @@
+{
+  "id": "eaab-cortes-programados",
+  "nombre": "Programación de cortes de agua",
+  "entidad": "Empresa de Acueducto y Alcantarillado de Bogotá (EAAB)",
+  "dominio": "servicios",
+  "sistema": "servicios",
+  "descripcion": "Los cortes de agua programados por el Acueducto: fecha, localidad, barrios, tramo de calles, hora de inicio, duración y tipo de trabajo. Solo se publica como una tabla en una página web.",
+  "url_ficha": "https://www.acueducto.com.co/wps/portal/EAB2/Home/atencion-al-usuario/programacion_cortes",
+  "acceso": {
+    "tipo": "descarga",
+    "url": "https://www.acueducto.com.co/wps/portal/EAB2/Home/atencion-al-usuario/programacion_cortes",
+    "formatos": [
+      "html"
+    ]
+  },
+  "licencia": {
+    "nombre": "No declarada",
+    "url": null,
+    "verificada": false
+  },
+  "actualizacion": {
+    "frecuencia": "diaria",
+    "ultima": "2026-12-10",
+    "nota": "La tabla trae los cortes de unos tres días."
+  },
+  "geometria": "ninguna",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-12-10",
+    "estado": "no-responde",
+    "como": "Un navegador la abre, pero a los programas les responde con una verificación de robots (Radware). No se intenta pasarla."
+  },
+  "limites": [
+    "En pausa (decisión de Juan, 10 dic 2026): el gemelo no la muestra hasta que el Acueducto publique un dato abierto de los cortes programados.",
+    "No trae coordenadas: habría que ubicar cada corte por barrio.",
+    "No declara licencia."
+  ]
+}

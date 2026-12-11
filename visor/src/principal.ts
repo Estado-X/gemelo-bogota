@@ -16,7 +16,7 @@ import fichaMovimiento from "../../catalogo/fuentes/pot-amenaza-movimiento-masa-
 import fichaParques from "../../catalogo/fuentes/idrd-parques.json";
 import fichaPredios from "../../catalogo/fuentes/catastro-predios.json";
 import fichaRelieve from "../../catalogo/fuentes/ideca-modelo-digital-terreno-2025.json";
-import { ARCHIVO_CAPAS, ARCHIVO_EQUIPAMIENTOS, ARCHIVO_TESELAS, ARCHIVO_VERDE, CAPA_AGUA, CAPA_ARBOLES, CAPA_ESTRUCTURA, CAPA_PARQUES, type ArchivoEquipamientos, type Equipamiento, type IdCategoriaLiviana, type Subtipo } from "../../src/ciudad-liviana";
+import { ARCHIVO_CAPAS, ARCHIVO_EQUIPAMIENTOS, ARCHIVO_SERVICIOS, ARCHIVO_TESELAS, ARCHIVO_VERDE, CAPA_AGUA, CAPA_ARBOLES, CAPA_ESTRUCTURA, CAPA_PARQUES, type ArchivoEquipamientos, type Equipamiento, type IdCategoriaLiviana, type Subtipo } from "../../src/ciudad-liviana";
 import { isotipoEstadoX } from "./marca";
 import { avisar, conMovimiento, el, variable } from "./dom";
 import { Hoja } from "./hoja";
@@ -63,6 +63,7 @@ import {
   lugaresEnLaCaja,
   manzanaDeLaConstruccion,
   revisarArchivo,
+  juntarArchivos,
   textoDeAltura,
   textoDeComo,
   textoDeDireccion,
@@ -105,6 +106,7 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const URL_TESELAS = new URL(`datos/${ARCHIVO_TESELAS}`, document.baseURI).href;
 const URL_VERDE = new URL(`datos/${ARCHIVO_VERDE}`, document.baseURI).href;
 const URL_EQUIPAMIENTOS = new URL(`datos/${ARCHIVO_EQUIPAMIENTOS}`, document.baseURI).href;
+const URL_SERVICIOS = new URL(`datos/${ARCHIVO_SERVICIOS}`, document.baseURI).href;
 const URL_CAPAS = new URL(`datos/${ARCHIVO_CAPAS}`, document.baseURI).href;
 const URL_RELIEVE = new URL("relieve/", document.baseURI).href;
 
@@ -863,6 +865,13 @@ function pintarCerca(forzar = false): void {
 
 let esperaDeCerca: ReturnType<typeof setTimeout> | undefined;
 /** Sin ubicación, «Cerca del centro del mapa» sigue al mapa, con una pausa corta. */
+/** Vuelve a calcular lo en vivo cercano; queda listo cuando carga `en-vivo-vista.ts`. */
+let refrescarVivo: () => void = () => undefined;
+/** Avisa a lo en vivo que el mapa ya abrió, para ponerle las obras y los sensores. */
+let mapaListoParaVivo: () => void = () => undefined;
+/** Sin ubicación y sin mapa, lo en vivo se calcula desde la Plaza de Bolívar. */
+const CENTRO_DE_REFERENCIA = { lon: -74.0759, lat: 4.5981 };
+
 function programarCerca(): void {
   if (!ANGOSTO.matches || estadoUbicacion === "aqui") return;
   clearTimeout(esperaDeCerca);
@@ -900,6 +909,7 @@ function recibirUbicacion(r: ResultadoDeUbicacion, alAbrir: boolean): void {
       ubicacion = p;
       mapa?.ponerTuUbicacion([p.lon, p.lat]);
       pintarCerca();
+      refrescarVivo();
     },
     () => recibirUbicacion({ problema: "negada" }, false),
   );
@@ -1078,8 +1088,9 @@ async function arrancar(): Promise<void> {
   const pedido = ANGOSTO.matches ? pedirUbicacion() : null;
   if (pedido) estadoUbicacion = "pidiendo";
 
-  const [crudo, indiceRelieve, modulo] = await Promise.all([
+  const [crudo, crudoServicios, indiceRelieve, modulo] = await Promise.all([
     leerJson<unknown>(URL_EQUIPAMIENTOS),
+    leerJson<unknown>(URL_SERVICIOS),
     leerJson<{ ruta: string; minzoom: number; maxzoom: number; caja: [number, number, number, number]; codificacion: Relieve["codificacion"]; generado?: string }>(`${URL_RELIEVE}indice.json`),
     import("./mapa"),
   ]);
@@ -1092,6 +1103,12 @@ async function arrancar(): Promise<void> {
     if (revisado.archivo) archivo = revisado.archivo;
     else avisos.push(revisado.problema);
   }
+  // v1.3: urgencias, vacunación y wifi gratis, en su propio archivo. Si falta o no tiene la forma, el resto abre igual.
+  if (archivo && crudoServicios !== null) {
+    const servicios = revisarArchivo(crudoServicios);
+    if (servicios.archivo) archivo = { ...juntarArchivos(archivo, servicios.archivo), ejemplo: archivo.ejemplo };
+    else avisos.push(servicios.problema.replace("equipamientos", "servicios"));
+  }
   if (archivo) {
     todos = archivo.equipamientos;
     porId = new Map(todos.map((x) => [x.id, x]));
@@ -1099,6 +1116,17 @@ async function arrancar(): Promise<void> {
     fuentes = new Map(archivo.fuentes.map((f) => [f.id, f]));
     pintarPanel();
   }
+
+  // v1.3: lo en vivo (lluvia, quebradas, obras y bicicletas) arranca sin esperar el mapa: si el teléfono no
+  // puede dibujar la ciudad en 3D, la sección «En vivo» sigue funcionando.
+  void import("./en-vivo-vista").then((vivo) => {
+    vivo.iniciarEnVivo({ ponerEnVivo: (lineas, puntos) => mapa?.ponerEnVivo(lineas, puntos) }, () =>
+      estadoUbicacion === "aqui" && ubicacion ? ubicacion : mapa ? mapa.centroVisible(ANGOSTO.matches ? hoja.tapa() : null) : CENTRO_DE_REFERENCIA,
+    );
+    refrescarVivo = vivo.refrescarEnVivo;
+    mapaListoParaVivo = vivo.mapaListo;
+    if (mapa) vivo.mapaListo();
+  });
 
   const relieve: Relieve | null = indiceRelieve ? { ruta: `${URL_RELIEVE}${indiceRelieve.ruta}`, minzoom: indiceRelieve.minzoom, maxzoom: indiceRelieve.maxzoom, caja: indiceRelieve.caja, codificacion: indiceRelieve.codificacion } : null;
   const abierto = await modulo.Mapa.abrir($("mapa"), { teselas: URL_TESELAS, verde: URL_VERDE, capas: URL_CAPAS }, relieve, margenDelPanel(), ANGOSTO.matches);
@@ -1199,10 +1227,12 @@ async function arrancar(): Promise<void> {
     estadoDeFondo();
     if (!$("lista").hidden) pintarLista();
     programarCerca();
+    refrescarVivo();
   };
   mapa.gl.on("moveend", alMover);
   alMover();
   pintarCerca(true);
+  mapaListoParaVivo();
   if (pedido) recibirUbicacion(await pedido, true);
 }
 

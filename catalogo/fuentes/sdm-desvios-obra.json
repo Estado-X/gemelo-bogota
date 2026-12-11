@@ -1,0 +1,37 @@
+{
+  "id": "sdm-desvios-obra",
+  "nombre": "Desvíos por obra",
+  "entidad": "Secretaría Distrital de Movilidad (SDM), SIMUR",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Los desvíos de tránsito por obra, como líneas, con su fecha de inicio y de fin y si cambian el sentido de la vía.",
+  "url_ficha": "https://sig.simur.gov.co/arcgis/rest/services/PMT/Desvios_Por_Obra/FeatureServer",
+  "acceso": {
+    "tipo": "tiempo-real",
+    "url": "https://sig.simur.gov.co/arcgis/rest/services/PMT/Desvios_Por_Obra/FeatureServer/0",
+    "formatos": [
+      "json",
+      "geojson"
+    ]
+  },
+  "licencia": {
+    "nombre": "No declarada",
+    "url": null,
+    "verificada": false
+  },
+  "actualizacion": {
+    "frecuencia": "desconocida",
+    "ultima": null,
+    "nota": "El servicio no declara su frecuencia ni su última edición. El 2026-12-10 tenía 152 desvíos con fecha de fin entre el 24 de diciembre de 2026 y diciembre de 2027."
+  },
+  "geometria": "linea",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-12-10",
+    "estado": "responde",
+    "como": "Leí la ficha JSON de la capa 0 (campos y geometría) y probé que responde con Access-Control-Allow-Origin a la página del gemelo. El visor la lee al momento, sin guardarla."
+  },
+  "limites": [
+    "El servicio no declara licencia: hay que confirmarla con la Secretaría de Movilidad."
+  ]
+}

@@ -1,6 +1,6 @@
 # Para agentes de IA que trabajan en este repositorio
 
-Este repositorio es el Gemelo de Bogotá, versión 1.1: toda la ciudad en 3D dentro del repositorio, en cuatro archivos, un visor de una pantalla y «Pregúntale a Bogotá», un conector para asistentes de IA. Si eres un agente de IA (Claude, Codex, Gemini, Cursor, Copilot u otro), sigue estas reglas además de las instrucciones de la persona que te pidió el trabajo. Valen igual para todos los asistentes: ninguno tiene reglas aparte.
+Este repositorio es el Gemelo de Bogotá, versión 1.3: toda la ciudad en 3D dentro del repositorio, en cuatro archivos más `servicios.json`, un visor de una pantalla (en computador y en celular, con una parte «En vivo») y «Pregúntale a Bogotá», un conector para asistentes de IA. Si eres un agente de IA (Claude, Codex, Gemini, Cursor, Copilot u otro), sigue estas reglas además de las instrucciones de la persona que te pidió el trabajo. Valen igual para todos los asistentes: ninguno tiene reglas aparte.
 
 Es una **propuesta de Estado X para Croma, no un producto de Croma.** No escribas como si Croma lo hubiera hecho, aprobado o publicado.
 
@@ -11,6 +11,9 @@ npm install
 npm run check      # tipos, catálogo y pruebas: tiene que pasar antes y después de tu cambio
 npm run visor      # el visor: toda Bogotá en una pantalla
 npm run pregunta   # «Pregúntale a Bogotá» por la entrada estándar (MCP)
+npm run servicios  # rehace servicios.json (urgencias, vacunación y wifi): pide a las entidades, con permiso
+npm run copias     # copia la agenda cultural en muestras/copias/agenda.json: unas 50 páginas, con pausa; corre solo cada día
+npm run copias:lugares  # arma muestras/copias/lugares-conocidos.json
 ```
 
 Necesita Node.js 22 o más nuevo. El mapa del repositorio, en pocas líneas, está en [`llms.txt`](llms.txt).
@@ -27,21 +30,24 @@ Necesita Node.js 22 o más nuevo. El mapa del repositorio, en pocas líneas, est
 8. **Español claro.** Textos de pantalla, mensajes y documentos en español, como hablaría un vecino, sin jerga. Los nombres del código también van en español.
 9. **Antes de un cambio:** `npm run check` debe pasar (tipos, catálogo y pruebas).
 10. **Nunca subas secretos.** Las llaves van en variables de entorno (`.env.example`), nunca en el código, en un `.md`, en un issue ni en un mensaje de commit.
-11. **Nada sale sin la persona.** No hagas push, no abras ni cierres issues o pull requests, no crees etiquetas ni publiques nada en GitHub o en otro lugar sin que la persona que te pidió el trabajo lo diga. Los commits locales, en tu rama, sí.
+11. **Lo del IDIGER no se guarda.** La lluvia y los niveles del Sistema de Alerta de Bogotá se leen al momento (en el visor y en el conector) y nunca se escriben en un archivo, en el repositorio ni en las pruebas: la lluvia minutal es de uso no comercial (CC BY-NC 4.0). Tampoco se guardan las obras, los desvíos ni las bicicletas en vivo. Lo único que se copia cada día es la agenda cultural, y va rotulada como copia, no como dato en vivo.
+12. **Nada sale sin la persona.** No hagas push, no abras ni cierres issues o pull requests, no crees etiquetas ni publiques nada en GitHub o en otro lugar sin que la persona que te pidió el trabajo lo diga. Los commits locales, en tu rama, sí.
 
 ## Dónde está cada cosa
 
-- `visor/`: el visor de una pantalla (`npm run visor`; `npm run visor:construir` lo deja listo para un servidor de archivos, con sus datos al lado). En `visor/src/`: `principal.ts` (la pantalla), `logica.ts` (los filtros, el enlace `?ver=` y `?capas=`, la ficha y la lista), `mapa.ts` (el mapa 3D con MapLibre) y `signos.ts` (el signo de cada tipo de lugar).
+- `visor/`: el visor de una pantalla (`npm run visor`; `npm run visor:construir` lo deja listo para un servidor de archivos, con sus datos al lado). En `visor/src/`: `principal.ts` (la pantalla), `logica.ts` (los filtros, el enlace `?ver=` y `?capas=`, la ficha y la lista), `mapa.ts` (el mapa 3D con MapLibre), `signos.ts` (el signo de cada tipo de lugar), `hoja.ts` (la hoja del celular, con el buscador y «Cerca de ti»), `ubicacion.ts` (tu ubicación, que no sale del teléfono), `en-vivo-datos.ts` (pide y lee la lluvia, los ríos, las obras y las bicicletas) y `en-vivo-vista.ts` (lo que se ve de lo en vivo).
 - `muestras/toda-bogota/`: toda Bogotá liviana en cuatro archivos, `bogota.pmtiles`, `verde.pmtiles`, `capas.pmtiles` y `equipamientos.json` (`npm run ciudad-liviana`; con `-- --solo-capas`, solo `capas.pmtiles`), con su `LEEME.md` y su `resumen.json`. Su contrato: `src/ciudad-liviana.ts`.
+- `muestras/toda-bogota/servicios.json`: urgencias, vacunación y wifi gratis (`npm run servicios`), con la dirección como la publica la fuente, sin revisar contra Catastro.
+- `muestras/copias/`: la agenda cultural copiada cada día (`agenda.json`) y el índice para ubicar sus eventos (`lugares-conocidos.json`).
 - `muestras/relieve/`: el relieve de los cerros en teselas, con su índice (`npm run relieve`).
 - `mcp/servidor.ts`: «Pregúntale a Bogotá», el conector MCP, con ocho herramientas de solo lectura. Cómo conectarlo desde cada asistente: `docs/OTRAS_IA.md`.
 - `catalogo/fuentes/`: una ficha por fuente. `catalogo/ciudad.json`: las capas de la copia completa de la ciudad.
 - `ciudad/` (no va al repositorio): la copia completa de la ciudad que baja `npm run ciudad`, o la carpeta que diga `GEMELO_CIUDAD`.
-- `scripts/`: `bajar-ciudad.ts`, `ciudad-liviana.ts` (con sus piezas en `scripts/ciudad-liviana/`), `relieve.ts`, `revisar-catalogo.ts` y `vigilar-fuentes.ts`.
+- `scripts/`: `bajar-ciudad.ts`, `ciudad-liviana.ts` (con sus piezas en `scripts/ciudad-liviana/`), `servicios.ts`, `copias.ts`, `copias-lugares.ts`, `relieve.ts`, `revisar-catalogo.ts` y `vigilar-fuentes.ts`.
 - `src/`: el contrato de la ciudad liviana (`ciudad-liviana.ts`), las preguntas sobre los lugares (`lugares-ciudad.ts`), qué tiene adentro cada construcción (`edificios.ts`), el esquema del catálogo (`catalogo/`), la lectura de la copia de la ciudad (`ciudad/`), lo en vivo (`en-vivo/`), la frescura, el relieve, la geometría, las zonas, los siete sistemas y la vigilancia de las fuentes.
 - `pruebas/`: las pruebas que corre `npm run check`.
 - `docs/`: visión, marco de los siete sistemas, arquitectura, catálogo, en vivo, vigilancia de las fuentes, estándar de bienes públicos digitales y hoja de ruta.
-- `.github/`: las plantillas de issues y de pull requests, y los flujos de revisión. No toques `.github/workflows/` sin permiso.
+- `.github/`: las plantillas de issues y de pull requests, y los flujos: `publicar-visor.yml` (publica el visor) y `copias-diarias.yml` (copia la agenda cada día a las 5:30 a. m. de Bogotá y vuelve a publicar). No toques `.github/workflows/` sin permiso.
 
 ## Si te conectas a la ciudad por el conector
 

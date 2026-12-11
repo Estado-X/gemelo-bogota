@@ -110,6 +110,34 @@ function marca(ctx: CanvasRenderingContext2D, subtipo: Subtipo): void {
       ctx.lineTo(0.46, 0.44);
       ctx.stroke();
       return;
+    case "urgencias": // un signo de admiración: lo urgente
+      ctx.rect(-0.14, -0.6, 0.28, 0.78);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0.44, 0.15, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    case "vacunacion": // una jeringa en diagonal
+      ctx.save();
+      ctx.rotate(-Math.PI / 4);
+      ctx.rect(-0.2, -0.42, 0.4, 0.62);
+      ctx.rect(-0.34, -0.56, 0.68, 0.12);
+      ctx.rect(-0.05, 0.2, 0.1, 0.42);
+      ctx.fill();
+      ctx.restore();
+      return;
+    case "wifi": // tres arcos y un punto
+      ctx.lineWidth = 0.14;
+      ctx.lineCap = "round";
+      for (const r of [0.28, 0.5, 0.72]) {
+        ctx.beginPath();
+        ctx.arc(0, 0.42, r, Math.PI * 1.25, Math.PI * 1.75);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0.42, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+      return;
   }
 }
 

@@ -218,8 +218,10 @@ test("cada bloque tiene sus subtipos, sin repetirse, y cada capa de lugares cae 
     assert.ok(bloque, `${capa} tiene bloque`);
     assert.ok((SUBTIPOS[bloque] as readonly string[]).includes(subtipo), `${capa}: «${subtipo}» es de ${bloque}`);
   }
-  // Cada subtipo del contrato sale de alguna capa, y cada capa de los bloques está en la lista.
-  assert.deepEqual([...new Set(CAPAS_EQUIPAMIENTO.map((c) => c.subtipo))].sort(), [...todos].sort());
+  // Cada subtipo del contrato sale de alguna capa de la copia o, desde la v1.3, de `servicios.json`; y cada capa
+  // de los bloques está en la lista.
+  const deServicios = ["urgencias", "vacunacion", "wifi"];
+  assert.deepEqual([...new Set([...CAPAS_EQUIPAMIENTO.map((c) => c.subtipo), ...deServicios])].sort(), [...todos].sort());
   assert.deepEqual(CAPAS_EQUIPAMIENTO.map((c) => c.capa).sort(), CATEGORIAS_EQUIPAMIENTO.flatMap((c) => c.capas).sort());
 });
 
@@ -417,7 +419,8 @@ test("equipamientos.json es la versión 2: cada lugar con su subtipo, sin teléf
   const texto = readFileSync(join(CARPETA, ARCHIVO_EQUIPAMIENTOS), "utf8");
   assert.ok(!/@[a-z0-9-]+\.[a-z]/i.test(texto), "ningún correo");
   assert.ok(!/(tel[eé]fono|celular|CAITELEFON|CAICELECTR|CAICONTACT)/i.test(texto), "ningún teléfono");
-  for (const s of Object.values(SUBTIPOS).flat()) assert.ok(a.equipamientos.some((e) => e.subtipo === s), `hay al menos un lugar «${s}»`);
+  // Los de `servicios.json` (v1.3) no salen de la copia de la ciudad: se prueban en en-vivo-visor.test.ts.
+  for (const s of Object.values(SUBTIPOS).flat().filter((s) => !["urgencias", "vacunacion", "wifi"].includes(s))) assert.ok(a.equipamientos.some((e) => e.subtipo === s), `hay al menos un lugar «${s}»`);
   for (const f of a.fuentes) assert.ok(f.licencia.length > 0 && f.bajada.length === 10, f.id);
 });
 

@@ -1,0 +1,39 @@
+{
+  "id": "alcaldia-agenda-cultural",
+  "nombre": "Agenda cultural de Bogotá",
+  "entidad": "Alcaldía Mayor de Bogotá (bogota.gov.co)",
+  "dominio": "gobierno",
+  "sistema": "equipamientos",
+  "descripcion": "Los eventos culturales y de recreación que publica la Alcaldía en su agenda: título, fechas, horario, lugar y si son gratis. Solo se publica como página web, sin un archivo de datos.",
+  "url_ficha": "https://bogota.gov.co/que-hacer/agenda-cultural",
+  "acceso": {
+    "tipo": "descarga",
+    "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
+    "formatos": [
+      "html"
+    ]
+  },
+  "licencia": {
+    "nombre": "No declarada",
+    "url": null,
+    "verificada": false
+  },
+  "actualizacion": {
+    "frecuencia": "diaria",
+    "ultima": "2026-12-10",
+    "nota": "La página cambia a diario. El gemelo la copia una vez al día (`npm run copias`, flujo `copias-diarias.yml`) en `muestras/copias/agenda.json`."
+  },
+  "geometria": "punto",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-12-10",
+    "estado": "responde",
+    "como": "Leí la portada de la agenda y las páginas de sus eventos (51 tarjetas, 44 vigentes el 2026-12-10), revisé que robots.txt no impide /que-hacer/ y busqué términos de uso o licencia en el sitio, sin encontrarlos."
+  },
+  "limites": [
+    "El sitio no declara licencia ni términos de uso para su contenido: se copia solo lo necesario (título, fechas, lugar, gratis y enlace) y cada evento lleva el enlace a su página.",
+    "Es una copia del día, no un dato en vivo.",
+    "El lugar se ubica con un índice de nombres de la copia de la ciudad (nombres geográficos de IDECA, equipamientos culturales y parques); el 2026-12-10 se ubicaron 23 de 44.",
+    "A veces la página trae fechas que no cuadran (por ejemplo, un evento de mayo con fin en mayo del año siguiente): se copian como las publica."
+  ]
+}

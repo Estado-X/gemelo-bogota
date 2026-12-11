@@ -2,6 +2,23 @@
 
 El gemelo crece por los siete sistemas de [`MARCO.md`](MARCO.md). Antes de la versión 1.0 hubo versiones de prueba, entre noviembre y diciembre de 2026; de ellas quedaron el catálogo, lo en vivo y la forma de trabajar.
 
+## v1.3 · En vivo, urgencias, vacunación, wifi y agenda (10 dic 2026)
+
+- **Lugares nuevos** en `muestras/toda-bogota/servicios.json`, que arma `npm run servicios` directo de los servicios de mapas de las entidades, sin teléfonos ni correos: 82 urgencias (IPS con servicio de urgencias, Secretaría de Salud) y 308 puntos de vacunación (Secretaría de Salud), en el bloque Salud, y 588 puntos de wifi gratis (Secretaría General), en un sexto bloque, «Servicios». Sus direcciones van como las publica la fuente, sin revisar contra las placas de Catastro. En total son 6.625 lugares (5.647 más 978).
+- **«En vivo» en el visor:** una pastilla «En vivo · …» y una sección en la hoja o en el panel, leída al momento y directo de cada fuente oficial, sin guardar nada. La lluvia y el nivel de quebradas y ríos del Sistema de Alerta de Bogotá del IDIGER (la lluvia minutal es de uso no comercial, CC BY-NC 4.0, y solo se muestra; la clasificación diaria oficial va de sin lluvia a muy alta; los ríos van sin color de alerta porque el IDIGER no publica cómo leer sus umbrales). Las obras, los cierres y los desvíos vigentes con plan de manejo de tránsito de la Secretaría de Movilidad (SIMUR), dibujados con líneas punteadas, con «cerca» a 600 m o menos. Las estaciones de bicicletas compartidas, con bicis y puestos libres. A las fuentes se les pide toda la ciudad, no tu zona: lo cercano se calcula en el teléfono, así que no saben dónde estás. Si una fuente no responde, la sección lo dice, y lo en vivo arranca sin esperar al mapa.
+- **Agenda cultural, en copia diaria.** bogota.gov.co solo la publica como páginas web: `npm run copias` las lee una vez al día (unas 50, con un segundo de pausa y el agente `GemeloDeBogota/1.3`) y escribe `muestras/copias/agenda.json`, y el flujo `.github/workflows/copias-diarias.yml` lo corre cada día a las 5:30 a. m. de Bogotá y vuelve a publicar el visor. Los lugares se ubican con un índice pequeño de la copia de la ciudad (`npm run copias:lugares`): el 10 de diciembre, 23 de 44 eventos. El visor la muestra como «Agenda cultural cerca» (a 3 km o menos), rotulada como copia diaria, no como dato en vivo. El sitio no declara licencia: cada evento enlaza a su página.
+- **Cortes de agua del Acueducto: en pausa.** Su página responde a los programas con una verificación de robots y no intentamos saltarla. No se muestran hasta que el Acueducto publique datos abiertos; se está preparando una solicitud.
+- **Catálogo de 69 fuentes,** con fichas nuevas: `sds-ips-urgencias`, `sds-ips-vacunacion`, `sg-wifi-gratis`, `sdm-pmt-vigentes`, `sdm-desvios-obra`, `tembici-bicis-compartidas`, `alcaldia-agenda-cultural` y `eaab-cortes-programados`. Las obras, los desvíos y las bicicletas no declaran licencia: falta confirmarla con la Secretaría de Movilidad.
+- **La política de seguridad de la página** deja conexiones solo a `app.sab.gov.co`, `sig.simur.gov.co` y `bogota.publicbikesystem.net`.
+- **136 pruebas:** 134 pasan y 2 se saltan.
+
+## v1.2 · El gemelo en el celular (10 dic 2026)
+
+- **La misma página, en pantallas de 720 px o menos:** el mapa ocupa toda la pantalla y el panel pasa a una hoja que se sube desde abajo, en tres alturas.
+- **La hoja trae** un buscador de lugares; «Cerca de ti» primero (el lugar más cercano de cada grupo encendido, con su distancia y su dirección, y un «Ver más»); lo mismo que el panel; y la ficha del edificio.
+- **Abre donde estás,** si das permiso; fuera de Bogotá o sin permiso, abre en el Centro. La ubicación no sale del teléfono: no se guarda, no va en el enlace y no se manda a ningún lado.
+- **Botones flotantes:** mi ubicación, acercar, alejar y norte. Tocar un edificio o un punto abre su ficha.
+
 ## v1.1 · Estrato, riesgo, agua y metro (4 dic 2026)
 
 - **Cuatro archivos en vez de tres,** con el contrato en su versión 1.1 (`src/ciudad-liviana.ts`): `bogota.pmtiles` (81,0 MB), `verde.pmtiles` (18,1 MB), el nuevo `capas.pmtiles` (1,9 MB) y `equipamientos.json` (2,0 MB, sin cambios), en megabytes de 1.000.000 de bytes. Cada PMTiles trae sus fuentes en los metadatos.
@@ -25,13 +42,16 @@ El gemelo crece por los siete sistemas de [`MARCO.md`](MARCO.md). Antes de la ve
 ### Datos que faltan
 
 - **La dirección de las IPS.** Su servicio de mapas no respondió el día en que se pidió, así que las 3.059 van sin dirección. Hay que volver a correr `npm run ciudad-liviana -- --bajar` cuando responda.
+- **Revisar contra Catastro las direcciones de las urgencias, la vacunación y el wifi,** que hoy van como las publica la fuente.
+- **Los cortes de agua del Acueducto,** cuando el Acueducto publique datos abiertos.
+- **Confirmar con la Secretaría de Movilidad la licencia** de las obras, los desvíos y las bicicletas compartidas.
 - **Los paraderos del SITP.** Son más de 7.000 puntos y llenarían el mapa: falta decidir cómo mostrarlos sin taparlo todo (por ejemplo, solo al acercarse). Es un issue pendiente.
 - **Más bloques:** los parques como lugares que se buscan y se tocan, no solo como verde de fondo; las bibliotecas; y después el deporte y el cuidado.
 
 ### Lo que el visor todavía no muestra
 
 - **El resto del riesgo en el visor:** la amenaza por encharcamiento, cuando su fuente se pueda leer sin bajar un archivo de 1,56 GB, y la respuesta sísmica, con sus límites dichos. Las cuatro amenazas del POT ya están desde la v1.1.
-- **Lo en vivo en el visor:** los buses de TransMilenio y los sensores del IDIGER, que hoy solo están en el conector, con la misma regla de frescura y sin guardar nada.
+- **Los buses de TransMilenio en vivo en el visor.** La lluvia, los ríos, las obras y las bicicletas ya están desde la v1.3; los buses siguen solo en el conector porque TransMilenio no deja que una página lea su feed.
 - **Distancias por las calles,** no en línea recta, para preguntar qué tan lejos queda de verdad un colegio, un centro de salud o un paradero.
 
 ### Para todas las personas

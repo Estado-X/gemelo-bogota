@@ -1,0 +1,37 @@
+{
+  "id": "tembici-bicis-compartidas",
+  "nombre": "Bicicletas compartidas: estaciones y disponibilidad (GBFS)",
+  "entidad": "Operador del sistema de bicicletas compartidas de Bogotá, contratado por la Secretaría Distrital de Movilidad",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Las estaciones del sistema de bicicletas compartidas, con nombre, dirección, capacidad y, casi al segundo, cuántas bicicletas y cuántos puestos libres tiene cada una y si está en servicio, en el formato abierto GBFS.",
+  "url_ficha": "https://bogota.publicbikesystem.net/customer/gbfs/v2/gbfs.json",
+  "acceso": {
+    "tipo": "tiempo-real",
+    "url": "https://bogota.publicbikesystem.net/customer/gbfs/v2/en/station_status.json",
+    "formatos": [
+      "json"
+    ]
+  },
+  "licencia": {
+    "nombre": "No declarada",
+    "url": null,
+    "verificada": false
+  },
+  "actualizacion": {
+    "frecuencia": "tiempo-real",
+    "ultima": "2026-12-10",
+    "nota": "El estado de las estaciones dice cuánto dura (ttl de 9 a 30 segundos) y trae la hora de la última actualización."
+  },
+  "geometria": "punto",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-12-10",
+    "estado": "responde",
+    "como": "Leí system_information (256 estaciones, sistema bogota_bike, GBFS 2.3), station_information y station_status, y probé que responden con access-control-allow-origin: *. El visor las lee al momento, sin guardarlas."
+  },
+  "limites": [
+    "Lo publica el operador privado del sistema; no declara licencia. Hay que confirmar con la Secretaría de Movilidad que se puede mostrar.",
+    "Según la prensa, parte del sistema está cerrada; el estado de cada estación lo dice."
+  ]
+}

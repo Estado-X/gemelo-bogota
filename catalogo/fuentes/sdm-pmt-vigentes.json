@@ -1,0 +1,40 @@
+{
+  "id": "sdm-pmt-vigentes",
+  "nombre": "Planes de manejo de tránsito vigentes: tramos de vía con obra",
+  "entidad": "Secretaría Distrital de Movilidad (SDM), SIMUR",
+  "dominio": "movilidad",
+  "sistema": "movilidad",
+  "descripcion": "Los tramos de vía con un plan de manejo de tránsito vigente por obras de infraestructura (capa 2) y de servicios públicos (capa 3): dirección de inicio y fin, fechas de inicio y fin, horario de trabajo y de cierre, localidad y estado de la vía (por ejemplo, «Cerrado»).",
+  "url_ficha": "https://sig.simur.gov.co/arcgis/rest/services/PMT/PMT_Publicacion_Vigentes_Externos/FeatureServer",
+  "acceso": {
+    "tipo": "tiempo-real",
+    "url": "https://sig.simur.gov.co/arcgis/rest/services/PMT/PMT_Publicacion_Vigentes_Externos/FeatureServer/2",
+    "formatos": [
+      "json",
+      "geojson"
+    ]
+  },
+  "licencia": {
+    "nombre": "No declarada",
+    "url": null,
+    "verificada": false
+  },
+  "actualizacion": {
+    "frecuencia": "desconocida",
+    "ultima": "2026-12-10",
+    "nota": "El servicio no declara su frecuencia. El 2026-12-10 tenía 4.560 tramos de obra de infraestructura y 200 de servicios públicos con fecha de fin desde ese día; la capa hermana «Provisional» se había editado ese mismo día."
+  },
+  "geometria": "linea",
+  "muestra_centro": null,
+  "verificacion": {
+    "fecha": "2026-12-10",
+    "estado": "responde",
+    "como": "Leí la ficha JSON del servicio y de las capas 2 y 3, las conté con FFIN >= CURRENT_DATE, pedí un tramo de muestra de cada una y probé que responde con Access-Control-Allow-Origin a la página del gemelo. El visor la lee al momento, sin guardarla."
+  },
+  "limites": [
+    "El servicio no declara licencia: hay que confirmarla con la Secretaría de Movilidad. Sus conjuntos hermanos en el portal de datos abiertos son CC BY 4.0.",
+    "Trae el nombre del contratista de la obra (una empresa o un consorcio, no una persona); el visor no lo muestra.",
+    "Se usa solo la versión «Externos»: la «Provisional» trae los usuarios internos que editaron cada tramo.",
+    "Un tramo con plan de manejo vigente no siempre está cerrado a esa hora: el horario de cierre viene en texto («22:00-05:00», «24 HORAS»)."
+  ]
+}

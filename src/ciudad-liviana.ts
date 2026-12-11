@@ -1,5 +1,5 @@
 /**
- * Contrato de la ciudad liviana (v1.1).
+ * Contrato de la ciudad liviana (v1.3).
  *
  * Toda Bogotá en 3D cabe en cuatro archivos dentro del repositorio, para que quien lo clone la vea
  * sin cuenta, sin llaves y sin la copia completa de la ciudad:
@@ -47,6 +47,74 @@ export const CAPA_AGUA = "agua";
 
 /** v1.1: las capas que se encienden en el panel (arrancan apagadas), en su propio archivo. */
 export const ARCHIVO_CAPAS = "capas.pmtiles";
+
+/**
+ * v1.3: más lugares, con la misma forma de `equipamientos.json` (`ArchivoEquipamientos`), tomados directo de los
+ * servicios de mapas de las entidades con `npm run servicios` (sin la copia de la ciudad): urgencias y
+ * vacunación (bloque Salud) y wifi gratis (bloque Servicios). Van sueltos (`como: "suelto"`, sin construcción
+ * ni manzana), con `revision: "sin-revisar"`, y sus `id` empiezan en `ID_SERVICIOS` para no chocar con los de
+ * `equipamientos.json`. El visor y el conector los leen juntos. Nunca traen teléfonos ni correos.
+ */
+export const ARCHIVO_SERVICIOS = "servicios.json";
+export const ID_SERVICIOS = 100_000;
+
+/**
+ * v1.3: las copias diarias que deja el flujo `.github/workflows/copias-diarias.yml` (`npm run copias`), en
+ * `muestras/copias/`: la agenda cultural de bogota.gov.co y los cortes de agua programados del Acueducto. Son
+ * fotos del día, no datos en vivo: cada archivo dice cuándo se copió y de dónde.
+ */
+export const CARPETA_COPIAS = "muestras/copias";
+export const ARCHIVO_AGENDA = "agenda.json";
+export const ARCHIVO_CORTES = "cortes-agua.json";
+
+/** De dónde salió una copia diaria: la página, cuándo se copió y la nota de uso. */
+export interface OrigenDeCopia {
+  fuente: string;
+  nombre: string;
+  url: string;
+  copiada: string;
+  nota: string;
+}
+
+/** Un evento de la agenda. `lon` y `lat` son los del lugar si se pudo ubicar; si no, null (va solo en la lista). */
+export interface EventoAgenda {
+  titulo: string;
+  /** Fecha y hora como las escribe la página, y la fecha de inicio en ISO si se pudo leer. */
+  cuando: string;
+  inicio: string | null;
+  fin: string | null;
+  lugar: string | null;
+  gratis: boolean | null;
+  url: string;
+  lon: number | null;
+  lat: number | null;
+  /** Cómo se ubicó el lugar (por ejemplo, «nombre geográfico de IDECA»), o null si no se ubicó. */
+  ubicado: string | null;
+}
+
+export interface ArchivoAgenda {
+  version: 1;
+  origen: OrigenDeCopia;
+  eventos: EventoAgenda[];
+}
+
+/** Un corte de agua programado, por barrio. `lon` y `lat` son los del barrio (sector catastral) si se ubicó. */
+export interface CorteDeAgua {
+  localidad: string;
+  barrios: string;
+  /** Fecha y horario como los publica el Acueducto, y la fecha en ISO si se pudo leer. */
+  cuando: string;
+  fecha: string | null;
+  motivo: string | null;
+  lon: number | null;
+  lat: number | null;
+}
+
+export interface ArchivoCortes {
+  version: 1;
+  origen: OrigenDeCopia;
+  cortes: CorteDeAgua[];
+}
 
 /**
  * Las cuatro amenazas del POT que trae la copia de la ciudad, como bits (una construcción puede caer en
@@ -113,6 +181,8 @@ export const BIT_CATEGORIA = {
   seguridad: 4,
   cultura: 8,
   movilidad: 16,
+  /** v1.3: servicios para la gente que no son un edificio público de los otros bloques (hoy, el wifi gratis). */
+  servicios: 32,
 } as const;
 export type IdCategoriaLiviana = keyof typeof BIT_CATEGORIA;
 
@@ -121,11 +191,12 @@ export type IdCategoriaLiviana = keyof typeof BIT_CATEGORIA;
  * (por ejemplo, en Seguridad: estación de policía, CAI y estación de bomberos).
  */
 export const SUBTIPOS = {
-  salud: ["ips"],
+  salud: ["ips", "urgencias", "vacunacion"],
   educacion: ["colegio"],
   seguridad: ["policia", "cai", "bomberos"],
   cultura: ["cultural"],
   movilidad: ["transmilenio", "metro"],
+  servicios: ["wifi"],
 } as const satisfies Record<IdCategoriaLiviana, readonly string[]>;
 export type Subtipo = (typeof SUBTIPOS)[IdCategoriaLiviana][number];
 
@@ -165,7 +236,9 @@ export type RevisionDireccion =
   /** Hay dirección en la fuente, pero ninguna placa cercana dice lo mismo. Se muestra con ese aviso. */
   | "no-casa"
   /** La fuente no trae dirección. */
-  | "sin-dato";
+  | "sin-dato"
+  /** v1.3: la fuente trae dirección, pero no se revisó contra las placas (los lugares de `servicios.json`). */
+  | "sin-revisar";
 
 export interface Equipamiento {
   /** Id estable dentro del archivo. */

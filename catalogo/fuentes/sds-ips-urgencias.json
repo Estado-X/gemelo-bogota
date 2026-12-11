@@ -1,0 +1,50 @@
+{
+  "id": "sds-ips-urgencias",
+  "nombre": "Instituciones de salud con servicios de urgencias",
+  "entidad": "Secretaría Distrital de Salud (SDS)",
+  "dominio": "servicios",
+  "sistema": "equipamientos",
+  "descripcion": "Las sedes de instituciones prestadoras de salud que tienen servicio de urgencias en Bogotá, con nombre, dirección, localidad, subred, naturaleza (pública o privada) y complejidad.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/instituciones-de-salud-con-servicios-de-urgencias-en-bogota-d-c",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://services2.arcgis.com/gbSgj4rkRPxvGhp6/arcgis/rest/services/IPS_servicios_de_urgencias/FeatureServer/0",
+    "formatos": [
+      "json",
+      "geojson"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2026-08-18",
+    "nota": "El servicio dice que su última edición fue el 2026-08-18; la ficha del portal fue modificada el 2026-08-20."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": null,
+    "campos_utiles": [
+      "sede_nombr",
+      "direccion",
+      "Localidad",
+      "Naturaleza",
+      "Complejida"
+    ],
+    "nota": "84 sedes en toda la ciudad (returnCountOnly, 2026-12-10); 2 vienen sin punto o fuera de Bogotá y no entran. La capa también trae teléfono y correo: no se piden."
+  },
+  "verificacion": {
+    "fecha": "2026-12-10",
+    "estado": "responde",
+    "como": "Leí la ficha JSON de la capa (campos y última edición), la conté con returnCountOnly, pedí dos sedes de muestra y leí la ficha del portal (API CKAN: licencia CC BY 4.0). La bajó `npm run servicios`."
+  },
+  "limites": [
+    "La capa trae teléfono y correo de cada sede: el gemelo pide solo nombre, dirección, naturaleza y complejidad.",
+    "No dice si el servicio de urgencias está abierto en este momento ni qué tan lleno está.",
+    "La dirección no se revisó contra las placas de Catastro."
+  ]
+}

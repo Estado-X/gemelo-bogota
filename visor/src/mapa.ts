@@ -73,6 +73,11 @@ const AGUA_BORDE = "agua-borde";
 const AGUA_LINEA = "agua-linea";
 const METRO = "metro";
 const METRO_BORDE = "metro-borde";
+/** v1.3: lo en vivo, en GeoJSON que arma principal.ts con lo que se pidió al momento (nada se guarda). */
+const VIVO_LINEAS = "vivo-lineas";
+const VIVO_PUNTOS = "vivo-puntos";
+const VIVO_OBRAS = "vivo-obras";
+const VIVO_SENSORES = "vivo-sensores";
 const zonaDe = (id: IdAmenaza) => `zona-${id}`;
 const bordeDeZona = (id: IdAmenaza) => `zona-${id}-borde`;
 const POLIGONOS: ExpressionSpecification = ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false];
@@ -500,7 +505,7 @@ export class Mapa {
 
   /** Carga los lugares en la capa de puntos. */
   ponerLugares(todos: readonly Equipamiento[]): void {
-    const peso: Record<IdCategoriaLiviana, number> = { salud: 1, educacion: 2, cultura: 3, movilidad: 4, seguridad: 5 };
+    const peso: Record<IdCategoriaLiviana, number> = { salud: 1, educacion: 2, cultura: 3, movilidad: 4, seguridad: 5, servicios: 6 };
     (this.gl.getSource(PUNTOS) as GeoJSONSource | undefined)?.setData({
       type: "FeatureCollection",
       features: todos.map((x) => ({ type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: { i: x.id, s: x.subtipo, k: peso[x.categoria] } })),
@@ -680,6 +685,42 @@ export class Mapa {
    * Pone (o quita, con null) el punto «Tú estás aquí». Es un elemento de la página encima del mapa: la ubicación
    * no sale del teléfono, no se guarda y no va en el enlace.
    */
+  /**
+   * Lo en vivo en el mapa (v1.3): las obras y desvíos vigentes como líneas punteadas en la calle, y los sensores
+   * de lluvia y nivel y las estaciones de bicicletas como puntos pequeños. `null` lo quita. Va debajo de los
+   * edificios y de los lugares, para no tapar nada.
+   */
+  ponerEnVivo(lineas: GeoJSON.FeatureCollection | null, puntos: GeoJSON.FeatureCollection | null): void {
+    const vacio: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
+    const fuente = (id: string, datos: GeoJSON.FeatureCollection) => {
+      const f = this.gl.getSource(id) as GeoJSONSource | undefined;
+      if (f) f.setData(datos);
+      else this.gl.addSource(id, { type: "geojson", data: datos });
+    };
+    fuente(VIVO_LINEAS, lineas ?? vacio);
+    fuente(VIVO_PUNTOS, puntos ?? vacio);
+    const debajo = this.gl.getLayer(GRIS) ? GRIS : undefined;
+    if (!this.gl.getLayer(VIVO_OBRAS))
+      this.gl.addLayer(
+        { id: VIVO_OBRAS, type: "line", source: VIVO_LINEAS, minzoom: 12, layout: { "line-join": "round", "line-cap": "butt" }, paint: { "line-color": ["match", ["get", "k"], "desvio", variable("--aviso"), variable("--alerta")], "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.5, 17, 5], "line-dasharray": [2, 1.4], "line-opacity": 0.9 } },
+        debajo,
+      );
+    if (!this.gl.getLayer(VIVO_SENSORES))
+      this.gl.addLayer({
+        id: VIVO_SENSORES,
+        type: "circle",
+        source: VIVO_PUNTOS,
+        minzoom: 11,
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 2.5, 16, 6],
+          "circle-color": ["match", ["get", "k"], "lluvia", variable("--agua-borde"), "nivel", variable("--agua-borde"), "bici", variable("--bien"), variable("--apagado")],
+          "circle-stroke-color": variable("--fondo"),
+          "circle-stroke-width": 1.2,
+          "circle-opacity": ["case", ["==", ["get", "apagada"], 1], 0.35, 0.95],
+        },
+      });
+  }
+
   ponerTuUbicacion(punto: [number, number] | null): void {
     if (!punto) {
       this.tuUbicacion?.remove();

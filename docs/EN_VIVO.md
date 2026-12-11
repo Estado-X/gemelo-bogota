@@ -1,6 +1,6 @@
-# En vivo: los buses de TransMilenio y los sensores del IDIGER
+# En vivo: buses, lluvia, ríos, obras y bicicletas
 
-Lo único del gemelo que se lee en vivo: **dónde van los buses de TransMilenio ahora**, leído del GTFS Realtime oficial, y **la lluvia y el nivel de las quebradas**, leídos del Sistema de Alerta de Bogotá del IDIGER, cada uno con su fuente y su hora. En la versión 1.0 están en el conector «Pregúntale a Bogotá», no en el visor. Lo demás del gemelo es una copia fechada.
+Lo que el gemelo lee en vivo: **dónde van los buses de TransMilenio ahora**, leído del GTFS Realtime oficial, y **la lluvia y el nivel de las quebradas**, leídos del Sistema de Alerta de Bogotá del IDIGER, cada uno con su fuente y su hora. Esas dos están en el conector «Pregúntale a Bogotá» (la lluvia y los ríos, también en el visor desde la v1.3). Las obras, los desvíos y las bicicletas compartidas están solo en el visor. Más abajo, en «En vivo en el visor», va lo que hace la página. Lo demás del gemelo es una copia fechada.
 
 ## Los buses: qué responde
 
@@ -72,8 +72,45 @@ La segunda fuente en vivo: **la lluvia y el nivel de quebradas y ríos**, leído
 
 El módulo es `src/en-vivo/idiger.ts`, con sus pruebas en `pruebas/en-vivo-idiger.test.ts`.
 
+## En vivo en el visor (desde la v1.3)
+
+El visor tiene una pastilla «En vivo · …» y una sección en la hoja (celular) o en el panel (computador). Lee, en el navegador de cada persona, directo de cada fuente oficial, y **no guarda nada**. Arranca sin esperar al mapa: funciona aunque el mapa 3D no se pueda dibujar.
+
+| Qué | De dónde | Cada cuánto |
+| --- | --- | --- |
+| Lluvia y nivel de quebradas y ríos | Sistema de Alerta de Bogotá (SAB) del IDIGER, `app.sab.gov.co` | Cada 2 minutos |
+| Estaciones de bicicletas compartidas, con bicis y puestos libres | El GBFS del operador del sistema, `bogota.publicbikesystem.net` | Cada minuto |
+| Obras, cierres y desvíos vigentes con plan de manejo de tránsito | Secretaría de Movilidad, SIMUR, `sig.simur.gov.co` | Cada 30 minutos |
+
+Solo se pide mientras la página está a la vista: si cambias de pestaña, se detiene.
+
+- **Qué se muestra.** La lluvia con la clasificación diaria oficial (sin lluvia, baja, moderada, alta o muy alta); los niveles de quebradas y ríos; las obras, los cierres y los desvíos, dibujados en el mapa con líneas punteadas, y los que quedan «cerca», a 600 m o menos; y las estaciones de bicicletas con sus bicis y puestos libres.
+- **Toda la ciudad, no tu zona.** A las fuentes se les pide Bogotá entera. Lo que queda cerca de ti se calcula en tu teléfono, así que las fuentes no saben dónde estás.
+- **Sin guardar.** La lluvia minutal del SAB es de uso no comercial (Creative Commons Atribución-NoComercial 4.0): se muestra y nunca se guarda ni se redistribuye.
+- **Si una fuente no responde,** la sección lo dice, sin inventar un valor.
+- **La política de seguridad de la página** solo deja conexiones a `app.sab.gov.co`, `sig.simur.gov.co` y `bogota.publicbikesystem.net`. Se publica con GitHub Pages, sin servidor propio: no hay caché compartida, así que cada navegador consulta la fuente a su ritmo, y por eso los ritmos de arriba son pausados.
+
+Límites:
+
+- **Los niveles de los ríos van sin color de alerta.** El IDIGER no publica cómo leer sus umbrales, y el gemelo no los inventa.
+- **Las obras, los desvíos y las bicicletas no declaran licencia.** Falta confirmarla con la Secretaría de Movilidad.
+- **Los buses no están en el visor.** TransMilenio no deja que una página lea su feed; siguen solo en el conector.
+
+Los módulos están en `visor/src/en-vivo-datos.ts` (pedir y leer cada fuente) y `visor/src/en-vivo-vista.ts` (lo que se ve).
+
+### La agenda cultural: una copia diaria, no en vivo
+
+La agenda cultural de la ciudad (bogota.gov.co) solo se publica como páginas web. Por eso **no es en vivo**: `npm run copias` la lee una vez al día (unas 50 páginas, con un segundo de pausa y el agente `GemeloDeBogota/1.3`) y escribe `muestras/copias/agenda.json`. El flujo `.github/workflows/copias-diarias.yml` lo corre todos los días a las 5:30 a. m. de Bogotá y vuelve a publicar el visor.
+
+Los eventos se ubican con un índice pequeño sacado de la copia de la ciudad (`npm run copias:lugares`, que escribe `muestras/copias/lugares-conocidos.json`): el 10 de diciembre de 2026 se ubicaron 23 de 44 eventos. El visor los muestra como «Agenda cultural cerca» (a 3 km o menos) dentro de la parte en vivo, con un rótulo que dice que es una copia diaria. El sitio no declara licencia: cada evento enlaza a su página.
+
+### Los cortes de agua: en pausa
+
+La página del Acueducto responde a los programas con una verificación de robots (Radware) y no intentamos saltarla. El gemelo no muestra los cortes programados hasta que el Acueducto publique datos abiertos; se está preparando una solicitud.
+
 ## Lo que sigue
 
-- **Lo en vivo en el visor.** Hoy los buses y los sensores solo están en el conector. Llevarlos al visor exige un servidor que comparta la caché entre todas las personas, para que la fuente reciba las mismas consultas con una persona que con cien mil.
+- **Los buses en el visor.** Los buses de TransMilenio siguen solo en el conector. Llevarlos a una página exige que TransMilenio permita leer su feed desde el navegador, o un servidor que comparta la caché entre todas las personas, para que la fuente reciba las mismas consultas con una persona que con cien mil.
+- **Los cortes de agua,** cuando el Acueducto publique datos abiertos.
 - **La API de Croma.** El código abierto de Paradero muestra cómo se conecta (dirección, encabezado de la llave, el endpoint `vehicles` y la forma de sus respuestas). En la v1 no hay adaptador. Cuando lo haya, deberá cumplir la misma forma que el lector de TransMilenio (`Lector` en `src/en-vivo/transmilenio.ts`), así cambiarlo no toca el conector; leer la llave solo de una variable de entorno, nunca del código ni de un mensaje; validar con Zod cada respuesta; usar el código de ruta de Croma (`route_code`) en vez del `route_id`; y sumar llegadas a paraderos y alertas con la misma regla de los cinco minutos. Si se usa, y cómo, lo decide Croma.
 - **Las actualizaciones de viaje y las alertas** del GTFS Realtime de TransMilenio.

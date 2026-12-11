@@ -14,7 +14,7 @@ import { coordenadas, type Feature, type Geometry } from "./geometria";
  */
 
 export interface CategoriaDeEquipamiento {
-  id: "salud" | "educacion" | "cultura" | "seguridad" | "movilidad";
+  id: "salud" | "educacion" | "cultura" | "seguridad" | "movilidad" | "servicios";
   nombre: string;
   sistema: Sistema;
   /** Las capas de la copia de la ciudad cuyos puntos dan esta categoría. */
@@ -24,11 +24,13 @@ export interface CategoriaDeEquipamiento {
 
 /** En este orden se desempata cuando una construcción tiene adentro puntos de dos categorías con la misma cuenta. */
 export const CATEGORIAS_EQUIPAMIENTO: readonly CategoriaDeEquipamiento[] = [
-  { id: "salud", nombre: "Salud", sistema: "equipamientos", capas: ["salud"], fuentes: ["sds-ips-salud"] },
+  { id: "salud", nombre: "Salud", sistema: "equipamientos", capas: ["salud"], fuentes: ["sds-ips-salud", "sds-ips-urgencias", "sds-ips-vacunacion"] },
   { id: "educacion", nombre: "Educación", sistema: "equipamientos", capas: ["colegios"], fuentes: ["sed-colegios"] },
   { id: "seguridad", nombre: "Seguridad y emergencias", sistema: "equipamientos", capas: ["estaciones-policia", "cai", "estaciones-bomberos"], fuentes: ["scj-estaciones-policia", "scj-cai", "bomberos-estaciones"] },
   { id: "cultura", nombre: "Cultura", sistema: "equipamientos", capas: ["equipamientos-culturales"], fuentes: ["idartes-equipamientos-culturales"] },
   { id: "movilidad", nombre: "Movilidad", sistema: "movilidad", capas: ["estaciones-transmilenio", "metro-estaciones"], fuentes: ["transmilenio-estaciones-troncales", "metro-linea1-estaciones"] },
+  // v1.3: sin capa en la copia de la ciudad; sus lugares salen de `npm run servicios` (`servicios.json`).
+  { id: "servicios", nombre: "Servicios", sistema: "servicios", capas: [], fuentes: ["sg-wifi-gratis"] },
 ];
 
 export type IdCategoria = CategoriaDeEquipamiento["id"];
@@ -409,6 +411,7 @@ export const USO_QUE_COINCIDE: Readonly<Record<IdCategoria, readonly string[]>> 
   seguridad: ["institucional"],
   // Las estaciones casi nunca caen dentro de una construcción de Catastro: van como punto, sin pintar edificio.
   movilidad: [],
+  servicios: [],
 };
 
 export function equipamientoPropio(categoria: IdCategoria | null, uso: string | null): boolean {

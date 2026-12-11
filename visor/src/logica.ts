@@ -23,8 +23,8 @@ export interface Categoria {
  * Los nombres son los de `CATEGORIAS_EQUIPAMIENTO` de `src/edificios.ts`; se copian aquí para no traerse al
  * visor ese módulo (y con él el esquema del catálogo y zod). La prueba comprueba que sigan iguales.
  */
-const NOMBRES: Record<IdCategoriaLiviana, string> = { salud: "Salud", educacion: "Educación", seguridad: "Seguridad y emergencias", cultura: "Cultura", movilidad: "Movilidad" };
-export const CATEGORIAS: readonly Categoria[] = (["educacion", "salud", "seguridad", "movilidad", "cultura"] as const).map((id) => ({
+const NOMBRES: Record<IdCategoriaLiviana, string> = { salud: "Salud", educacion: "Educación", seguridad: "Seguridad y emergencias", cultura: "Cultura", movilidad: "Movilidad", servicios: "Servicios" };
+export const CATEGORIAS: readonly Categoria[] = (["educacion", "salud", "seguridad", "movilidad", "cultura", "servicios"] as const).map((id) => ({
   id,
   nombre: NOMBRES[id],
   bit: BIT_CATEGORIA[id],
@@ -49,6 +49,9 @@ const NOMBRES_DE_TIPO: Record<Subtipo, [string, string]> = {
   cultural: ["Lugares de cultura", "Lugar de cultura"],
   transmilenio: ["Estaciones de TransMilenio", "Estación de TransMilenio"],
   metro: ["Estaciones del metro", "Estación del metro"],
+  urgencias: ["Urgencias", "Servicio de urgencias"],
+  vacunacion: ["Puntos de vacunación", "Punto de vacunación"],
+  wifi: ["Wifi gratis", "Punto de wifi gratis"],
 };
 
 /** Todos los tipos, en el orden del panel. */
@@ -197,6 +200,7 @@ export interface TextoDeDireccion {
  * La dirección y su revisión, como las dice el visor:
  *  - `casa`: «Dirección revisada con Catastro» (se muestra la de la placa; si no vino, la de la fuente).
  *  - `no-casa`: la de la fuente, con el aviso «No casa con las placas de Catastro».
+ *  - `sin-revisar` (v1.3): la de la fuente, con «Como la publica la fuente; sin revisar con Catastro».
  *  - `sin-dato`: «La fuente no publica la dirección».
  */
 export function textoDeDireccion(e: Pick<Equipamiento, "revision" | "direccion_fuente" | "direccion_catastro">): TextoDeDireccion {
@@ -205,6 +209,7 @@ export function textoDeDireccion(e: Pick<Equipamiento, "revision" | "direccion_f
   const catastro = limpia(e.direccion_catastro);
   if (e.revision === "casa" && (catastro ?? fuente)) return { direccion: catastro ?? fuente, nota: "Dirección revisada con Catastro", estado: "revisada" };
   if (e.revision === "no-casa" && fuente) return { direccion: fuente, nota: "No casa con las placas de Catastro", estado: "aviso" };
+  if (e.revision === "sin-revisar" && fuente) return { direccion: fuente, nota: "Como la publica la fuente; sin revisar con Catastro", estado: "aviso" };
   return { direccion: null, nota: "La fuente no publica la dirección", estado: "sin-dato" };
 }
 
@@ -407,6 +412,15 @@ export function lugaresEnLaCaja(todos: readonly Equipamiento[], encendidos: read
 // ───────────────────────────── El archivo ─────────────────────────────
 
 /**
+ * Junta `equipamientos.json` con `servicios.json` (v1.3): las fuentes y los lugares de los dos, en ese orden.
+ * Si falta el segundo, queda el primero tal cual.
+ */
+export function juntarArchivos(a: ArchivoEquipamientos, b: ArchivoEquipamientos | null): ArchivoEquipamientos {
+  if (!b) return a;
+  return { ...a, fuentes: [...a.fuentes, ...b.fuentes], equipamientos: [...a.equipamientos, ...b.equipamientos] };
+}
+
+/**
  * Revisa que el archivo de equipamientos tenga la forma del contrato (versión 2) antes de usarlo. Devuelve el
  * archivo o un mensaje en palabras claras de qué falla.
  */
@@ -431,7 +445,7 @@ export function revisarArchivo(datos: unknown): { archivo: ArchivoEquipamientos 
       typeof x["lon"] === "number" &&
       typeof x["lat"] === "number" &&
       (x["edificio"] === null || typeof x["edificio"] === "number") &&
-      ["casa", "no-casa", "sin-dato"].includes(String(x["revision"]));
+      ["casa", "no-casa", "sin-dato", "sin-revisar"].includes(String(x["revision"]));
     if (!bien) return mal(`El lugar número ${i + 1} del archivo de equipamientos no tiene la forma del contrato.`);
   }
   return { archivo: d as unknown as ArchivoEquipamientos & { ejemplo?: string }, problema: null };
@@ -787,12 +801,15 @@ export interface GrupoDeCerca {
 /** Los grupos de «Cerca de ti», en su orden. */
 export const GRUPOS_DE_CERCA: readonly GrupoDeCerca[] = [
   { id: "colegio", nombre: "Colegio", categoria: "educacion", tipos: ["colegio"] },
+  { id: "urgencias", nombre: "Urgencias", categoria: "salud", tipos: ["urgencias"] },
   { id: "ips", nombre: "Salud (IPS)", categoria: "salud", tipos: ["ips"] },
+  { id: "vacunacion", nombre: "Vacunación", categoria: "salud", tipos: ["vacunacion"] },
   { id: "cai", nombre: "CAI", categoria: "seguridad", tipos: ["cai"] },
   { id: "policia", nombre: "Estación de policía", categoria: "seguridad", tipos: ["policia"] },
   { id: "bomberos", nombre: "Bomberos", categoria: "seguridad", tipos: ["bomberos"] },
   { id: "transporte", nombre: "TransMilenio o metro", categoria: "movilidad", tipos: ["transmilenio", "metro"] },
   { id: "cultural", nombre: "Cultura", categoria: "cultura", tipos: ["cultural"] },
+  { id: "wifi", nombre: "Wifi gratis", categoria: "servicios", tipos: ["wifi"] },
 ];
 
 export interface CercaDelGrupo {

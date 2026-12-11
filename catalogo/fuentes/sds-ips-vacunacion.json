@@ -1,0 +1,50 @@
+{
+  "id": "sds-ips-vacunacion",
+  "nombre": "Instituciones prestadoras de salud con servicio de vacunación",
+  "entidad": "Secretaría Distrital de Salud (SDS), en el servidor de IDECA",
+  "dominio": "servicios",
+  "sistema": "equipamientos",
+  "descripcion": "Las instituciones prestadoras de salud de Bogotá que tienen servicio de vacunación, con nombre de la sede, prestador, dirección y si son públicas o privadas.",
+  "url_ficha": "https://datosabiertos.bogota.gov.co/dataset/instituciones-prestadoras-de-salud-con-servicio-de-vacunacion",
+  "acceso": {
+    "tipo": "servicio-mapa",
+    "url": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/salud/puntosdevacunacion/MapServer/1",
+    "formatos": [
+      "json",
+      "geojson"
+    ]
+  },
+  "licencia": {
+    "nombre": "Creative Commons Atribución 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "verificada": true
+  },
+  "actualizacion": {
+    "frecuencia": "irregular",
+    "ultima": "2025-07-29",
+    "nota": "La ficha del portal fue modificada el 2025-07-29; la capa no dice su fecha de edición."
+  },
+  "geometria": "punto",
+  "muestra_centro": {
+    "consulta_probada": true,
+    "elementos": null,
+    "campos_utiles": [
+      "NOMBRE_DE_",
+      "NOMBRE_DEL",
+      "DIRECCIÓN",
+      "TIPO_DE_PR"
+    ],
+    "nota": "308 instituciones en toda la ciudad (returnCountOnly, 2026-12-10). La capa también trae el correo de la institución: no se pide."
+  },
+  "verificacion": {
+    "fecha": "2026-12-10",
+    "estado": "responde",
+    "como": "Leí la ficha JSON de la capa 1, la conté con returnCountOnly, pedí dos instituciones de muestra y leí la ficha del portal (API CKAN: licencia CC BY 4.0, modificada el 2025-07-29). La bajó `npm run servicios`."
+  },
+  "limites": [
+    "Los datos son de 2025: la lista puede no estar al día. Conviene confirmar con la institución antes de ir.",
+    "La capa trae el correo de cada institución: el gemelo no lo pide.",
+    "La dirección no se revisó contra las placas de Catastro.",
+    "Hay puntos mal ubicados en la fuente: por ejemplo, la «Unidad de Servicios de Salud Mochuelo» (dirección «KR 4 No. 3 - 29 PASQUILLA», en zona rural) viene ubicada en el Centro. El gemelo los muestra como los publica la fuente, con la dirección sin revisar."
+  ]
+}

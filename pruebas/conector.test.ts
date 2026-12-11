@@ -50,7 +50,7 @@ test("expone sus ocho herramientas, todas de solo lectura", async () => {
 test("que_hay cuenta los lugares por bloque y por tipo, con sus fuentes", async () => {
   const r = leer(await cliente.callTool({ name: "que_hay", arguments: {} }));
   const bloques = r.bloques as { bloque: string; lugares: number; tipos: { tipo: string; lugares: number }[] }[];
-  assert.deepEqual(bloques.map((b) => b.bloque).sort(), ["cultura", "educacion", "movilidad", "salud", "seguridad"]);
+  assert.deepEqual(bloques.map((b) => b.bloque).sort(), ["cultura", "educacion", "movilidad", "salud", "seguridad", "servicios"]);
   const suma = bloques.reduce((s, b) => s + b.lugares, 0);
   assert.equal(suma, r.lugares);
   for (const b of bloques) assert.equal(b.tipos.reduce((s, t) => s + t.lugares, 0), b.lugares, `${b.bloque}: los tipos suman el bloque`);

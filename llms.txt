@@ -1,8 +1,8 @@
 # Gemelo de Bogotá
 
-> Gemelo digital abierto de Bogotá, versión 1.1: toda la ciudad en 3D dentro del repositorio, en cuatro archivos (las 2.422.631 construcciones de Catastro con su altura, su uso, su manzana, el estrato de su manzana y las amenazas altas del POT en las que caen; 5.647 lugares de educación, salud, seguridad y emergencias, movilidad y cultura con su nombre oficial y su dirección revisada; los árboles, los parques, la estructura ecológica y el agua; y, para encender, las cuatro amenazas del POT y el trazado de la Línea 1 del Metro), un visor de una pantalla, un catálogo verificado de datos abiertos y «Pregúntale a Bogotá», un conector MCP de ocho herramientas que responde citando la procedencia de cada dato. Propuesta de Estado X para Croma; no es un producto de Croma. Licencia MIT. Todo en español.
+> Gemelo digital abierto de Bogotá, versión 1.3: toda la ciudad en 3D dentro del repositorio, en cuatro archivos más `servicios.json` (82 urgencias, 308 puntos de vacunación y 588 de wifi gratis), con una parte «En vivo» en el visor (lluvia, ríos, obras y bicicletas, al momento y sin guardar), una versión para el celular y la agenda cultural copiada cada día. Los cuatro archivos: las 2.422.631 construcciones de Catastro con su altura, su uso, su manzana, el estrato de su manzana y las amenazas altas del POT en las que caen; 5.647 lugares de educación, salud, seguridad y emergencias, movilidad y cultura con su nombre oficial y su dirección revisada; los árboles, los parques, la estructura ecológica y el agua; y, para encender, las cuatro amenazas del POT y el trazado de la Línea 1 del Metro. Hay además un visor de una pantalla, un catálogo verificado de 69 fuentes de datos abiertos y «Pregúntale a Bogotá», un conector MCP de ocho herramientas que responde citando la procedencia de cada dato. Propuesta de Estado X para Croma; no es un producto de Croma. Licencia MIT. Todo en español.
 
-Reglas que valen para cualquier asistente: no inventar datos, repetir la procedencia de cada dato, nunca presentar la copia fechada como dato en vivo, ningún dato personal, `npm run check` en verde antes de un cambio y nada se publica sin la persona. Están completas en AGENTS.md.
+Reglas que valen para cualquier asistente: no inventar datos, repetir la procedencia de cada dato, nunca presentar la copia fechada como dato en vivo, nada del IDIGER se guarda, ningún dato personal, `npm run check` en verde antes de un cambio y nada se publica sin la persona. Están completas en AGENTS.md.
 
 ## Empezar
 
@@ -14,6 +14,8 @@ Reglas que valen para cualquier asistente: no inventar datos, repetir la procede
 
 - [visor/](visor/): toda Bogotá en una pantalla; se abre con `npm run visor`
 - [src/ciudad-liviana.ts](src/ciudad-liviana.ts): el contrato de los cuatro archivos de toda Bogotá
+- [visor/src/en-vivo-datos.ts](visor/src/en-vivo-datos.ts): lo en vivo del visor (lluvia, ríos, obras y bicicletas), directo de la fuente y sin guardar
+- [muestras/copias/](muestras/copias/): la agenda cultural, copiada cada día (`npm run copias`); `npm run servicios` rehace `muestras/toda-bogota/servicios.json`
 - [muestras/toda-bogota/LEEME.md](muestras/toda-bogota/LEEME.md): qué trae cada archivo, de dónde sale y sus cifras exactas (también en `resumen.json`)
 
 ## Conector «Pregúntale a Bogotá» (MCP)
@@ -22,11 +24,11 @@ Reglas que valen para cualquier asistente: no inventar datos, repetir la procede
 - [mcp/servidor.ts](mcp/servidor.ts): el servidor, con sus ocho herramientas de solo lectura; se arranca con `npm run pregunta`
 - [.mcp.json](.mcp.json): la configuración del conector para este proyecto
 - [src/lugares-ciudad.ts](src/lugares-ciudad.ts): las preguntas sobre los lugares, como funciones puras
-- [docs/EN_VIVO.md](docs/EN_VIVO.md): los buses de TransMilenio y los sensores del IDIGER en vivo, y la regla de los cinco minutos
+- [docs/EN_VIVO.md](docs/EN_VIVO.md): los buses de TransMilenio y los sensores del IDIGER en vivo, lo en vivo del visor y la regla de los cinco minutos
 
 ## Datos
 
-- [docs/MARCO.md](docs/MARCO.md): los siete sistemas urbanos, qué cubre la versión 1.1 y qué no
+- [docs/MARCO.md](docs/MARCO.md): los siete sistemas urbanos, qué cubre la versión 1.3 y qué no
 - [docs/CATALOGO.md](docs/CATALOGO.md): cada fuente oficial, con su entidad, licencia, frescura y límites (generado por `npm run catalogo`)
 - [src/catalogo/esquema.ts](src/catalogo/esquema.ts): el esquema de cada ficha de `catalogo/fuentes/`
 - [muestras/LEEME.md](muestras/LEEME.md): lo que el repositorio guarda de la ciudad
@@ -35,7 +37,7 @@ Reglas que valen para cualquier asistente: no inventar datos, repetir la procede
 
 - [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): cómo encajan las piezas y por qué
 - [docs/VISION.md](docs/VISION.md): para qué y para quién es el gemelo
-- [docs/HOJA_DE_RUTA.md](docs/HOJA_DE_RUTA.md): lo que trajeron la versión 1.0 y la 1.1, y lo que sigue
+- [docs/HOJA_DE_RUTA.md](docs/HOJA_DE_RUTA.md): lo que trajeron las versiones 1.0 a 1.3, y lo que sigue
 - [docs/ESTANDAR_DPG.md](docs/ESTANDAR_DPG.md): los nueve indicadores del Digital Public Goods Standard, hoy
 - [SECURITY.md](SECURITY.md): cómo reportar un fallo en privado
 - [CREDITOS.md](CREDITOS.md): Paradero, Croma, tipografías, librerías y datos
