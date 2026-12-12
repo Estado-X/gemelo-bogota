@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-11T03:08:01.419Z",
+    "copiada": "2026-12-12T03:37:46.963Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -237,52 +237,16 @@
       "ubicado": null
     },
     {
-      "titulo": "Disfruta ‘Mellowing’, una experiencia de danza contemporánea en el Teatro Jorge Eliécer Gaitán de Bogotá",
-      "cuando": "Viernes 11 Diciembre 2026 · Desde las 8:00 p. m",
+      "titulo": "Espectáculos de Navidad es Cultura, Gran Baile Mayor y más en los IMPERDIBLES",
+      "cuando": "Del Viernes 11 Diciembre Al Jueves 17 Diciembre · Varios Horarios",
       "inicio": "2026-12-11",
-      "fin": null,
-      "lugar": "Teatro Jorge Eliécer Gaitán, Carrera 7 #22 - 47",
+      "fin": "2026-12-17",
+      "lugar": "Varios escenarios de Bogotá",
       "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-11/mellowing-espectaculo-de-danza-contemporanea-en-bogota",
-      "lon": -74.07068,
-      "lat": 4.60854,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
-      "titulo": "Disfruta la clausura del Festival NO Convencional con MELLOWING del coreógrafo griego Christos Papadopoulos",
-      "cuando": "Viernes 11 Diciembre 2026 · 8:00 p. m",
-      "inicio": "2026-12-11",
-      "fin": null,
-      "lugar": "Teatro Jorge Eliécer Gaitán, Carrera 7 #22-19",
-      "gratis": false,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-11/planes-bogota-cierre-festival-no-convencional-el-11-de-diciembre-2026",
-      "lon": -74.07068,
-      "lat": 4.60854,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
-      "titulo": "En el Centro la inclusión: artistas con discapacidad se toman la escena del corazón de Bogotá",
-      "cuando": "Viernes 11 Diciembre 2026 · Desde las 8:30 a. m",
-      "inicio": "2026-12-11",
-      "fin": null,
-      "lugar": "El Muelle de la FUGA, Cl. 10 #3-16",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/artistas-con-discapacidad-se-toman-la-escena-en-el-centro-de-bogota",
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-y-eventos-imperdibles-en-bogota-del-11-al-17-de-diciembre-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
-    },
-    {
-      "titulo": "Relatos Ñeros llega a la Sala Gaitán con historias inéditas y una experiencia de podcast en vivo para el público",
-      "cuando": "Viernes 11 Diciembre 2026 · Desde las 7:00 p. m",
-      "inicio": "2026-12-11",
-      "fin": null,
-      "lugar": "Teatro Jorge Eliécer Gaitán, Sala Gaitán - Carrera 7 #22 - 79",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-11/relatos-neros-llega-bogota-el-viernes-11-de-diciembre-de-2026",
-      "lon": -74.07068,
-      "lat": 4.60854,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
       "titulo": "¡Agéndate! Descubre los secretos de la Luna con Germán Puerta en el CEFE Chapinero",
@@ -333,6 +297,18 @@
       "ubicado": null
     },
     {
+      "titulo": "¿Vas a un evento de Navidad Es Cultura 2026 en Bogotá? Sigue estas recomendaciones",
+      "cuando": "Del Sábado 12 Diciembre Al Miércoles 23 Diciembre · Varios Horarios",
+      "inicio": "2026-12-12",
+      "fin": "2026-12-23",
+      "lugar": "Varios escenarios de Bogotá",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/recomendaciones-para-asistir-los-eventos-gratuitos-de-navidad-2026",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
       "titulo": "'Navidad Es Cultura 2026' trae 'Imaginaria' a la Plaza de Bolívar ¡Asiste gratis del 12 al 23 de diciembre!",
       "cuando": "Del Sábado 12 Diciembre Al Miércoles 23 Diciembre · Funciones 6:45 p. m., 8:00 p. m. y 9:15 p. m",
       "inicio": "2026-12-12",
@@ -342,6 +318,18 @@
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/programacion-de-navidad-2026-en-la-plaza-de-bolivar-de-bogota",
       "lon": -74.07605,
       "lat": 4.59804,
+      "ubicado": "nombre geográfico de IDECA"
+    },
+    {
+      "titulo": "Agéndate en familia y asiste a 'La Natividad Negra' en el Teatro El Ensueño de Bogotá ¡Asiste este 12 de diciembre!",
+      "cuando": "Sábado 12 Diciembre 2026 · 4:00 p. m",
+      "inicio": "2026-12-12",
+      "fin": null,
+      "lugar": "Teatro El Ensueño de Bogotá, Transversal 70D #60-90 sur",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-bogota-obra-la-natividad-negra-teatro-el-ensueno-diciembre-12",
+      "lon": -74.15843,
+      "lat": 4.58588,
       "ubicado": "nombre geográfico de IDECA"
     },
     {
@@ -355,6 +343,18 @@
       "lon": -74.06671,
       "lat": 4.60092,
       "ubicado": "equipamiento cultural de IDARTES"
+    },
+    {
+      "titulo": "Celebra la Navidad con arte, música y sabor en El Bazar de Chapi en el CEFE Chapinero",
+      "cuando": "Del Sábado 12 Diciembre Al Domingo 13 Diciembre · 8:00 a. m. a 8:00 p. m",
+      "inicio": "2026-12-12",
+      "fin": "2026-12-13",
+      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10-69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cefe-chapinero-el-bazar-de-chapinero-diciembre-12-y-13",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
     },
     {
       "titulo": "Diciembre de magia, música y alegría en el Teatro El Parque de Bogotá con una gran programación",
@@ -381,6 +381,30 @@
       "ubicado": "equipamiento cultural de IDARTES"
     },
     {
+      "titulo": "Prográmate con los conciertos, talleres y otros planes de Navidad es Cultura este 12 de diciembre en Bogotá",
+      "cuando": "Sábado 12 Diciembre 2026 · Varios horarios",
+      "inicio": "2026-12-12",
+      "fin": null,
+      "lugar": "Varios escenarios",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-actividades-navidad-es-cultura-12-de-diciembre",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Recorrido gratis por el río Chiguachí en el centro de Bogotá este 12 diciembre de 2026",
+      "cuando": "Sábado 12 Diciembre 2026 · 9:00 a. m.- 11:00 a. m",
+      "inicio": "2026-12-12",
+      "fin": null,
+      "lugar": "Museo de Bogotá | Casa de los Siete Balcones, Calle 10 No. 3 – 61",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-recorrido-por-rio-chiguachi-12-diciembre-2026",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
       "titulo": "Revitalízate con clase gratis de capoeira en Centro Felicidad Chapinero: asiste el sábado 12 de diciembre",
       "cuando": "Sábado 12 Diciembre 2026 · 11 a. m. a 12 m",
       "inicio": "2026-12-12",
@@ -400,6 +424,18 @@
       "lugar": "Plaza Cultural La Santamaría, Carrera 6 # 26-50, San Diego",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-de-navidad-2026-en-plaza-cultural-la-santama-de-bogota",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Vive un sábado de bienestar con el taller gratis 'Yoga Feliz' en Centro Felicidad Chapinero: asiste el 12 de diciembre",
+      "cuando": "Sábado 12 Diciembre 2026 · 9:00 a. m. a 10:00 a. m",
+      "inicio": "2026-12-12",
+      "fin": null,
+      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10 - 69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cefe-chapinero-bogota-taller-yoga-feliz-diciembre-12",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -535,6 +571,18 @@
       "lon": -74.09406,
       "lat": 4.65861,
       "ubicado": "nombre geográfico de IDECA"
+    },
+    {
+      "titulo": "'Navidad Es Cultura 2026' se toma Bogotá con cinco grandes espectáculos del 11 al 23 de diciembre ¡No te los pierdas!",
+      "cuando": "Fecha por confirmar en la página",
+      "inicio": null,
+      "fin": null,
+      "lugar": null,
+      "gratis": null,
+      "url": "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/2026-12/planes-gratis-en-bogota-de-navidad-es-cultura-2026-diciembre-11-al-23",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
     }
   ]
 }
