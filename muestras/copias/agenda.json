@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-12T03:37:46.963Z",
+    "copiada": "2026-12-13T02:11:06.170Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -45,18 +45,6 @@
       "ubicado": "nombre geográfico de IDECA"
     },
     {
-      "titulo": "La Libro Copa 2026 llega a San Cristóbal para unir el fútbol con la lectura",
-      "cuando": "Del Sábado 14 Noviembre Al Sábado 12 Diciembre · 9:00 a. m. a 2:00 p. m",
-      "inicio": "2026-11-14",
-      "fin": "2026-12-12",
-      "lugar": "Cancha La Herradura, Entre la Diagonal 42 Sur, la calle 41 A Sur y la Transversal 6 B Este",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-11/programate-con-partidos-de-libro-copa-2026-en-san-cristobal-bogota",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
       "titulo": "Disfruta del fascinante mundo del flamenco con curso gratis ¡Asiste el viernes 20 de noviembre!",
       "cuando": "Del Jueves 19 Noviembre Al Jueves 17 Diciembre · 3: 00 p. m",
       "inicio": "2026-11-19",
@@ -67,18 +55,6 @@
       "lon": -74.06671,
       "lat": 4.60092,
       "ubicado": "equipamiento cultural de IDARTES"
-    },
-    {
-      "titulo": "Ensamble colombiano de guitarras Trip Trip Trip llega a las bibliotecas públicas de Bogotá",
-      "cuando": "Del Miércoles 02 Diciembre Al Sábado 12 Diciembre · Varios horarios",
-      "inicio": "2026-12-02",
-      "fin": "2026-12-12",
-      "lugar": "Bibliotecas públicas de Bogotá",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-ensamble-de-guitarras-en-bibliotecas-publicas",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
     },
     {
       "titulo": "BibloVacaciones en diciembre: arte, lectura y creación para disfrutar en familia en las bibliotecas públicas de Bogotá",
@@ -124,18 +100,6 @@
       "lugar": "Calle del Mensajero - centro histórico de Usaquén, localidad de Usaquén, Carrera Sexta con calle 119B",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/bogota-ilumina-usaquen-con-cartas-buzones-y-regalos-en-ruta-navidena",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "En diciembre, disfruta de los talleres de creación literaria y artística de BibloRed en Bogotá",
-      "cuando": "Del Miércoles 09 Diciembre Al Sábado 12 Diciembre · Varios horarios",
-      "inicio": "2026-12-09",
-      "fin": "2026-12-12",
-      "lugar": "Bibliotecas públicas y Paraderos Paralibros Paraparques- PPP",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-programacion-de-biblored-en-diciembre-de-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -249,54 +213,6 @@
       "ubicado": null
     },
     {
-      "titulo": "¡Agéndate! Descubre los secretos de la Luna con Germán Puerta en el CEFE Chapinero",
-      "cuando": "Sábado 12 Diciembre 2026 · 2:00 p. m. a 4:00 p. m",
-      "inicio": "2026-12-12",
-      "fin": null,
-      "lugar": "CEFE Chapinero, Calle 82 No.10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/plan-gratis-bogota-recorrido-audiovisual-german-puerta-cefe-chapinero",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "¡Agéndate! La Pambelé llevará su salsa brava al domo del Planetario de Bogotá este 12 de diciembre de 2026",
-      "cuando": "Sábado 12 Diciembre 2026 · 8:00 p. m",
-      "inicio": "2026-12-12",
-      "fin": null,
-      "lugar": "Planetario de Bogotá, Calle 26B No. 5-93",
-      "gratis": false,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-11/planes-planetario-de-bogota-concierto-la-pambele-el-12-de-diciembre",
-      "lon": -74.06983,
-      "lat": 4.61114,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
-      "titulo": "¡Ven con tu familia y déjate sorprender por el concierto navideño Recién Oídos!",
-      "cuando": "Sábado 12 Diciembre 2026 · 3:00 p. m",
-      "inicio": "2026-12-12",
-      "fin": null,
-      "lugar": "Teatro El Parque, Carrera 5 #36-05",
-      "gratis": false,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/ve-recien-oidos-concierto-navideno-en-el-teatro-el-parque-de-bogota",
-      "lon": -74.06366,
-      "lat": 4.62311,
-      "ubicado": "equipamiento cultural de IDARTES"
-    },
-    {
-      "titulo": "¿Sin planes para tus hijos el sábado 12 de diciembre? Clase gratis de capoeira en CEFE Chapinero",
-      "cuando": "Sábado 12 Diciembre 2026 · 10:00 a. m. a 11:00 a. m",
-      "inicio": "2026-12-12",
-      "fin": null,
-      "lugar": "CEFE Chapinero, Calle 82 No.10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-ninos-bogota-clases-capoeira-cefe-chapinero-diciembre-12",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
       "titulo": "¿Vas a un evento de Navidad Es Cultura 2026 en Bogotá? Sigue estas recomendaciones",
       "cuando": "Del Sábado 12 Diciembre Al Miércoles 23 Diciembre · Varios Horarios",
       "inicio": "2026-12-12",
@@ -319,30 +235,6 @@
       "lon": -74.07605,
       "lat": 4.59804,
       "ubicado": "nombre geográfico de IDECA"
-    },
-    {
-      "titulo": "Agéndate en familia y asiste a 'La Natividad Negra' en el Teatro El Ensueño de Bogotá ¡Asiste este 12 de diciembre!",
-      "cuando": "Sábado 12 Diciembre 2026 · 4:00 p. m",
-      "inicio": "2026-12-12",
-      "fin": null,
-      "lugar": "Teatro El Ensueño de Bogotá, Transversal 70D #60-90 sur",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-bogota-obra-la-natividad-negra-teatro-el-ensueno-diciembre-12",
-      "lon": -74.15843,
-      "lat": 4.58588,
-      "ubicado": "nombre geográfico de IDECA"
-    },
-    {
-      "titulo": "Aprende sobre autocuidado en el taller gratis de 'Cuidando a cuidadoras', en la Casona de la Danza de Bogotá ¡Asiste!",
-      "cuando": "Sábado 12 Diciembre 2026 · 1: 00 p. m",
-      "inicio": "2026-12-12",
-      "fin": null,
-      "lugar": "Casona de la Danza de Bogotá, Carrera Primera #17-01",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-taller-autocuidado-casona-danza-12-de-diciembre",
-      "lon": -74.06671,
-      "lat": 4.60092,
-      "ubicado": "equipamiento cultural de IDARTES"
     },
     {
       "titulo": "Celebra la Navidad con arte, música y sabor en El Bazar de Chapi en el CEFE Chapinero",
@@ -369,49 +261,25 @@
       "ubicado": "equipamiento cultural de IDARTES"
     },
     {
-      "titulo": "Disfruta en familia el concierto navideño de ‘Recién Oídos’ en el Teatro El Parque este 12 de diciembre",
-      "cuando": "Sábado 12 Diciembre 2026 · Desde las 3:00 p. m",
+      "titulo": "La Navidad se vive en los barrios de Bogotá. ¡Conoce la programación hasta el 23 de diciembre!",
+      "cuando": "Del Sábado 12 Diciembre Al Miércoles 23 Diciembre · Varios horarios",
       "inicio": "2026-12-12",
-      "fin": null,
-      "lugar": "Teatro el Parque de Bogotá, Carrera 5 #36 - 05",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-11/concierto-navideno-de-la-filarmonica-juvenil-de-camara-en-bogota",
-      "lon": -74.06366,
-      "lat": 4.62311,
-      "ubicado": "equipamiento cultural de IDARTES"
-    },
-    {
-      "titulo": "Prográmate con los conciertos, talleres y otros planes de Navidad es Cultura este 12 de diciembre en Bogotá",
-      "cuando": "Sábado 12 Diciembre 2026 · Varios horarios",
-      "inicio": "2026-12-12",
-      "fin": null,
+      "fin": "2026-12-23",
       "lugar": "Varios escenarios",
       "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-actividades-navidad-es-cultura-12-de-diciembre",
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/programacion-de-navidad-2026-en-barrios-de-bogota-hasta-diciembre-23",
       "lon": null,
       "lat": null,
       "ubicado": null
     },
     {
-      "titulo": "Recorrido gratis por el río Chiguachí en el centro de Bogotá este 12 diciembre de 2026",
-      "cuando": "Sábado 12 Diciembre 2026 · 9:00 a. m.- 11:00 a. m",
+      "titulo": "Visita este 12 y 13 de diciembre los Mercados Campesinos de Bogotá: encuentra verduras, lácteos, frutas, orgánicos y más",
+      "cuando": "Del Sábado 12 Diciembre Al Domingo 13 Diciembre · 7:00 a. m. a 4:00 p. m",
       "inicio": "2026-12-12",
-      "fin": null,
-      "lugar": "Museo de Bogotá | Casa de los Siete Balcones, Calle 10 No. 3 – 61",
+      "fin": "2026-12-13",
+      "lugar": "Varios escenarios de Bogotá",
       "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-recorrido-por-rio-chiguachi-12-diciembre-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Revitalízate con clase gratis de capoeira en Centro Felicidad Chapinero: asiste el sábado 12 de diciembre",
-      "cuando": "Sábado 12 Diciembre 2026 · 11 a. m. a 12 m",
-      "inicio": "2026-12-12",
-      "fin": null,
-      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/clase-gratis-de-capoeira-en-bogota-cefe-chapinero-diciembre-12-2026",
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-bogota-compra-en-mercados-campesinos-12-y-13-diciembre-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -424,18 +292,6 @@
       "lugar": "Plaza Cultural La Santamaría, Carrera 6 # 26-50, San Diego",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-de-navidad-2026-en-plaza-cultural-la-santama-de-bogota",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Vive un sábado de bienestar con el taller gratis 'Yoga Feliz' en Centro Felicidad Chapinero: asiste el 12 de diciembre",
-      "cuando": "Sábado 12 Diciembre 2026 · 9:00 a. m. a 10:00 a. m",
-      "inicio": "2026-12-12",
-      "fin": null,
-      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cefe-chapinero-bogota-taller-yoga-feliz-diciembre-12",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -460,6 +316,42 @@
       "lugar": "Centro Cultural Compartir La Pilona 10, Ciudad Bolívar, calle 66 Bis sur #18T-45, en Ciudad Bolívar",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-pilona10-ciudad-bolivar-obra-la-payanavidad-diciembre-13",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Prográmate con los conciertos gratis y otros planes de Navidad es Cultura este 13 de diciembre en Bogotá",
+      "cuando": "Domingo 13 Diciembre 2026 · Varios horarios",
+      "inicio": "2026-12-13",
+      "fin": null,
+      "lugar": "Varios escenarios",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-en-navidad-es-cultura-para-el-13-de-diciembre-2026",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Puerto Candelaria cerrará 'La Vuelta 2026' con concierto gratis ¡Asiste el domingo 13 de diciembre!",
+      "cuando": "Domingo 13 Diciembre 2026 · Varios horarios",
+      "inicio": "2026-12-13",
+      "fin": null,
+      "lugar": "Biblioteca Pública Virgilio Barco, Av. La Esmeralda #57 - 60",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-bogota-concierto-puerto-candelaria-este-13-de-diciembre-2026",
+      "lon": -74.08845,
+      "lat": 4.65708,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Disfruta con 'Navidad es Cultura' de exposiciones, cuadras navideñas y otras actividades este 14 de diciembre en Bogotá",
+      "cuando": "Lunes 14 Diciembre 2026 · Varios horarios",
+      "inicio": "2026-12-14",
+      "fin": null,
+      "lugar": "Varios escenarios",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-de-navidad-es-cultura-el-14-de-diciembre-de-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
