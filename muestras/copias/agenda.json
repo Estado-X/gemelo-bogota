@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-13T02:11:06.170Z",
+    "copiada": "2026-12-14T02:07:30.843Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -129,18 +129,6 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
-      "titulo": "¡Descubre nuevas editoriales y publicaciones! Asiste a La Vuelta 2026 y disfruta de su programación cultural",
-      "cuando": "Del Jueves 10 Diciembre Al Domingo 13 Diciembre · 10:00 a. m. a 7:00 p. m",
-      "inicio": "2026-12-10",
-      "fin": "2026-12-13",
-      "lugar": "Biblioteca Pública Virgilio Barco, Avenida carrera 60 #57-60",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/sexta-feria-de-editoriales-independientes-la-vuelta-2026-en-bogota",
-      "lon": -74.08845,
-      "lat": 4.65708,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
       "titulo": "¡En Navidad llega 'La Vuelta' 2026! La feria literaria independiente de Bogotá",
       "cuando": "Del Jueves 10 Diciembre Al Domingo 13 Diciembre · 10:00 a. m. a 7:00 p.m",
       "inicio": "2026-12-10",
@@ -160,18 +148,6 @@
       "lugar": "Varios escenarios de Bogotá",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/conciertos-gratis-navidad-filarmonica-de-bogota-10-al-15-de-diciembre",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "La Feria del Libro del IDPC en Bogotá regresa en 2026 con lanzamientos, novedades, conversaciones y descuentos",
-      "cuando": "Del Jueves 10 Diciembre Al Domingo 13 Diciembre · 9:00 a. m. a 7:00 p. m",
-      "inicio": "2026-12-10",
-      "fin": "2026-12-13",
-      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-bogota-feria-del-libro-del-idpc-10-al-13-de-diciembre-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -237,18 +213,6 @@
       "ubicado": "nombre geográfico de IDECA"
     },
     {
-      "titulo": "Celebra la Navidad con arte, música y sabor en El Bazar de Chapi en el CEFE Chapinero",
-      "cuando": "Del Sábado 12 Diciembre Al Domingo 13 Diciembre · 8:00 a. m. a 8:00 p. m",
-      "inicio": "2026-12-12",
-      "fin": "2026-12-13",
-      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10-69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cefe-chapinero-el-bazar-de-chapinero-diciembre-12-y-13",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
       "titulo": "Diciembre de magia, música y alegría en el Teatro El Parque de Bogotá con una gran programación",
       "cuando": "Del Sábado 12 Diciembre Al Domingo 20 Diciembre · Varios horarios",
       "inicio": "2026-12-12",
@@ -273,18 +237,6 @@
       "ubicado": null
     },
     {
-      "titulo": "Visita este 12 y 13 de diciembre los Mercados Campesinos de Bogotá: encuentra verduras, lácteos, frutas, orgánicos y más",
-      "cuando": "Del Sábado 12 Diciembre Al Domingo 13 Diciembre · 7:00 a. m. a 4:00 p. m",
-      "inicio": "2026-12-12",
-      "fin": "2026-12-13",
-      "lugar": "Varios escenarios de Bogotá",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-bogota-compra-en-mercados-campesinos-12-y-13-diciembre-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
       "titulo": "Vive 'Quelec y la Semilla del Futuro', un espectáculo de aventura navideña que se toma la Plaza La Santamaría en Bogotá",
       "cuando": "Del Sábado 12 Diciembre Al Miércoles 23 Diciembre · 7:00 p. m. y 9:00 p. m",
       "inicio": "2026-12-12",
@@ -297,54 +249,6 @@
       "ubicado": null
     },
     {
-      "titulo": "¡Vive una aventura medieval con títeres y música en el Teatro El Parque este 13 de diciembre!",
-      "cuando": "Domingo 13 Diciembre 2026 · Desde las 11:00 a. m",
-      "inicio": "2026-12-13",
-      "fin": null,
-      "lugar": "Teatro el Parque de Bogotá, Carrera 5 #36 - 05",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-11/un-circo-medieval-llega-bogota-al-teatro-el-parque-en-diciembre-2026",
-      "lon": -74.06366,
-      "lat": 4.62311,
-      "ubicado": "equipamiento cultural de IDARTES"
-    },
-    {
-      "titulo": "¿Vives en Ciudad Bolívar? Prográmate con 'La Payanavidad', una aventura navideña",
-      "cuando": "Domingo 13 Diciembre 2026 · 3: 00 p. m",
-      "inicio": "2026-12-13",
-      "fin": null,
-      "lugar": "Centro Cultural Compartir La Pilona 10, Ciudad Bolívar, calle 66 Bis sur #18T-45, en Ciudad Bolívar",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-pilona10-ciudad-bolivar-obra-la-payanavidad-diciembre-13",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Prográmate con los conciertos gratis y otros planes de Navidad es Cultura este 13 de diciembre en Bogotá",
-      "cuando": "Domingo 13 Diciembre 2026 · Varios horarios",
-      "inicio": "2026-12-13",
-      "fin": null,
-      "lugar": "Varios escenarios",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-en-navidad-es-cultura-para-el-13-de-diciembre-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Puerto Candelaria cerrará 'La Vuelta 2026' con concierto gratis ¡Asiste el domingo 13 de diciembre!",
-      "cuando": "Domingo 13 Diciembre 2026 · Varios horarios",
-      "inicio": "2026-12-13",
-      "fin": null,
-      "lugar": "Biblioteca Pública Virgilio Barco, Av. La Esmeralda #57 - 60",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-bogota-concierto-puerto-candelaria-este-13-de-diciembre-2026",
-      "lon": -74.08845,
-      "lat": 4.65708,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
       "titulo": "Disfruta con 'Navidad es Cultura' de exposiciones, cuadras navideñas y otras actividades este 14 de diciembre en Bogotá",
       "cuando": "Lunes 14 Diciembre 2026 · Varios horarios",
       "inicio": "2026-12-14",
@@ -352,6 +256,18 @@
       "lugar": "Varios escenarios",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-de-navidad-es-cultura-el-14-de-diciembre-de-2026",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Arma plan en Teusaquillo y disfruta la música de diciembre con la Filarmónica Juvenil de Bogotá",
+      "cuando": "Martes 15 Diciembre 2026 · 6:00 p. m",
+      "inicio": "2026-12-15",
+      "fin": null,
+      "lugar": "Parroquia La Sagrada Eucaristía, Carrera 55 # 56A-73, en Teusaquillo",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/concierto-gratis-bogota-filarmonica-juvenil-el-15-de-diciembre-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -367,6 +283,42 @@
       "lon": -74.07729,
       "lat": 4.64926,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Celebra los 28 años de Maloka Bogotá con el concierto gratuito de Tu Rockcito. ¡Asiste el 15 de diciembre!",
+      "cuando": "Martes 15 Diciembre 2026 · 4: 00 p. m",
+      "inicio": "2026-12-15",
+      "fin": null,
+      "lugar": "Maloka Bogotá, Cra. 68D # 24A - 51",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cumpleanos-maloka-bogota-concierto-de-tiburocksito",
+      "lon": -74.10962,
+      "lat": 4.65534,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Inmersivo Sonoro del Planetario trae 'Metalheads' durante diciembre",
+      "cuando": "Del Martes 15 Diciembre Al Lunes 28 Diciembre · Varios Horarios",
+      "inicio": "2026-12-15",
+      "fin": "2026-12-28",
+      "lugar": "Planetario de Bogotá, calle 26B #5-93",
+      "gratis": false,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/show-inmersivo-sonoro-metalheads-planetario-de-bogota-diciembre-2026",
+      "lon": -74.06983,
+      "lat": 4.61114,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Vive 'Navidad es Cultura' este 15 de diciembre en Bogotá con conciertos, exposiciones, cuadras navideñas y otros planes",
+      "cuando": "Martes 15 Diciembre 2026 · Varios horarios",
+      "inicio": "2026-12-15",
+      "fin": null,
+      "lugar": "Varios escenarios",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-de-navidad-es-cultura-en-bogota-el-15-de-diciembre",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
     },
     {
       "titulo": "'Navidad Es Cultura' trae ¿Qué le pasó a la Navidad? al Parque El Tunal ¡Asiste gratis del 17 al 23 de diciembre!",
@@ -388,6 +340,18 @@
       "lugar": "Centro Felicidad Chapinero, Calle 82 #10-69",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/cinemateca-de-bogota-presenta-la-unica-opcion-gratis-en-cefe-chapinero",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Agéndate y celebra la Navidad en La Esquina Redonda del Bronx Distrito Creativo de Bogotá",
+      "cuando": "Sábado 19 Diciembre 2026 · A partir de las 9:00 a. m",
+      "inicio": "2026-12-19",
+      "fin": null,
+      "lugar": "Bronx Distrito Creativo - BDC, Carrera 16 No.9 - 28",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-en-bronx-distrito-creativo-bogota-diciembre-19",
       "lon": null,
       "lat": null,
       "ubicado": null
