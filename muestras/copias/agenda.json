@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-14T02:07:30.843Z",
+    "copiada": "2026-12-15T07:53:20.180Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -129,18 +129,6 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
-      "titulo": "¡En Navidad llega 'La Vuelta' 2026! La feria literaria independiente de Bogotá",
-      "cuando": "Del Jueves 10 Diciembre Al Domingo 13 Diciembre · 10:00 a. m. a 7:00 p.m",
-      "inicio": "2026-12-10",
-      "fin": "2026-12-13",
-      "lugar": "Biblioteca Pública Virgilio Barco, Av. La Esmeralda #57 - 60,",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/navidad-en-bogota-2026-con-programacion-feria-gratuita-la-vuelta",
-      "lon": -74.08845,
-      "lat": 4.65708,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
       "titulo": "Bogotá canta la Navidad con la Filarmónica, gratis y en familia del 10 al 15 diciembre",
       "cuando": "Del Jueves 10 Diciembre Al Martes 15 Diciembre · Varios Horarios",
       "inicio": "2026-12-10",
@@ -249,18 +237,6 @@
       "ubicado": null
     },
     {
-      "titulo": "Disfruta con 'Navidad es Cultura' de exposiciones, cuadras navideñas y otras actividades este 14 de diciembre en Bogotá",
-      "cuando": "Lunes 14 Diciembre 2026 · Varios horarios",
-      "inicio": "2026-12-14",
-      "fin": null,
-      "lugar": "Varios escenarios",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-de-navidad-es-cultura-el-14-de-diciembre-de-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
       "titulo": "Arma plan en Teusaquillo y disfruta la música de diciembre con la Filarmónica Juvenil de Bogotá",
       "cuando": "Martes 15 Diciembre 2026 · 6:00 p. m",
       "inicio": "2026-12-15",
@@ -285,6 +261,18 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
+      "titulo": "Asiste gratis al taller 'Yoga feliz' en el Centro Felicidad Chapinero de Bogotá el 15 de diciembre",
+      "cuando": "Martes 15 Diciembre 2026 · 5:30 p. m. a 6:50 p. m",
+      "inicio": "2026-12-15",
+      "fin": null,
+      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-taller-de-yoga-feliz-cefe-chapinero-diciembre-15",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
       "titulo": "Celebra los 28 años de Maloka Bogotá con el concierto gratuito de Tu Rockcito. ¡Asiste el 15 de diciembre!",
       "cuando": "Martes 15 Diciembre 2026 · 4: 00 p. m",
       "inicio": "2026-12-15",
@@ -294,6 +282,18 @@
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cumpleanos-maloka-bogota-concierto-de-tiburocksito",
       "lon": -74.10962,
       "lat": 4.65534,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "El Castillo de las Artes celebra su tercer aniversario con una programación magistral. Asiste: diciembre 15",
+      "cuando": "Martes 15 Diciembre 2026 · A partir de la 1:00 p. m",
+      "inicio": "2026-12-15",
+      "fin": null,
+      "lugar": "El Castillo de las Artes, Calle. 23 No14 - 19",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-tercer-aniversario-el-castillo-de-las-artes-diciembre-15",
+      "lon": -74.07508,
+      "lat": 4.61176,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
@@ -309,6 +309,18 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
+      "titulo": "Vacaciones espaciales: Planetario de Bogotá abre taller de Origami en diciembre",
+      "cuando": "Del Martes 15 Diciembre Al Jueves 07 Enero · Varios Horarios",
+      "inicio": "2026-12-15",
+      "fin": "2027-01-07",
+      "lugar": "Planetario de Bogotá, Calle 26B No.5 - 93",
+      "gratis": false,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-para-ninos-en-bogota-con-taller-de-origami-en-el-planetario",
+      "lon": -74.06983,
+      "lat": 4.61114,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
       "titulo": "Vive 'Navidad es Cultura' este 15 de diciembre en Bogotá con conciertos, exposiciones, cuadras navideñas y otros planes",
       "cuando": "Martes 15 Diciembre 2026 · Varios horarios",
       "inicio": "2026-12-15",
@@ -316,6 +328,30 @@
       "lugar": "Varios escenarios",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-de-navidad-es-cultura-en-bogota-el-15-de-diciembre",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Entrena gratis en la masterclass de entrenamiento funcional del CEFE Chapinero de Bogotá",
+      "cuando": "Miércoles 16 Diciembre 2026 · 5:00 p. m. a 7 p. m",
+      "inicio": "2026-12-16",
+      "fin": null,
+      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/plane-gratis-bogota-entrenamiento-funcional-cefe-chapinero-diciembre16",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "¿Quieres aprender a bailar salsa y bachata? Idartes te invita a clases gratis en CEFE Chapinero de Bogotá",
+      "cuando": "Jueves 17 Diciembre 2026 · 6:00 a 8:00 p. m",
+      "inicio": "2026-12-17",
+      "fin": null,
+      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/clase-gratis-de-salsa-y-bachata-en-cefe-chapinero-bogota-diciembre-17",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -343,6 +379,42 @@
       "lon": null,
       "lat": null,
       "ubicado": null
+    },
+    {
+      "titulo": "Picó Trópico: cumbia, afro-house y psicodelia en 360° en el Planetario de Bogotá",
+      "cuando": "Del Jueves 17 Diciembre Al Miércoles 30 Diciembre · Varios Horarios",
+      "inicio": "2026-12-17",
+      "fin": "2026-12-30",
+      "lugar": "Planetario de Bogotá, calle 26B #5-93",
+      "gratis": false,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/show-inmersivo-pico-tropico-en-planetario-de-bogota-diciembre-2026",
+      "lon": -74.06983,
+      "lat": 4.61114,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Disfruta tarde navideña en el CEFE Chapinero y recibe recomedaciones de la OIM para prevenir engaños de fin de año",
+      "cuando": "Viernes 18 Diciembre 2026 · 3:30 p. m. a 6 p. m",
+      "inicio": "2026-12-18",
+      "fin": null,
+      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-tarde-navidena-en-cefe-chapinero-bogota-diciembre-18",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Diviértete con historias de una cigarra en Navidad 2026 en Teatro El Parque",
+      "cuando": "Viernes 18 Diciembre 2026 · 3:00 p. m",
+      "inicio": "2026-12-18",
+      "fin": null,
+      "lugar": "Teatro El Parque, carrera Quinta #36-05",
+      "gratis": false,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-18-diciembre-2026",
+      "lon": -74.06366,
+      "lat": 4.62311,
+      "ubicado": "equipamiento cultural de IDARTES"
     },
     {
       "titulo": "Agéndate y celebra la Navidad en La Esquina Redonda del Bronx Distrito Creativo de Bogotá",
@@ -379,6 +451,18 @@
       "lon": null,
       "lat": null,
       "ubicado": null
+    },
+    {
+      "titulo": "Este 19 de diciembre recordemos a nuestros antepasados con ‘Atiba, El Dorado’",
+      "cuando": "Sábado 19 Diciembre 2026 · 3:00 p. m",
+      "inicio": "2026-12-19",
+      "fin": null,
+      "lugar": "Teatro El Parque, carrera Quinta #36-05",
+      "gratis": false,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-19-diciembre-2026",
+      "lon": -74.06366,
+      "lat": 4.62311,
+      "ubicado": "equipamiento cultural de IDARTES"
     },
     {
       "titulo": "Bogotá presenta ‘De España vengo’, un recorrido por la zarzuela, la música y las danzas españolas",
