@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-15T07:53:20.180Z",
+    "copiada": "2026-12-16T04:50:31.934Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -67,18 +67,6 @@
       "lon": null,
       "lat": null,
       "ubicado": null
-    },
-    {
-      "titulo": "✨ Prográmate con Maloka en diciembre: cine, música bajo las estrellas y la ciencia detrás de la Navidad",
-      "cuando": "Del Sábado 05 Diciembre Al Martes 15 Diciembre · Varios horarios",
-      "inicio": "2026-12-05",
-      "fin": "2026-12-15",
-      "lugar": "Maloka Bogotá, Cra. 68D # 24A - 51",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-11/planes-gratis-en-bogota-actividades-en-diciembre-2026-maloka-bogota",
-      "lon": -74.10962,
-      "lat": 4.65534,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
       "titulo": "Prográmate con las exposiciones y actividades de Idartes durante Navidad es Cultura 2026",
@@ -237,64 +225,16 @@
       "ubicado": null
     },
     {
-      "titulo": "Arma plan en Teusaquillo y disfruta la música de diciembre con la Filarmónica Juvenil de Bogotá",
-      "cuando": "Martes 15 Diciembre 2026 · 6:00 p. m",
+      "titulo": "Disfruta de actividades gratuitas en las bibliotecas de Bogotá del 15 al 19 de diciembre",
+      "cuando": "Del Martes 15 Diciembre Al Sábado 19 Diciembre · Varios Horarios",
       "inicio": "2026-12-15",
-      "fin": null,
-      "lugar": "Parroquia La Sagrada Eucaristía, Carrera 55 # 56A-73, en Teusaquillo",
+      "fin": "2026-12-19",
+      "lugar": "Red Distrital de Bibliotecas Públicas de Bogotá (BibloRed)",
       "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/concierto-gratis-bogota-filarmonica-juvenil-el-15-de-diciembre-2026",
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-actividades-biblored-15-al-19-diciembre-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
-    },
-    {
-      "titulo": "Asiste al Gran Baile Mayor con Los 50 de Joselito y Los Rolling Ruanas en El Corazón de Bogotá",
-      "cuando": "Martes 15 Diciembre 2026 · A partir de las 2:00 p. m",
-      "inicio": "2026-12-15",
-      "fin": null,
-      "lugar": "El Corazón de Bogotá Arena, antiguo Movistar Arena de Bogotá, Calle diagonal 61 C #26-35",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-en-navidad-gran-baile-mayor-en-movistar-arena",
-      "lon": -74.07729,
-      "lat": 4.64926,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
-      "titulo": "Asiste gratis al taller 'Yoga feliz' en el Centro Felicidad Chapinero de Bogotá el 15 de diciembre",
-      "cuando": "Martes 15 Diciembre 2026 · 5:30 p. m. a 6:50 p. m",
-      "inicio": "2026-12-15",
-      "fin": null,
-      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-taller-de-yoga-feliz-cefe-chapinero-diciembre-15",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Celebra los 28 años de Maloka Bogotá con el concierto gratuito de Tu Rockcito. ¡Asiste el 15 de diciembre!",
-      "cuando": "Martes 15 Diciembre 2026 · 4: 00 p. m",
-      "inicio": "2026-12-15",
-      "fin": null,
-      "lugar": "Maloka Bogotá, Cra. 68D # 24A - 51",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cumpleanos-maloka-bogota-concierto-de-tiburocksito",
-      "lon": -74.10962,
-      "lat": 4.65534,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
-      "titulo": "El Castillo de las Artes celebra su tercer aniversario con una programación magistral. Asiste: diciembre 15",
-      "cuando": "Martes 15 Diciembre 2026 · A partir de la 1:00 p. m",
-      "inicio": "2026-12-15",
-      "fin": null,
-      "lugar": "El Castillo de las Artes, Calle. 23 No14 - 19",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-tercer-aniversario-el-castillo-de-las-artes-diciembre-15",
-      "lon": -74.07508,
-      "lat": 4.61176,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
       "titulo": "Inmersivo Sonoro del Planetario trae 'Metalheads' durante diciembre",
@@ -319,18 +259,6 @@
       "lon": -74.06983,
       "lat": 4.61114,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
-      "titulo": "Vive 'Navidad es Cultura' este 15 de diciembre en Bogotá con conciertos, exposiciones, cuadras navideñas y otros planes",
-      "cuando": "Martes 15 Diciembre 2026 · Varios horarios",
-      "inicio": "2026-12-15",
-      "fin": null,
-      "lugar": "Varios escenarios",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-de-navidad-es-cultura-en-bogota-el-15-de-diciembre",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
     },
     {
       "titulo": "Entrena gratis en la masterclass de entrenamiento funcional del CEFE Chapinero de Bogotá",
@@ -369,6 +297,18 @@
       "ubicado": "parque del IDRD"
     },
     {
+      "titulo": "Disfruta este 17 de diciembre en Bogotá conciertos navideños, talleres de faroles y novenas con Navidad es Cultura 2026",
+      "cuando": "Jueves 17 Diciembre 2026 · Varios horarios",
+      "inicio": "2026-12-17",
+      "fin": null,
+      "lugar": "Varios escenarios",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-de-navidad-es-cultura-en-bogota-el-17-de-diciembre",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
       "titulo": "El CEFE Chapinero proyectará gratis ‘La única opción’, del director Park Chan-wook",
       "cuando": "Jueves 17 Diciembre 2026 · 5:30 p. m",
       "inicio": "2026-12-17",
@@ -376,6 +316,18 @@
       "lugar": "Centro Felicidad Chapinero, Calle 82 #10-69",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/cinemateca-de-bogota-presenta-la-unica-opcion-gratis-en-cefe-chapinero",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "La Cinemateca de Bogotá celebra la imaginación colectiva este 17 de diciembre",
+      "cuando": "Jueves 17 Diciembre 2026 · 5:30 p. m",
+      "inicio": "2026-12-17",
+      "fin": null,
+      "lugar": "Cinemateca de Bogotá Centro, Carrera 3 No. 19 - 10",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-bogota-exposicion-sintonias-de-lo-politico-17-diciembre",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -414,6 +366,30 @@
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-18-diciembre-2026",
       "lon": -74.06366,
       "lat": 4.62311,
+      "ubicado": "equipamiento cultural de IDARTES"
+    },
+    {
+      "titulo": "Idartes lleva la música navideña a La Candelaria con el Coro Voces de Luz. Asiste: diciembre 18",
+      "cuando": "Viernes 18 Diciembre 2026 · 4: 00 p. m",
+      "inicio": "2026-12-18",
+      "fin": null,
+      "lugar": "Salón Comunal Egipto, Carrera 2 Este No. 7 - 48, localidad de La Candelaria",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-egipto-bogota-concierto-navidad-2026-coro-voces-de-luz",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "'Cuidando a cuidadoras' taller de danza gratis en la Casona de la Danza. Asiste: diciembre 19",
+      "cuando": "Sábado 19 Diciembre 2026 · 1: 00 p. m",
+      "inicio": "2026-12-19",
+      "fin": null,
+      "lugar": "Casona de la Danza de Bogotá, Carrera Primera #17-01",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/taller-autocuidado-planes-gratis-bogota-casona-danza-19-de-diciembre",
+      "lon": -74.06671,
+      "lat": 4.60092,
       "ubicado": "equipamiento cultural de IDARTES"
     },
     {
