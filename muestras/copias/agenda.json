@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-16T04:50:31.934Z",
+    "copiada": "2026-12-16T20:00:43.575Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -117,18 +117,6 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
-      "titulo": "Bogotá canta la Navidad con la Filarmónica, gratis y en familia del 10 al 15 diciembre",
-      "cuando": "Del Jueves 10 Diciembre Al Martes 15 Diciembre · Varios Horarios",
-      "inicio": "2026-12-10",
-      "fin": "2026-12-15",
-      "lugar": "Varios escenarios de Bogotá",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/conciertos-gratis-navidad-filarmonica-de-bogota-10-al-15-de-diciembre",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
       "titulo": "La Navidad llega al centro de Bogotá: títeres, fotografía, cine, música y amasijos",
       "cuando": "Del Jueves 10 Diciembre Al Sábado 19 Diciembre · Varios Horarios",
       "inicio": "2026-12-10",
@@ -177,7 +165,7 @@
       "ubicado": null
     },
     {
-      "titulo": "'Navidad Es Cultura 2026' trae 'Imaginaria' a la Plaza de Bolívar ¡Asiste gratis del 12 al 23 de diciembre!",
+      "titulo": "'Navidad Es Cultura 2026' trae 'Imaginaria' a la Plaza de Bolívar ¡Asiste gratis en diciembre!",
       "cuando": "Del Sábado 12 Diciembre Al Miércoles 23 Diciembre · Funciones 6:45 p. m., 8:00 p. m. y 9:15 p. m",
       "inicio": "2026-12-12",
       "fin": "2026-12-23",
@@ -369,6 +357,18 @@
       "ubicado": "equipamiento cultural de IDARTES"
     },
     {
+      "titulo": "Este 17 de diciembre vive una masterclass gratis de 'Entrenamiento Funcional' en CEFE Chapinero de Bogotá",
+      "cuando": "Viernes 18 Diciembre 2026 · 8:00 a. m. a 10 a. m",
+      "inicio": "2026-12-18",
+      "fin": null,
+      "lugar": "Centro de Felicidad CEFE Chapinero, Calle 82 #10 - 69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/plan-gratis-bogota-entrenamiento-funcional-cefe-chapinero-diciembre18",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
       "titulo": "Idartes lleva la música navideña a La Candelaria con el Coro Voces de Luz. Asiste: diciembre 18",
       "cuando": "Viernes 18 Diciembre 2026 · 4: 00 p. m",
       "inicio": "2026-12-18",
@@ -376,6 +376,18 @@
       "lugar": "Salón Comunal Egipto, Carrera 2 Este No. 7 - 48, localidad de La Candelaria",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-egipto-bogota-concierto-navidad-2026-coro-voces-de-luz",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Los 'Escenarios Móviles' llegan en diciembre con tres mágicas presentaciones, clown y música navideña en vivo en Bogotá",
+      "cuando": "Del Viernes 18 Diciembre Al Domingo 20 Diciembre · Varios horarios",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-20",
+      "lugar": "Varios escenarios",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-navidad-gratis-bogota-con-los-escenarios-moviles-diciembre-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
