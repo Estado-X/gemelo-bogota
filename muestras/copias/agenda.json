@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-16T20:00:43.575Z",
+    "copiada": "2026-12-17T16:48:27.713Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -249,13 +249,13 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
-      "titulo": "Entrena gratis en la masterclass de entrenamiento funcional del CEFE Chapinero de Bogotá",
-      "cuando": "Miércoles 16 Diciembre 2026 · 5:00 p. m. a 7 p. m",
+      "titulo": "Navidad Filarmónica: joyas sonoras en Bogotá del 16 al 19 de diciembre",
+      "cuando": "Del Miércoles 16 Diciembre Al Sábado 19 Diciembre · Varios Horarios",
       "inicio": "2026-12-16",
-      "fin": null,
-      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/plane-gratis-bogota-entrenamiento-funcional-cefe-chapinero-diciembre16",
+      "fin": "2026-12-19",
+      "lugar": "Varios escenarios de Bogotá",
+      "gratis": false,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/conciertos-navidad-filarmonica-de-bogota-16-al-19-de-diciembre-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -453,6 +453,30 @@
       "ubicado": "equipamiento cultural de IDARTES"
     },
     {
+      "titulo": "No te pierdas 'Travesía entre las Estrellas' en el Planetario de Bogotá: asiste el 19 y 20 de diciembre",
+      "cuando": "Del Sábado 19 Diciembre Al Domingo 20 Diciembre · 9:00 a.m., 10:00 a.m., y 12:00 m",
+      "inicio": "2026-12-19",
+      "fin": "2026-12-20",
+      "lugar": "Planetario de Bogotá, calle 26B #5-93",
+      "gratis": false,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-planetario-de-bogota-travesia-entre-las-estrellas-en-diciembre",
+      "lon": -74.06983,
+      "lat": 4.61114,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Recibe el solsticio de invierno en el Parque Arqueológico de Usme ¡19 de diciembre!",
+      "cuando": "Sábado 19 Diciembre 2026 · 5:00 a. m",
+      "inicio": "2026-12-19",
+      "fin": null,
+      "lugar": "Círculo de la Palabra. Parque Arqueológico y del Patrimonio Cultural de Usme, Calle 136B Sur No. 3A - 48",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-solsticio-de-invierno-19-diciembre-en-parque-usme",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
       "titulo": "Bogotá presenta ‘De España vengo’, un recorrido por la zarzuela, la música y las danzas españolas",
       "cuando": "Domingo 20 Diciembre 2026 · 6:00 p. m",
       "inicio": "2026-12-20",
@@ -508,6 +532,18 @@
       "lugar": null,
       "gratis": null,
       "url": "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/2026-12/planes-gratis-en-bogota-de-navidad-es-cultura-2026-diciembre-11-al-23",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Alumbrados navideños: Navidad en Bogotá con ahorro de energía ante el fenémeno de El Niño",
+      "cuando": "Fecha por confirmar en la página",
+      "inicio": null,
+      "fin": null,
+      "lugar": null,
+      "gratis": null,
+      "url": "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/2026-12/horario-alumbrados-navidenos-en-bogota-parque-nacional-y-alcala-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
