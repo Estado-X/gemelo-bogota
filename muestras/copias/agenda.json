@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-17T16:48:27.713Z",
+    "copiada": "2026-12-18T16:30:43.114Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -43,18 +43,6 @@
       "lon": -74.07291,
       "lat": 4.59708,
       "ubicado": "nombre geográfico de IDECA"
-    },
-    {
-      "titulo": "Disfruta del fascinante mundo del flamenco con curso gratis ¡Asiste el viernes 20 de noviembre!",
-      "cuando": "Del Jueves 19 Noviembre Al Jueves 17 Diciembre · 3: 00 p. m",
-      "inicio": "2026-11-19",
-      "fin": "2026-12-17",
-      "lugar": "Casona de la Danza, Carrera 1 # 17-01",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-11/clases-gratis-de-flamenco-para-principiantes-en-bogota-noviembre-20",
-      "lon": -74.06671,
-      "lat": 4.60092,
-      "ubicado": "equipamiento cultural de IDARTES"
     },
     {
       "titulo": "BibloVacaciones en diciembre: arte, lectura y creación para disfrutar en familia en las bibliotecas públicas de Bogotá",
@@ -106,10 +94,10 @@
     },
     {
       "titulo": "Retrospectiva Pedro Almodóvar, un recorrido visualmente impactante y emocionalmente intenso",
-      "cuando": "Del Miércoles 09 Diciembre Al Miércoles 23 Diciembre · Varios horarios",
+      "cuando": "Del 9 al 23 de diciembre de 2026",
       "inicio": "2026-12-09",
       "fin": "2026-12-23",
-      "lugar": "Cinemateca de Bogotá, Carrera 3 No. 19 - 10",
+      "lugar": "Cinemateca de Bogotá",
       "gratis": false,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-bogota-retrospectiva-cinematografica-pedro-almodovar-cinemateca",
       "lon": -74.06759,
@@ -118,10 +106,10 @@
     },
     {
       "titulo": "La Navidad llega al centro de Bogotá: títeres, fotografía, cine, música y amasijos",
-      "cuando": "Del Jueves 10 Diciembre Al Sábado 19 Diciembre · Varios Horarios",
+      "cuando": "Del 10 al 19 de diciembre de 2026",
       "inicio": "2026-12-10",
       "fin": "2026-12-19",
-      "lugar": "Muelle de la FUGA / Esquina Redonda del Bronx Distrito Creativo, Cl. 10 #3-16/Carrera 16 # 9 - 28",
+      "lugar": "Muelle de la FUGA / Esquina Re",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/navidad-es-cultura-2026-con-arte-memoria-y-mas-en-el-centro-de-bogota",
       "lon": null,
@@ -136,18 +124,6 @@
       "lugar": "Parques Villa Aranjuez y Alcalá de Usaquén",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-parques-villa-aranjuez-y-alcala-usaquen-bogota",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Espectáculos de Navidad es Cultura, Gran Baile Mayor y más en los IMPERDIBLES",
-      "cuando": "Del Viernes 11 Diciembre Al Jueves 17 Diciembre · Varios Horarios",
-      "inicio": "2026-12-11",
-      "fin": "2026-12-17",
-      "lugar": "Varios escenarios de Bogotá",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-y-eventos-imperdibles-en-bogota-del-11-al-17-de-diciembre-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -190,7 +166,7 @@
     },
     {
       "titulo": "La Navidad se vive en los barrios de Bogotá. ¡Conoce la programación hasta el 23 de diciembre!",
-      "cuando": "Del Sábado 12 Diciembre Al Miércoles 23 Diciembre · Varios horarios",
+      "cuando": "Del 12 al 23 de diciembre de 2026",
       "inicio": "2026-12-12",
       "fin": "2026-12-23",
       "lugar": "Varios escenarios",
@@ -249,6 +225,18 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
+      "titulo": "Fotografía documental une a Bogotá con el universo en la Cinemateca",
+      "cuando": "Del Miércoles 16 Diciembre Al Domingo 28 Febrero · Varios Horarios",
+      "inicio": "2026-12-16",
+      "fin": "2027-02-28",
+      "lugar": "Cinemateca de Bogotá, carrera Tercera #19-10",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-exposicion-en-la-calle-museo-cinemateca-2026",
+      "lon": -74.06759,
+      "lat": 4.60301,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
       "titulo": "Navidad Filarmónica: joyas sonoras en Bogotá del 16 al 19 de diciembre",
       "cuando": "Del Miércoles 16 Diciembre Al Sábado 19 Diciembre · Varios Horarios",
       "inicio": "2026-12-16",
@@ -256,18 +244,6 @@
       "lugar": "Varios escenarios de Bogotá",
       "gratis": false,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/conciertos-navidad-filarmonica-de-bogota-16-al-19-de-diciembre-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "¿Quieres aprender a bailar salsa y bachata? Idartes te invita a clases gratis en CEFE Chapinero de Bogotá",
-      "cuando": "Jueves 17 Diciembre 2026 · 6:00 a 8:00 p. m",
-      "inicio": "2026-12-17",
-      "fin": null,
-      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/clase-gratis-de-salsa-y-bachata-en-cefe-chapinero-bogota-diciembre-17",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -285,47 +261,11 @@
       "ubicado": "parque del IDRD"
     },
     {
-      "titulo": "Disfruta este 17 de diciembre en Bogotá conciertos navideños, talleres de faroles y novenas con Navidad es Cultura 2026",
-      "cuando": "Jueves 17 Diciembre 2026 · Varios horarios",
-      "inicio": "2026-12-17",
-      "fin": null,
-      "lugar": "Varios escenarios",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-de-navidad-es-cultura-en-bogota-el-17-de-diciembre",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "El CEFE Chapinero proyectará gratis ‘La única opción’, del director Park Chan-wook",
-      "cuando": "Jueves 17 Diciembre 2026 · 5:30 p. m",
-      "inicio": "2026-12-17",
-      "fin": null,
-      "lugar": "Centro Felicidad Chapinero, Calle 82 #10-69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/cinemateca-de-bogota-presenta-la-unica-opcion-gratis-en-cefe-chapinero",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "La Cinemateca de Bogotá celebra la imaginación colectiva este 17 de diciembre",
-      "cuando": "Jueves 17 Diciembre 2026 · 5:30 p. m",
-      "inicio": "2026-12-17",
-      "fin": null,
-      "lugar": "Cinemateca de Bogotá Centro, Carrera 3 No. 19 - 10",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-bogota-exposicion-sintonias-de-lo-politico-17-diciembre",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
       "titulo": "Picó Trópico: cumbia, afro-house y psicodelia en 360° en el Planetario de Bogotá",
-      "cuando": "Del Jueves 17 Diciembre Al Miércoles 30 Diciembre · Varios Horarios",
+      "cuando": "Del 17 al 30 de diciembre de 2026",
       "inicio": "2026-12-17",
       "fin": "2026-12-30",
-      "lugar": "Planetario de Bogotá, calle 26B #5-93",
+      "lugar": "Planetario de Bogotá",
       "gratis": false,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/show-inmersivo-pico-tropico-en-planetario-de-bogota-diciembre-2026",
       "lon": -74.06983,
@@ -370,10 +310,10 @@
     },
     {
       "titulo": "Idartes lleva la música navideña a La Candelaria con el Coro Voces de Luz. Asiste: diciembre 18",
-      "cuando": "Viernes 18 Diciembre 2026 · 4: 00 p. m",
+      "cuando": "18 de diciembre de 2026 · 4: 00 p. m",
       "inicio": "2026-12-18",
       "fin": null,
-      "lugar": "Salón Comunal Egipto, Carrera 2 Este No. 7 - 48, localidad de La Candelaria",
+      "lugar": "Salón Comunal Egipto",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-egipto-bogota-concierto-navidad-2026-coro-voces-de-luz",
       "lon": null,
@@ -393,11 +333,23 @@
       "ubicado": null
     },
     {
+      "titulo": "Prográmate con Imaginaria en la Plaza de Bolívar y otros planes de Navidad es Cultura este 18 de diciembre en Bogotá",
+      "cuando": "Viernes 18 Diciembre 2026 · Varios horarios",
+      "inicio": "2026-12-18",
+      "fin": null,
+      "lugar": "Varios escenarios",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-de-navidad-es-cultura-en-bogota-el-18-de-diciembre",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
       "titulo": "'Cuidando a cuidadoras' taller de danza gratis en la Casona de la Danza. Asiste: diciembre 19",
-      "cuando": "Sábado 19 Diciembre 2026 · 1: 00 p. m",
+      "cuando": "19 de diciembre de 2026 · 1: 00 p. m",
       "inicio": "2026-12-19",
       "fin": null,
-      "lugar": "Casona de la Danza de Bogotá, Carrera Primera #17-01",
+      "lugar": "Casona de la Danza de Bogotá",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/taller-autocuidado-planes-gratis-bogota-casona-danza-19-de-diciembre",
       "lon": -74.06671,
@@ -442,10 +394,10 @@
     },
     {
       "titulo": "Este 19 de diciembre recordemos a nuestros antepasados con ‘Atiba, El Dorado’",
-      "cuando": "Sábado 19 Diciembre 2026 · 3:00 p. m",
+      "cuando": "19 de diciembre de 2026",
       "inicio": "2026-12-19",
       "fin": null,
-      "lugar": "Teatro El Parque, carrera Quinta #36-05",
+      "lugar": "Teatro El Parque",
       "gratis": false,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-19-diciembre-2026",
       "lon": -74.06366,
@@ -465,13 +417,37 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
-      "titulo": "Recibe el solsticio de invierno en el Parque Arqueológico de Usme ¡19 de diciembre!",
-      "cuando": "Sábado 19 Diciembre 2026 · 5:00 a. m",
+      "titulo": "No te pierdas la programación de 'Navidad es Cultura 2026' para este sábado 19 de diciembre en Bogotá",
+      "cuando": "19 de diciembre de 2026 · Varios horarios",
       "inicio": "2026-12-19",
       "fin": null,
-      "lugar": "Círculo de la Palabra. Parque Arqueológico y del Patrimonio Cultural de Usme, Calle 136B Sur No. 3A - 48",
+      "lugar": "Varios escenarios",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/navidad-es-cultura-actividades-gratis-en-bogota-el-18-de-diciembre",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Recibe el solsticio de invierno en el Parque Arqueológico de Usme ¡19 de diciembre!",
+      "cuando": "19 de diciembre de 2026 · 5:00 a. m",
+      "inicio": "2026-12-19",
+      "fin": null,
+      "lugar": "Círculo de la Palabra. Parque",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-solsticio-de-invierno-19-diciembre-en-parque-usme",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Ven y vive 'La gran fábrica de la Navidad' en el CEFE Chapinero: teatro, música y juego en familia",
+      "cuando": "Sábado 19 Diciembre 2026 · 6:00 p. m. a 8 p. m",
+      "inicio": "2026-12-19",
+      "fin": null,
+      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-en-bogota-cefe-chapinero-obra-teatro-diciembre19",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -501,11 +477,35 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
+      "titulo": "Hilos Mágicos llega en diciembre con 'El Retablo de Navidad' a Teatro El Parque",
+      "cuando": "Domingo 20 Diciembre 2026 · 11:00 a.m",
+      "inicio": "2026-12-20",
+      "fin": null,
+      "lugar": "Teatro El Parque,, carrera Quinta #36-05",
+      "gratis": false,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-20-diciembre-2026",
+      "lon": -74.06366,
+      "lat": 4.62311,
+      "ubicado": "equipamiento cultural de IDARTES"
+    },
+    {
+      "titulo": "Descubre como el sol puede convertirse en un reloj en el Planetario de Bogotá",
+      "cuando": "Del Lunes 21 Diciembre Al Jueves 14 Enero · 1 y 3 p.m",
+      "inicio": "2026-12-21",
+      "fin": "2027-01-14",
+      "lugar": "Planetario de Bogotá, Calle 26B No.5 - 93",
+      "gratis": false,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-planetario-de-bogota-taller-reloj-de-sol-desde-21-diciembre",
+      "lon": -74.06983,
+      "lat": 4.61114,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
       "titulo": "Mago de Oz llega al Movistar Arena de Bogotá en concierto el 26 de febrero de 2027",
-      "cuando": "Viernes 26 Febrero 2027 · 8: 00 p. m",
+      "cuando": "26 de febrero de 2027",
       "inicio": "2027-02-26",
       "fin": null,
-      "lugar": "Movistar Arena de Bogotá, Diagonal 61C #26 – 35",
+      "lugar": "Movistar Arena de Bogotá",
       "gratis": false,
       "url": "https://bogota.gov.co/que-hacer/cultura/planes-bogota-concierto-mago-de-oz-movistar-arena-febrero-26-2027",
       "lon": -74.07729,
