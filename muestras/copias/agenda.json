@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-19T15:34:15.905Z",
+    "copiada": "2026-12-20T15:46:51.625Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -81,18 +81,6 @@
       "ubicado": null
     },
     {
-      "titulo": "En diciembre, disfruta gratis de música coral navideña en cuatro localidades de Bogotá con Culturas en Común",
-      "cuando": "Del Miércoles 09 Diciembre Al Sábado 19 Diciembre · Varios horarios",
-      "inicio": "2026-12-09",
-      "fin": "2026-12-19",
-      "lugar": "Varios escenarios",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-11/planes-gratis-musica-coral-navidena-bogota-9-al-19-de-diciembre-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
       "titulo": "Retrospectiva Pedro Almodóvar, un recorrido visualmente impactante y emocionalmente intenso",
       "cuando": "Del Miércoles 09 Diciembre Al Miércoles 23 Diciembre · Varios horarios",
       "inicio": "2026-12-09",
@@ -105,16 +93,16 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
-      "titulo": "La Navidad llega al centro de Bogotá: títeres, fotografía, cine, música y amasijos",
-      "cuando": "Del Jueves 10 Diciembre Al Sábado 19 Diciembre · Varios Horarios",
+      "titulo": "La Galería Santa Fe de Bogotá presenta las exposiciones 'Las horas son el lado largo de las cosas' y 'Void Cruising'",
+      "cuando": "Del Jueves 10 Diciembre Al Domingo 07 Febrero · 5:00 p. m",
       "inicio": "2026-12-10",
-      "fin": "2026-12-19",
-      "lugar": "Muelle de la FUGA / Esquina Redonda del Bronx Distrito Creativo, Cl. 10 #3-16/Carrera 16 # 9 - 28",
+      "fin": "2027-02-07",
+      "lugar": "Galería Santa Fe de Bogotá, Carrera Primera A entre calles 12C y 12D",
       "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/navidad-es-cultura-2026-con-arte-memoria-y-mas-en-el-centro-de-bogota",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/galeria-santa-fe-bogota-exposiciones-artes-plasticas-y-visuales-2027",
+      "lon": -74.06882,
+      "lat": 4.59798,
+      "ubicado": "equipamiento cultural de IDARTES"
     },
     {
       "titulo": "Con música y espectáculos culturales, 'Navidad es Cultura' se toma los parques Villa Aranjuez y Alcalá de Usaquén",
@@ -189,18 +177,6 @@
       "ubicado": null
     },
     {
-      "titulo": "Disfruta de actividades gratuitas en las bibliotecas de Bogotá del 15 al 19 de diciembre",
-      "cuando": "Del Martes 15 Diciembre Al Sábado 19 Diciembre · Varios Horarios",
-      "inicio": "2026-12-15",
-      "fin": "2026-12-19",
-      "lugar": "Red Distrital de Bibliotecas Públicas de Bogotá (BibloRed)",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-actividades-biblored-15-al-19-diciembre-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
       "titulo": "Inmersivo Sonoro del Planetario trae 'Metalheads' durante diciembre",
       "cuando": "Del Martes 15 Diciembre Al Lunes 28 Diciembre · Varios Horarios",
       "inicio": "2026-12-15",
@@ -235,18 +211,6 @@
       "lon": -74.06759,
       "lat": 4.60301,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
-      "titulo": "Navidad Filarmónica: joyas sonoras en Bogotá del 16 al 19 de diciembre",
-      "cuando": "Del Miércoles 16 Diciembre Al Sábado 19 Diciembre · Varios Horarios",
-      "inicio": "2026-12-16",
-      "fin": "2026-12-19",
-      "lugar": "Varios escenarios de Bogotá",
-      "gratis": false,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/conciertos-navidad-filarmonica-de-bogota-16-al-19-de-diciembre-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
     },
     {
       "titulo": "'Navidad Es Cultura' trae ¿Qué le pasó a la Navidad? al Parque El Tunal ¡Asiste gratis del 17 al 23 de diciembre!",
@@ -309,7 +273,7 @@
       "ubicado": null
     },
     {
-      "titulo": "Navidad es Cultura 2026, conciertos, exposiciones y más en los IMPERDIBLES",
+      "titulo": "Navidad es Cultura 2026, conciertos, exposiciones y más en los planes IMPERDIBLES en Bogotá: 18 al 31 de diciembre",
       "cuando": "Del Viernes 18 Diciembre Al Jueves 31 Diciembre · Varios Horarios",
       "inicio": "2026-12-18",
       "fin": "2026-12-31",
@@ -321,37 +285,13 @@
       "ubicado": null
     },
     {
-      "titulo": "'Cuidando a cuidadoras' taller de danza gratis en la Casona de la Danza. Asiste: diciembre 19",
-      "cuando": "Sábado 19 Diciembre 2026 · 1: 00 p. m",
+      "titulo": "¡Hasta el 23 de diciembre! Tres grandes espectáculos cierran la celebración de 'Navidad Es Cultura' en Bogotá",
+      "cuando": "Del Sábado 19 Diciembre Al Miércoles 23 Diciembre · 7:00 p.m",
       "inicio": "2026-12-19",
-      "fin": null,
-      "lugar": "Casona de la Danza de Bogotá, Carrera Primera #17-01",
+      "fin": "2026-12-23",
+      "lugar": "Varios escenarios de Bogotá",
       "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/taller-autocuidado-planes-gratis-bogota-casona-danza-19-de-diciembre",
-      "lon": -74.06671,
-      "lat": 4.60092,
-      "ubicado": "equipamiento cultural de IDARTES"
-    },
-    {
-      "titulo": "Agéndate y celebra la Navidad en La Esquina Redonda del Bronx Distrito Creativo de Bogotá",
-      "cuando": "Sábado 19 Diciembre 2026 · A partir de las 9:00 a. m",
-      "inicio": "2026-12-19",
-      "fin": null,
-      "lugar": "Bronx Distrito Creativo - BDC, Carrera 16 No.9 - 28",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-en-bronx-distrito-creativo-bogota-diciembre-19",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Asiste al estreno del documental ‘Maribel’, la historia de Marithea que llega al Canal Capital este 19 de diciembre",
-      "cuando": "Sábado 19 Diciembre 2026 · 11: 00 p. m",
-      "inicio": "2026-12-19",
-      "fin": null,
-      "lugar": "TDT y en su página web, Canal Capital",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-estreno-documental-maribel-por-canal-capital",
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/grandas-randes-espectaculos-cierran-navidad-bogota-hasta-23-diciembre",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -367,42 +307,6 @@
       "lon": null,
       "lat": null,
       "ubicado": null
-    },
-    {
-      "titulo": "Culturas en Común lleva la música coral navideña a la localidad de Rafael Uribe Uribe",
-      "cuando": "Sábado 19 Diciembre 2026 · 5: 00 p. m",
-      "inicio": "2026-12-19",
-      "fin": null,
-      "lugar": "Salón Comunal Barrio Inglés, calle 41 Sur No. 26-10, en Rafael Uribe Uribe",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-rafael-uribe-concierto-musica-coral-navidena-diciembre19",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "El Centro Cultural La Pilona 10 presenta gratis la obra ‘Burrito Sabanero’ de La Petisa Babilonia",
-      "cuando": "Sábado 19 Diciembre 2026 · 4: 00 p. m",
-      "inicio": "2026-12-19",
-      "fin": null,
-      "lugar": "Centro Cultural Compartir La Pilona 10, Calle 66 Bis Sur No. 18 T - 45",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-ciudad-bolivar-obra-burrito-sabanero-en-la-pilona-10",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Este 19 de diciembre recordemos a nuestros antepasados con ‘Atiba, El Dorado’",
-      "cuando": "Sábado 19 Diciembre 2026 · 3:00 p. m",
-      "inicio": "2026-12-19",
-      "fin": null,
-      "lugar": "Teatro El Parque, carrera Quinta #36-05",
-      "gratis": false,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-19-diciembre-2026",
-      "lon": -74.06366,
-      "lat": 4.62311,
-      "ubicado": "equipamiento cultural de IDARTES"
     },
     {
       "titulo": "Navidad es Cultura llega al Centro Felicidad Chapinero con experiencias artísticas y recreodeportivas",
@@ -427,42 +331,6 @@
       "lon": -74.06983,
       "lat": 4.61114,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
-      "titulo": "No te pierdas la programación de 'Navidad es Cultura 2026' para este sábado 19 de diciembre en Bogotá",
-      "cuando": "Sábado 19 Diciembre 2026 · Varios horarios",
-      "inicio": "2026-12-19",
-      "fin": null,
-      "lugar": "Varios escenarios",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/navidad-es-cultura-actividades-gratis-en-bogota-el-18-de-diciembre",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Recibe el solsticio de invierno en el Parque Arqueológico de Usme ¡19 de diciembre!",
-      "cuando": "Sábado 19 Diciembre 2026 · 5:00 a. m",
-      "inicio": "2026-12-19",
-      "fin": null,
-      "lugar": "Círculo de la Palabra. Parque Arqueológico y del Patrimonio Cultural de Usme, Calle 136B Sur No. 3A - 48",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-solsticio-de-invierno-19-diciembre-en-parque-usme",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Ven y vive 'La gran fábrica de la Navidad' en el CEFE Chapinero: teatro, música y juego en familia",
-      "cuando": "Sábado 19 Diciembre 2026 · 6:00 p. m. a 8 p. m",
-      "inicio": "2026-12-19",
-      "fin": null,
-      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-en-bogota-cefe-chapinero-obra-teatro-diciembre19",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
     },
     {
       "titulo": "Bogotá presenta ‘De España vengo’, un recorrido por la zarzuela, la música y las danzas españolas",
@@ -544,18 +412,6 @@
       "lugar": null,
       "gratis": null,
       "url": "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/2026-12/planes-gratis-en-bogota-de-navidad-es-cultura-2026-diciembre-11-al-23",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Alumbrados navideños: Navidad en Bogotá con ahorro de energía ante el fenémeno de El Niño",
-      "cuando": "Fecha por confirmar en la página",
-      "inicio": null,
-      "fin": null,
-      "lugar": null,
-      "gratis": null,
-      "url": "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/2026-12/horario-alumbrados-navidenos-en-bogota-parque-nacional-y-alcala-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
