@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-21T19:54:11.460Z",
+    "copiada": "2026-12-22T17:40:21.956Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -273,6 +273,18 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
+      "titulo": "Concierto del ensamble 'Navidad en Cuerdas' en el CEFE Chapinero: diciembre 22",
+      "cuando": "Martes 22 Diciembre 2026 · 6:00 p. m. a 8:00 p. m",
+      "inicio": "2026-12-22",
+      "fin": null,
+      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-en-cuerdas-en-cefe-chapinero-bogota-diciembre22",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
       "titulo": "Disfruta las viejas tradiciones decembrinas con las y los vecis en el CEFE Chapinero. Asiste: diciembre 22",
       "cuando": "Martes 22 Diciembre 2026 · 9:00 a. m. a 12:00 p. m",
       "inicio": "2026-12-22",
@@ -280,6 +292,30 @@
       "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-tradiciones-de-navidad-cefe-chapinero-bogota-diciembre22",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Disfruta una clase de salsa y bachata en el CEFE Chapinero de Bogotá: asiste gratis este martes 22 de diciembre",
+      "cuando": "Martes 22 Diciembre 2026 · 5:00 p. m. a 8:00 p. m",
+      "inicio": "2026-12-22",
+      "fin": null,
+      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/practica-gratis-de-salsa-y-bachata-cefe-chapinero-bogota-diciembre-22",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "No te pierdas la programación de 'Navidad es Cultura 2026' para este martes 22 de diciembre en Bogotá",
+      "cuando": "Martes 22 Diciembre 2026 · Varios horarios",
+      "inicio": "2026-12-22",
+      "fin": null,
+      "lugar": "Varios escenarios",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/navidad-es-cultura-actividades-gratis-en-bogota-el-22-de-diciembre",
       "lon": null,
       "lat": null,
       "ubicado": null
