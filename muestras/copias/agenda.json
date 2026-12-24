@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-23T17:29:43.561Z",
+    "copiada": "2026-12-24T17:24:29.594Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -57,30 +57,6 @@
       "ubicado": null
     },
     {
-      "titulo": "Ruta navideña: ¡deja tu carta navideña y aporta un regalo para niñas y niños de Usaquén!",
-      "cuando": "Del Lunes 07 Diciembre Al Miércoles 23 Diciembre · 6:00 p. m. a 10:00 p.m",
-      "inicio": "2026-12-07",
-      "fin": "2026-12-23",
-      "lugar": "Calle del Mensajero - centro histórico de Usaquén, localidad de Usaquén, Carrera Sexta con calle 119B",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/bogota-ilumina-usaquen-con-cartas-buzones-y-regalos-en-ruta-navidena",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Retrospectiva Pedro Almodóvar, un recorrido visualmente impactante y emocionalmente intenso",
-      "cuando": "Del Miércoles 09 Diciembre Al Miércoles 23 Diciembre · Varios horarios",
-      "inicio": "2026-12-09",
-      "fin": "2026-12-23",
-      "lugar": "Cinemateca de Bogotá, Carrera 3 No. 19 - 10",
-      "gratis": false,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-bogota-retrospectiva-cinematografica-pedro-almodovar-cinemateca",
-      "lon": -74.06759,
-      "lat": 4.60301,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
       "titulo": "La Galería Santa Fe de Bogotá presenta las exposiciones 'Las horas son el lado largo de las cosas' y 'Void Cruising'",
       "cuando": "Del Jueves 10 Diciembre Al Domingo 07 Febrero · 5:00 p. m",
       "inicio": "2026-12-10",
@@ -91,54 +67,6 @@
       "lon": -74.06882,
       "lat": 4.59798,
       "ubicado": "equipamiento cultural de IDARTES"
-    },
-    {
-      "titulo": "¿Vas a un evento de Navidad Es Cultura 2026 en Bogotá? Sigue estas recomendaciones",
-      "cuando": "Del Sábado 12 Diciembre Al Miércoles 23 Diciembre · Varios Horarios",
-      "inicio": "2026-12-12",
-      "fin": "2026-12-23",
-      "lugar": "Varios escenarios de Bogotá",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/recomendaciones-para-asistir-los-eventos-gratuitos-de-navidad-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "'Navidad Es Cultura 2026' trae 'Imaginaria' a la Plaza de Bolívar ¡Asiste gratis en diciembre!",
-      "cuando": "Del Sábado 12 Diciembre Al Miércoles 23 Diciembre · Funciones 6:45 p. m., 8:00 p. m. y 9:15 p. m",
-      "inicio": "2026-12-12",
-      "fin": "2026-12-23",
-      "lugar": "Plaza de Bolívar de Bogotá, Carrera Séptima #11-10, en la localidad de La Candelaria",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/programacion-de-navidad-2026-en-la-plaza-de-bolivar-de-bogota",
-      "lon": -74.07605,
-      "lat": 4.59804,
-      "ubicado": "nombre geográfico de IDECA"
-    },
-    {
-      "titulo": "La Navidad se vive en los barrios de Bogotá. ¡Conoce la programación hasta el 23 de diciembre!",
-      "cuando": "Del Sábado 12 Diciembre Al Miércoles 23 Diciembre · Varios horarios",
-      "inicio": "2026-12-12",
-      "fin": "2026-12-23",
-      "lugar": "Varios escenarios",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/programacion-de-navidad-2026-en-barrios-de-bogota-hasta-diciembre-23",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Vive 'Quelec y la Semilla del Futuro', un espectáculo de aventura navideña que se toma la Plaza La Santamaría en Bogotá",
-      "cuando": "Del Sábado 12 Diciembre Al Miércoles 23 Diciembre · 7:00 p. m. y 9:00 p. m",
-      "inicio": "2026-12-12",
-      "fin": "2026-12-23",
-      "lugar": "Plaza Cultural La Santamaría, Carrera 6 # 26-50, San Diego",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-de-navidad-2026-en-plaza-cultural-la-santama-de-bogota",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
     },
     {
       "titulo": "Inmersivo Sonoro del Planetario trae 'Metalheads' durante diciembre",
@@ -177,18 +105,6 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
-      "titulo": "'Navidad Es Cultura' trae ¿Qué le pasó a la Navidad? al Parque El Tunal ¡Asiste gratis del 17 al 23 de diciembre!",
-      "cuando": "Del Jueves 17 Diciembre Al Miércoles 23 Diciembre · 7:00 p. m. y 9:00 p. m",
-      "inicio": "2026-12-17",
-      "fin": "2026-12-23",
-      "lugar": "Parque Metropolitano El Tunal, al sur de Bogotá, Calle 48C sur # 22D-81, localidad de Tunjuelito",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/asiste-planes-gratis-de-navidad-2026-en-parque-el-tunal-de-bogota",
-      "lon": -74.13439,
-      "lat": 4.57186,
-      "ubicado": "parque del IDRD"
-    },
-    {
       "titulo": "Picó Trópico: cumbia, afro-house y psicodelia en 360° en el Planetario de Bogotá",
       "cuando": "Del Jueves 17 Diciembre Al Miércoles 30 Diciembre · Varios Horarios",
       "inicio": "2026-12-17",
@@ -213,18 +129,6 @@
       "ubicado": null
     },
     {
-      "titulo": "El Parque El Tunal se convierte en escenario de '¿Qué le pasó a la Navidad?' Asiste: 17 al 23 de diciembre",
-      "cuando": "Del Viernes 18 Diciembre Al Miércoles 23 Diciembre · 7:00 p. m. y 9:00 p. m",
-      "inicio": "2026-12-18",
-      "fin": "2026-12-23",
-      "lugar": "Parque El Tunal, Calle 48 C Sur # 22D -81",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-sur-de-bogota-en-navidad-obra-teatro-parque-el-tunal",
-      "lon": -74.13439,
-      "lat": 4.57186,
-      "ubicado": "parque del IDRD"
-    },
-    {
       "titulo": "Navidad es Cultura 2026, conciertos, exposiciones y más en los planes IMPERDIBLES en Bogotá: 18 al 31 de diciembre",
       "cuando": "Del Viernes 18 Diciembre Al Jueves 31 Diciembre · Varios Horarios",
       "inicio": "2026-12-18",
@@ -232,18 +136,6 @@
       "lugar": "Varios escenarios de Bogotá",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-y-eventos-imperdibles-en-bogota-del-18-al-31-de-diciembre-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "¡Hasta el 23 de diciembre! Tres grandes espectáculos cierran la celebración de 'Navidad Es Cultura' en Bogotá",
-      "cuando": "Del Sábado 19 Diciembre Al Miércoles 23 Diciembre · 7:00 p.m",
-      "inicio": "2026-12-19",
-      "fin": "2026-12-23",
-      "lugar": "Varios escenarios de Bogotá",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/grandes-espectaculos-cierran-navidad-cultura-bogota-hasta-23-diciembre",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -273,61 +165,73 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
-      "titulo": "Bogotá anuncia dos nuevas funciones del espectáculo navideño en La Santamaría: asiste este 22 y 23 de diciembre",
-      "cuando": "Del Martes 22 Diciembre Al Miércoles 23 Diciembre · Varios Horarios",
-      "inicio": "2026-12-22",
-      "fin": "2026-12-23",
-      "lugar": "Varios escenarios de Bogotá",
+      "titulo": "Visita la exposición 'Sintonías de lo político' este 24 de diciembre en la Cinemateca de Bogotá",
+      "cuando": "Jueves 24 Diciembre 2026 · 2:00 p. m. a 6:00 p. m",
+      "inicio": "2026-12-24",
+      "fin": null,
+      "lugar": "Cinemateca de Bogotá, Carrera 3 No. 19 - 10",
       "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/dos-funciones-mas-show-navideno-la-santamaria-bogota-22-y-23-diciembre",
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-exposicion-cinemateca-de-bogota-diciembe-24-2026",
+      "lon": -74.06759,
+      "lat": 4.60301,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Aprende cianotipia y haz tus postales navideñas en taller en CEFE Chapinero: diciembre 26",
+      "cuando": "Sábado 26 Diciembre 2026 · 10:00 a. m. a 12:00 p. m",
+      "inicio": "2026-12-26",
+      "fin": null,
+      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10 - 69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-taller-postales-navidenas-cefe-chapinero-2026",
       "lon": null,
       "lat": null,
       "ubicado": null
     },
     {
-      "titulo": "'Ratavidad': teatro navideño para la primera infancia en el CEFE Chapinero este 23 de diciembre",
-      "cuando": "Miércoles 23 Diciembre 2026 · 5:00 p. m. a 6:30 p. m",
-      "inicio": "2026-12-23",
+      "titulo": "Aprende los principios básicos de la animación y crea una pequeña historia animada en taller en CEFE Chapinero",
+      "cuando": "Sábado 26 Diciembre 2026 · 3:00 p. m. a 5:00 p. m",
+      "inicio": "2026-12-26",
       "fin": null,
       "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
       "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-navidad-ninos-primera-infancia-teatro-cefe-chapinero",
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-taller-de-animacion-cefe-chapinero-diciembre-26",
       "lon": null,
       "lat": null,
       "ubicado": null
     },
     {
-      "titulo": "Aprende a bailar salsa y bachata gratis en el CEFE Chapinero de Bogotá",
-      "cuando": "Miércoles 23 Diciembre 2026 · 5:00 p. m. a 8:00 p. m",
-      "inicio": "2026-12-23",
+      "titulo": "Asiste gratis a la obra de Navidad es Cultura 'La estrella de Polo Norte' en el CEFE Chapinero de Bogotá",
+      "cuando": "Sábado 26 Diciembre 2026 · 3:00 p. m. a 5:00 p. m",
+      "inicio": "2026-12-26",
       "fin": null,
       "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
       "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/clase-gratis-de-salsa-y-bachata-en-cefe-chapinero-bogota-diciembre-23",
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-obra-la-estrella-del-polo-cefe-chapinero-diciembre-26",
       "lon": null,
       "lat": null,
       "ubicado": null
     },
     {
-      "titulo": "Asiste gratis a masterclass de 'Entrenamiento Funcional' en el CEFE Chapinero de Bogotá",
-      "cuando": "Miércoles 23 Diciembre 2026 · 5:00 p. m. a 7:00 p. m",
-      "inicio": "2026-12-23",
+      "titulo": "Construye desde cero tu propia flauta traversa en taller gratis en el Centro Felicidad (CEFE) Chapinero: diciembre 26",
+      "cuando": "Sábado 26 Diciembre 2026 · 4:00 p. m. a 6:30 p. m",
+      "inicio": "2026-12-26",
+      "fin": null,
+      "lugar": "El Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10-69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/clase-gratis-haz-tu-propia-flauta-cefe-chapinero-bogota-diciembre-26",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Disfruta en familia de la 'Rumba navideña' en el CEFE Chapinero de Bogotá este 26 de diciembre",
+      "cuando": "Sábado 26 Diciembre 2026 · 5:00 p. m. a 7:00 p. m",
+      "inicio": "2026-12-26",
       "fin": null,
       "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
       "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/plan-gratis-bogota-entrenamiento-funcional-cefe-chapinero-diciembre23",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Prográmate con 'Quelec' en La Santamaría y otros planes de Navidad es Cultura el 23 de diciembre en Bogotá",
-      "cuando": "Miércoles 23 Diciembre 2026 · Varios horarios",
-      "inicio": "2026-12-23",
-      "fin": null,
-      "lugar": "Varios escenarios",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/navidad-es-cultura-actividades-gratis-en-bogota-el-23-de-diciembre",
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-concierto-rumba-navidena-en-cefe-chapinero-diciembre-26",
       "lon": null,
       "lat": null,
       "ubicado": null
