@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-24T17:24:29.594Z",
+    "copiada": "2026-12-25T17:19:00.937Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -162,18 +162,6 @@
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-planetario-de-bogota-taller-reloj-de-sol-desde-21-diciembre",
       "lon": -74.06983,
       "lat": 4.61114,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
-      "titulo": "Visita la exposición 'Sintonías de lo político' este 24 de diciembre en la Cinemateca de Bogotá",
-      "cuando": "Jueves 24 Diciembre 2026 · 2:00 p. m. a 6:00 p. m",
-      "inicio": "2026-12-24",
-      "fin": null,
-      "lugar": "Cinemateca de Bogotá, Carrera 3 No. 19 - 10",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-exposicion-cinemateca-de-bogota-diciembe-24-2026",
-      "lon": -74.06759,
-      "lat": 4.60301,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
