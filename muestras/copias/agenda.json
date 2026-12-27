@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-26T16:34:33.313Z",
+    "copiada": "2026-12-27T17:03:42.637Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -165,102 +165,6 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
-      "titulo": "¡En diciembre de 2026, jugar y compartir también es parte de la tradición! ✨🎄Ven y jueva en el CEFE Chapinero de Bogotá",
-      "cuando": "Sábado 26 Diciembre 2026 · 10:00 a. m. a 12:00 m",
-      "inicio": "2026-12-26",
-      "fin": null,
-      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10-69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-en-bogota-experiencia-tradiciones-navidenas-cefe",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "'Radio Buñuelo, que te pone a gozar bueno' llega al CEFE Chapinero con su especial navideño: sábado 26 de diciembre",
-      "cuando": "Sábado 26 Diciembre 2026 · 6:00 p. m. a 8:00 p. m",
-      "inicio": "2026-12-26",
-      "fin": null,
-      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10-69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-show-radio-bunuelo-cefe-chapinero-diciembre-26",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Aprende cianotipia y haz tus postales navideñas en taller en CEFE Chapinero: diciembre 26",
-      "cuando": "Sábado 26 Diciembre 2026 · 10:00 a. m. a 12:00 p. m",
-      "inicio": "2026-12-26",
-      "fin": null,
-      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-taller-postales-navidenas-cefe-chapinero-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Aprende los principios básicos de la animación y crea una pequeña historia animada en taller en CEFE Chapinero",
-      "cuando": "Sábado 26 Diciembre 2026 · 3:00 p. m. a 5:00 p. m",
-      "inicio": "2026-12-26",
-      "fin": null,
-      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-taller-de-animacion-cefe-chapinero-diciembre-26",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Asiste gratis a la obra de Navidad es Cultura 'La estrella de Polo Norte' en el CEFE Chapinero de Bogotá",
-      "cuando": "Sábado 26 Diciembre 2026 · 3:00 p. m. a 5:00 p. m",
-      "inicio": "2026-12-26",
-      "fin": null,
-      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-obra-la-estrella-del-polo-cefe-chapinero-diciembre-26",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Construye desde cero tu propia flauta traversa en taller gratis en el Centro Felicidad (CEFE) Chapinero: diciembre 26",
-      "cuando": "Sábado 26 Diciembre 2026 · 4:00 p. m. a 6:30 p. m",
-      "inicio": "2026-12-26",
-      "fin": null,
-      "lugar": "El Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10-69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/clase-gratis-haz-tu-propia-flauta-cefe-chapinero-bogota-diciembre-26",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Disfruta en familia de la 'Rumba navideña' en el CEFE Chapinero de Bogotá este 26 de diciembre",
-      "cuando": "Sábado 26 Diciembre 2026 · 5:00 p. m. a 7:00 p. m",
-      "inicio": "2026-12-26",
-      "fin": null,
-      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-concierto-rumba-navidena-en-cefe-chapinero-diciembre-26",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Este 26 de diciembre disfruta gratis de la exposición 'Sintonías de lo político' en la Cinemateca de Bogotá",
-      "cuando": "Sábado 26 Diciembre 2026 · 2:00 p. m. a 6:00 p. m",
-      "inicio": "2026-12-26",
-      "fin": null,
-      "lugar": "Cinemateca de Bogotá, Carrera Tercera #19-10",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-exposicion-cinemateca-de-bogota-26-de-diciembe-de-2026",
-      "lon": -74.06759,
-      "lat": 4.60301,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
       "titulo": "Disfruta la obra de teatro 'El vendedor de regalos' en el CEFE Chapinero de Bogotá: asiste gratis este 27 de diciembre",
       "cuando": "Domingo 27 Diciembre 2026 · 11:00 a. m. a 1:00 p. m",
       "inicio": "2026-12-27",
@@ -268,6 +172,18 @@
       "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10-69",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/obra-el-vendedor-de-regalos-planes-gratis-cefe-chapinero-diciembre-27",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Asiste al taller de pintura a mano y plasma tus recuerdos en un abanico: agéndate con el Centro Felicidad CEFE Chapinero",
+      "cuando": "Lunes 28 Diciembre 2026 · 2:00 p. m. a 5:00 p. m",
+      "inicio": "2026-12-28",
+      "fin": null,
+      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10-69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-con-taller-pintura-cefe-chapinero-dicimbre-28",
       "lon": null,
       "lat": null,
       "ubicado": null
