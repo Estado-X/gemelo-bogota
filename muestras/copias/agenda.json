@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-27T17:03:42.637Z",
+    "copiada": "2026-12-28T20:59:11.064Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -165,13 +165,13 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
-      "titulo": "Disfruta la obra de teatro 'El vendedor de regalos' en el CEFE Chapinero de Bogotá: asiste gratis este 27 de diciembre",
-      "cuando": "Domingo 27 Diciembre 2026 · 11:00 a. m. a 1:00 p. m",
-      "inicio": "2026-12-27",
+      "titulo": "¿Sin plan para el lunes 28 en Bogotá? Juega, comparte y vive diciembre en el CEFE Chapinero ¡Asiste gratis! 🎄",
+      "cuando": "Lunes 28 Diciembre 2026 · 4:00 p. m. a 5:00 p. m",
+      "inicio": "2026-12-28",
       "fin": null,
       "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10-69",
       "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/obra-el-vendedor-de-regalos-planes-gratis-cefe-chapinero-diciembre-27",
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-tallerde-juegos-en-el-cefe-cahpinero-diciembre-28",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -201,6 +201,42 @@
       "ubicado": null
     },
     {
+      "titulo": "Cierra el 2026 en familia con la 'Rumba navideña' en el CEFE Chapinero de Bogotá este 29 de diciembre",
+      "cuando": "Martes 29 Diciembre 2026 · 5:00 p. m. a 7:00 p. m",
+      "inicio": "2026-12-29",
+      "fin": null,
+      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/concierto-rumba-navidena-planes-gratis-bogota-cefe-chapinero-diciemb29",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Sintonías de lo político: plan gratis este martes 29 de diciembre en la Cinemateca de Bogotá",
+      "cuando": "Martes 29 Diciembre 2026 · 2:00 p. m. a 6:00 p. m",
+      "inicio": "2026-12-29",
+      "fin": null,
+      "lugar": "Cinemateca de Bogotá, Carrera Tercera #19-10",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/exposicion-cinemateca-de-bogota-planes-gratis-29-de-diciembe-de-2026",
+      "lon": -74.06759,
+      "lat": 4.60301,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Vacaciones recreativas del IDRD en parques en enero de 2027: conoce la programación y participa",
+      "cuando": "Del Martes 12 Enero Al Sábado 16 Enero · Varios horarios",
+      "inicio": "2027-01-12",
+      "fin": "2027-01-16",
+      "lugar": "Parques y escenarios de Bogotá",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/vacaciones-recreativas-gratis-del-idrd-del-12-al-16-de-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
       "titulo": "Disfruta BOGOSHORTS con especial en la Cinemateca de Bogotá ¡29 enero 2027!",
       "cuando": "Viernes 29 Enero 2027 · 7:00 p. m",
       "inicio": "2027-01-29",
@@ -208,6 +244,18 @@
       "lugar": "Cinemateca de Bogotá, carrera Tercera #19-10",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/bogoshorts-especial-cinemateca-de-bogota-viernes-29-enero-2027",
+      "lon": -74.06759,
+      "lat": 4.60301,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Descubre gratis 'Juegos Mágicos de Uré' en pantalla grande en la Cinemateca",
+      "cuando": "Jueves 04 Febrero 2027 · 5:00 p. m",
+      "inicio": "2027-02-04",
+      "fin": null,
+      "lugar": "Cinemateca de Bogotá, carrera tercera #19-10",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cinemateca-bogota-proyeccion-con-conversatorio-en-2027",
       "lon": -74.06759,
       "lat": 4.60301,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
@@ -222,6 +270,18 @@
       "url": "https://bogota.gov.co/que-hacer/cultura/planes-bogota-concierto-mago-de-oz-movistar-arena-febrero-26-2027",
       "lon": -74.07729,
       "lat": 4.64926,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "En 2027, tu historia se crea en vivo en la Cinemateca de Bogotá con Plano Vivo",
+      "cuando": "Del Sábado 27 Febrero Al Sábado 03 Abril · Sábados de 10:00 a. m. a 1:00 p. m",
+      "inicio": "2027-02-27",
+      "fin": "2027-04-03",
+      "lugar": "Cinemateca de Bogotá, carrera Tercera #19-10",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cinemateca-bogota-laboratorio-lenguaje-audiovisual-2027",
+      "lon": -74.06759,
+      "lat": 4.60301,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
