@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-28T20:59:11.064Z",
+    "copiada": "2026-12-29T18:14:02.614Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -67,18 +67,6 @@
       "lon": -74.06882,
       "lat": 4.59798,
       "ubicado": "equipamiento cultural de IDARTES"
-    },
-    {
-      "titulo": "Inmersivo Sonoro del Planetario trae 'Metalheads' durante diciembre",
-      "cuando": "Del Martes 15 Diciembre Al Lunes 28 Diciembre · Varios Horarios",
-      "inicio": "2026-12-15",
-      "fin": "2026-12-28",
-      "lugar": "Planetario de Bogotá, calle 26B #5-93",
-      "gratis": false,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/show-inmersivo-sonoro-metalheads-planetario-de-bogota-diciembre-2026",
-      "lon": -74.06983,
-      "lat": 4.61114,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
       "titulo": "Vacaciones espaciales: Planetario de Bogotá abre taller de Origami en diciembre",
@@ -165,42 +153,6 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
-      "titulo": "¿Sin plan para el lunes 28 en Bogotá? Juega, comparte y vive diciembre en el CEFE Chapinero ¡Asiste gratis! 🎄",
-      "cuando": "Lunes 28 Diciembre 2026 · 4:00 p. m. a 5:00 p. m",
-      "inicio": "2026-12-28",
-      "fin": null,
-      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10-69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-tallerde-juegos-en-el-cefe-cahpinero-diciembre-28",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Asiste al taller de pintura a mano y plasma tus recuerdos en un abanico: agéndate con el Centro Felicidad CEFE Chapinero",
-      "cuando": "Lunes 28 Diciembre 2026 · 2:00 p. m. a 5:00 p. m",
-      "inicio": "2026-12-28",
-      "fin": null,
-      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10-69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-con-taller-pintura-cefe-chapinero-dicimbre-28",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Despide el año 2026 en familia con 'Naviteca': mix de ritmos bailables en el Centro Felicidad (CEFE) Chapinero",
-      "cuando": "Lunes 28 Diciembre 2026 · 10:00 a. m. a 12:00 p. m",
-      "inicio": "2026-12-28",
-      "fin": null,
-      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10-69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cefe-chapinero-bogota-naviteca-bailable-diciembre-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
       "titulo": "Cierra el 2026 en familia con la 'Rumba navideña' en el CEFE Chapinero de Bogotá este 29 de diciembre",
       "cuando": "Martes 29 Diciembre 2026 · 5:00 p. m. a 7:00 p. m",
       "inicio": "2026-12-29",
@@ -208,6 +160,18 @@
       "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/concierto-rumba-navidena-planes-gratis-bogota-cefe-chapinero-diciemb29",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Despide el año con una relajante clase de pintura en el CEFE Chapinero: asiste diciembre 29",
+      "cuando": "Martes 29 Diciembre 2026 · 3:00 p. m. a 6:00 p. m",
+      "inicio": "2026-12-29",
+      "fin": null,
+      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-clase-de-pintura-en-cefe-chapinero-diciembre-29",
       "lon": null,
       "lat": null,
       "ubicado": null
@@ -237,6 +201,114 @@
       "ubicado": null
     },
     {
+      "titulo": "Descubre el mundo leyendo en la Biblioteca de la Participación Ciudadana ¡Vamos!",
+      "cuando": "Miércoles 13 Enero 2027 · 2:00 p. m",
+      "inicio": "2027-01-13",
+      "fin": null,
+      "lugar": "Biblioteca Pública de la Participación Ciudadana, Carrera 19A # 63C- 40",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-en-biblioteca-participacion-ciudadana-13-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "La maleta de los nuevos comienzos llega a la Biblioteca Pública Usaquén - Servitá",
+      "cuando": "Miércoles 13 Enero 2027 · 3:00 p. m",
+      "inicio": "2027-01-13",
+      "fin": null,
+      "lugar": "Biblioteca Pública Usaquén - Servitá, Calle 165 # 7 – 52",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-en-biblioteca-publica-usaquen-servita-13-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "BibloVacaciones: inventoras e inventores en Biblioteca Pública Usaquén - Servitá",
+      "cuando": "Jueves 14 Enero 2027 · 3:00 p. m",
+      "inicio": "2027-01-14",
+      "fin": null,
+      "lugar": "Biblioteca Pública Usaquén - Servitá, Calle 165 # 7 – 52",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-en-biblioteca-publica-usaquen-servita-14-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Juegos y bailes de Brasil en la Biblioteca Pública La Victoria ¡Vamos!",
+      "cuando": "Jueves 14 Enero 2027 · 3:00 p. m",
+      "inicio": "2027-01-14",
+      "fin": null,
+      "lugar": "Biblioteca Pública La Victoria, Calle 37 Bis B Sur # 2-81 Este",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-en-biblioteca-publica-la-victoria-14-enero-de-2027",
+      "lon": -74.09469,
+      "lat": 4.55402,
+      "ubicado": "nombre geográfico de IDECA"
+    },
+    {
+      "titulo": "La literatura estadounidense llega a la Biblioteca de la Participación Ciudadana",
+      "cuando": "Jueves 14 Enero 2027 · 2:00 p. m",
+      "inicio": "2027-01-14",
+      "fin": null,
+      "lugar": "Biblioteca Pública de la Participación Ciudadana, Carrera 19A # 63C- 40",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-en-biblioteca-participacion-ciudadana-14-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Planes gratis en Bogotá: actividades en BibloRed el 14 de enero 2027",
+      "cuando": "Jueves 14 Enero 2027 · Varios Horarios",
+      "inicio": "2027-01-14",
+      "fin": null,
+      "lugar": "Red Distrital de Bibliotecas Públicas de Bogotá (BibloRed)",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-actividades-en-biblored-este-14-enero-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Vive en 2027 una aventura para descubrir en familia los tiburones en BibloRed",
+      "cuando": "Jueves 14 Enero 2027 · 3:00 p. m",
+      "inicio": "2027-01-14",
+      "fin": null,
+      "lugar": "Biblioteca Pública Gabriel García Márquez - Tunal, Calle 48B sur # 21-13",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-para-ninos-en-biblioteca-gabriel-garcia-14-enero-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Encuentro sensorial para descubrir el canto de las ballenas en BibloRed",
+      "cuando": "Viernes 15 Enero 2027 · 11:00 a.m",
+      "inicio": "2027-01-15",
+      "fin": null,
+      "lugar": "Biblioteca Pública Gabriel García Márquez - Tunal, Calle 48B sur # 21-13",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-para-ninos-en-biblioteca-gabriel-garcia-15-enero-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Mocagua habita la Cinemateca de Bogotá: asiste a esta instalación inmersiva gratis durante enero y febrero de 2027",
+      "cuando": "Del Sábado 23 Enero Al Domingo 21 Febrero · Varios horarios",
+      "inicio": "2027-01-23",
+      "fin": "2027-02-21",
+      "lugar": "Cinemateca de Bogotá, Carrera Tercera #19-10",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cinemateca-de-bogota-experiencia-inmersiva-en-enero-2027",
+      "lon": -74.06759,
+      "lat": 4.60301,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
       "titulo": "Disfruta BOGOSHORTS con especial en la Cinemateca de Bogotá ¡29 enero 2027!",
       "cuando": "Viernes 29 Enero 2027 · 7:00 p. m",
       "inicio": "2027-01-29",
@@ -256,6 +328,18 @@
       "lugar": "Cinemateca de Bogotá, carrera tercera #19-10",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cinemateca-bogota-proyeccion-con-conversatorio-en-2027",
+      "lon": -74.06759,
+      "lat": 4.60301,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Aprende sobre Creación e intervención fotográfica con el BECMA ¡Inscríbete!",
+      "cuando": "Del Miércoles 17 Febrero Al Viernes 19 Marzo · 3:00 p.m. a 5:00 p.m",
+      "inicio": "2027-02-17",
+      "fin": "2027-03-19",
+      "lugar": "Cinemateca de Bogotá, Carrera Tercera #19-10",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-cinemateca-bogota-laboratorio-fotografico-desde-17-febrero-2027",
       "lon": -74.06759,
       "lat": 4.60301,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
