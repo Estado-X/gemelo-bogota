@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-29T18:14:02.614Z",
+    "copiada": "2026-12-30T17:53:14.835Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -129,18 +129,6 @@
       "ubicado": null
     },
     {
-      "titulo": "Navidad es Cultura llega al Centro Felicidad Chapinero con experiencias artísticas y recreodeportivas",
-      "cuando": "Del Sábado 19 Diciembre Al Martes 29 Diciembre · Varios horarios",
-      "inicio": "2026-12-19",
-      "fin": "2026-12-29",
-      "lugar": "Centro Felicidad (CEFE) Chapinero de Bogotá, Calle 82 #10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-navidad-en-bogota-cefe-chapinero-diciembre-19-al-29",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
       "titulo": "Descubre como el sol puede convertirse en un reloj en el Planetario de Bogotá",
       "cuando": "Del Lunes 21 Diciembre Al Jueves 14 Enero · 1 y 3 p.m",
       "inicio": "2026-12-21",
@@ -150,42 +138,6 @@
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-planetario-de-bogota-taller-reloj-de-sol-desde-21-diciembre",
       "lon": -74.06983,
       "lat": 4.61114,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
-      "titulo": "Cierra el 2026 en familia con la 'Rumba navideña' en el CEFE Chapinero de Bogotá este 29 de diciembre",
-      "cuando": "Martes 29 Diciembre 2026 · 5:00 p. m. a 7:00 p. m",
-      "inicio": "2026-12-29",
-      "fin": null,
-      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/concierto-rumba-navidena-planes-gratis-bogota-cefe-chapinero-diciemb29",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Despide el año con una relajante clase de pintura en el CEFE Chapinero: asiste diciembre 29",
-      "cuando": "Martes 29 Diciembre 2026 · 3:00 p. m. a 6:00 p. m",
-      "inicio": "2026-12-29",
-      "fin": null,
-      "lugar": "Centro Felicidad Chapinero, Calle 82 No.10 - 69",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-bogota-clase-de-pintura-en-cefe-chapinero-diciembre-29",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Sintonías de lo político: plan gratis este martes 29 de diciembre en la Cinemateca de Bogotá",
-      "cuando": "Martes 29 Diciembre 2026 · 2:00 p. m. a 6:00 p. m",
-      "inicio": "2026-12-29",
-      "fin": null,
-      "lugar": "Cinemateca de Bogotá, Carrera Tercera #19-10",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/exposicion-cinemateca-de-bogota-planes-gratis-29-de-diciembe-de-2026",
-      "lon": -74.06759,
-      "lat": 4.60301,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
