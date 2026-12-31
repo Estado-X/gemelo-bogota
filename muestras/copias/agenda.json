@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-30T17:53:14.835Z",
+    "copiada": "2026-12-31T18:01:20.321Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -93,18 +93,6 @@
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
-      "titulo": "Picó Trópico: cumbia, afro-house y psicodelia en 360° en el Planetario de Bogotá",
-      "cuando": "Del Jueves 17 Diciembre Al Miércoles 30 Diciembre · Varios Horarios",
-      "inicio": "2026-12-17",
-      "fin": "2026-12-30",
-      "lugar": "Planetario de Bogotá, calle 26B #5-93",
-      "gratis": false,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/show-inmersivo-pico-tropico-en-planetario-de-bogota-diciembre-2026",
-      "lon": -74.06983,
-      "lat": 4.61114,
-      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
       "titulo": "¡Nueva exposición! 'La casa de la vida' de BibloRed durante diciembre 2026",
       "cuando": "Del Viernes 18 Diciembre Al Jueves 31 Diciembre · Varios Horarios",
       "inicio": "2026-12-18",
@@ -139,6 +127,66 @@
       "lon": -74.06983,
       "lat": 4.61114,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "¡Vamos a cine! Inicie 2027 con la Cinemateca de Bogotá",
+      "cuando": "Del Martes 05 Enero Al Domingo 31 Enero · Varios Horarios",
+      "inicio": "2027-01-05",
+      "fin": "2027-01-31",
+      "lugar": "Cinemateca de Bogotá, Carrera 3 No. 19 - 10",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-la-cinemateca-de-bogota-programacion-de-pelis-en-enero-2027",
+      "lon": -74.06759,
+      "lat": 4.60301,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Tres muestras audiovisuales gratuitas en Bogotá durante enero 2027",
+      "cuando": "Del Martes 05 Enero Al Domingo 01 Agosto · Varios Horarios",
+      "inicio": "2027-01-05",
+      "fin": "2027-08-01",
+      "lugar": "Cinemateca de Bogotá, carrera Tercera #19-10",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-la-galeria-de-la-cinemateca-de-bogota-durante-enero-de-2027",
+      "lon": -74.06759,
+      "lat": 4.60301,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Carnavaleando por Colombia en la Biblioteca Soledad Lamprea ¡Vamos!",
+      "cuando": "Martes 12 Enero 2027 · 2:30 p. m",
+      "inicio": "2027-01-12",
+      "fin": null,
+      "lugar": "Biblioteca Pública Soledad Lamprea-Perdomo, Diagonal 62G Sur # 72B - 51 Piso 2 y 3",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-en-biblioteca-publica-soledad-12-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Mes del cine mudo: cine foro en Biblioteca Pública Francisco José de Caldas",
+      "cuando": "Martes 12 Enero 2027 · 4:00 p. m",
+      "inicio": "2027-01-12",
+      "fin": null,
+      "lugar": "Biblioteca Pública Francisco José de Caldas, Carrera 92 # 146 C - 24",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-en-biblioteca-francisco-de-caldas-12-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Planes para niños: laboratorio de cine reescrito en el CEFE Fontanar del Río",
+      "cuando": "Martes 12 Enero 2027 · 11:00 a. m",
+      "inicio": "2027-01-12",
+      "fin": null,
+      "lugar": "Biblioteca Pública CEFE Fontanar del Río, Avenida Calle 145 # 138A -10",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-para-ninos-en-el-cefe-fontanar-del-rio-12-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
     },
     {
       "titulo": "Vacaciones recreativas del IDRD en parques en enero de 2027: conoce la programación y participa",
@@ -237,6 +285,30 @@
       "ubicado": null
     },
     {
+      "titulo": "Construye un ajedrez de gran formato en la Biblioteca Pública El Mirador",
+      "cuando": "Viernes 15 Enero 2027 · 2:30 p. m",
+      "inicio": "2027-01-15",
+      "fin": null,
+      "lugar": "Biblioteca Pública El Mirador, Calle 71h Bis Sur #27 - 79 / Piso 1",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-en-biblioteca-publica-el-mirador-15-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "En Usaquén, el juego une a todas las generaciones con actividades de BibloRed",
+      "cuando": "Viernes 15 Enero 2027 · 3:00 p. m",
+      "inicio": "2027-01-15",
+      "fin": null,
+      "lugar": "Biblioteca Pública Usaquén - Servitá, Calle 165 # 7 – 52",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-en-biblioteca-publica-usaquen-servita-15-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
       "titulo": "Encuentro sensorial para descubrir el canto de las ballenas en BibloRed",
       "cuando": "Viernes 15 Enero 2027 · 11:00 a.m",
       "inicio": "2027-01-15",
@@ -247,6 +319,30 @@
       "lon": null,
       "lat": null,
       "ubicado": null
+    },
+    {
+      "titulo": "La vida es un carnaval: BibloVacaciones en la Biblioteca La Victoria",
+      "cuando": "Viernes 15 Enero 2027 · 3:00 p. m",
+      "inicio": "2027-01-15",
+      "fin": null,
+      "lugar": "Biblioteca Pública La Victoria, Calle 37 Bis B Sur # 2-81 Este",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-en-biblioteca-publica-la-victoria-15-enero-de-2027",
+      "lon": -74.09469,
+      "lat": 4.55402,
+      "ubicado": "nombre geográfico de IDECA"
+    },
+    {
+      "titulo": "BibloVacaciones: el movimiento se contagia en La Victoria",
+      "cuando": "Sábado 16 Enero 2027 · 11:00 a. m",
+      "inicio": "2027-01-16",
+      "fin": null,
+      "lugar": "Biblioteca Pública La Victoria, Calle 37 Bis B Sur # 2-81 Este",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-en-biblioteca-publica-la-victoria-16-enero-de-2027",
+      "lon": -74.09469,
+      "lat": 4.55402,
+      "ubicado": "nombre geográfico de IDECA"
     },
     {
       "titulo": "Mocagua habita la Cinemateca de Bogotá: asiste a esta instalación inmersiva gratis durante enero y febrero de 2027",
@@ -282,6 +378,18 @@
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cinemateca-bogota-proyeccion-con-conversatorio-en-2027",
       "lon": -74.06759,
       "lat": 4.60301,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "¡Usted no me despide, yo renuncio! llega al Jorge Eliécer Gaitán en 2027",
+      "cuando": "Viernes 05 Febrero 2027 · 7:00 p. m",
+      "inicio": "2027-02-05",
+      "fin": null,
+      "lugar": "Teatro Jorge Eliécer Gaitán, carrera Séptima #22-79",
+      "gratis": false,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-bogota-obra-de-clown-en-el-teatro-gaitan-5-febrero-2027",
+      "lon": -74.07068,
+      "lat": 4.60854,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
     },
     {
