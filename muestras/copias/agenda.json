@@ -4,7 +4,7 @@
     "fuente": "alcaldia-agenda-cultural",
     "nombre": "Agenda cultural de Bogotá (bogota.gov.co)",
     "url": "https://bogota.gov.co/que-hacer/agenda-cultural",
-    "copiada": "2026-12-31T18:01:20.321Z",
+    "copiada": "2027-01-01T18:25:22.468Z",
     "nota": "Copia diaria de la página pública; no es dato en vivo. Puede no incluir todo lo que publica la página."
   },
   "eventos": [
@@ -45,18 +45,6 @@
       "ubicado": "nombre geográfico de IDECA"
     },
     {
-      "titulo": "Prográmate con las exposiciones y actividades de Idartes durante Navidad es Cultura 2026",
-      "cuando": "Del Lunes 07 Diciembre Al Jueves 31 Diciembre · Varios horarios",
-      "inicio": "2026-12-07",
-      "fin": "2026-12-31",
-      "lugar": "Varios escenarios",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-es-cultura-programacion-idartes-diciembre-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
       "titulo": "La Galería Santa Fe de Bogotá presenta las exposiciones 'Las horas son el lado largo de las cosas' y 'Void Cruising'",
       "cuando": "Del Jueves 10 Diciembre Al Domingo 07 Febrero · 5:00 p. m",
       "inicio": "2026-12-10",
@@ -91,30 +79,6 @@
       "lon": -74.06759,
       "lat": 4.60301,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
-    },
-    {
-      "titulo": "¡Nueva exposición! 'La casa de la vida' de BibloRed durante diciembre 2026",
-      "cuando": "Del Viernes 18 Diciembre Al Jueves 31 Diciembre · Varios Horarios",
-      "inicio": "2026-12-18",
-      "fin": "2026-12-31",
-      "lugar": "Biblioteca Pública Julio Mario Santo Domingo, Cl. 170 #67-51",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-bogota-exposicion-la-casa-de-la-vida-biblored-en-diciembre",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
-    },
-    {
-      "titulo": "Navidad es Cultura 2026, conciertos, exposiciones y más en los planes IMPERDIBLES en Bogotá: 18 al 31 de diciembre",
-      "cuando": "Del Viernes 18 Diciembre Al Jueves 31 Diciembre · Varios Horarios",
-      "inicio": "2026-12-18",
-      "fin": "2026-12-31",
-      "lugar": "Varios escenarios de Bogotá",
-      "gratis": true,
-      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-y-eventos-imperdibles-en-bogota-del-18-al-31-de-diciembre-2026",
-      "lon": null,
-      "lat": null,
-      "ubicado": null
     },
     {
       "titulo": "Descubre como el sol puede convertirse en un reloj en el Planetario de Bogotá",
@@ -345,6 +309,66 @@
       "ubicado": "nombre geográfico de IDECA"
     },
     {
+      "titulo": "Crea stickers de personajes e historias en Biblioteca Pública El Mirador",
+      "cuando": "Sábado 16 Enero 2027 · 2:00 p. m",
+      "inicio": "2027-01-16",
+      "fin": null,
+      "lugar": "Biblioteca Pública El Mirador, Calle 71h Bis Sur #27 - 79 / Piso 1",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-en-biblioteca-publica-el-mirador-16-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Descubre el mundo en fotogramas y conversaciones en las BibloVacaciones",
+      "cuando": "Sábado 16 Enero 2027 · 2:00 p. m",
+      "inicio": "2027-01-16",
+      "fin": null,
+      "lugar": "Biblioteca Pública de la Participación Ciudadana, Carrera 19A # 63C- 40",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-en-biblioteca-participacion-ciudadana-16-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Expedición familiar al centro de la Tierra en las bibliotecas públicas de Bogotá",
+      "cuando": "Sábado 16 Enero 2027 · 2:00 p. m",
+      "inicio": "2027-01-16",
+      "fin": null,
+      "lugar": "Biblioteca Pública Gabriel García Márquez - Tuna, Calle 48B sur # 21-13",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-para-ninos-en-biblioteca-gabriel-garcia-16-enero-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
+      "titulo": "Álbum de familia: personas mayores bordan recuerdos en La Victoria",
+      "cuando": "Martes 19 Enero 2027 · 2:00 p. m",
+      "inicio": "2027-01-19",
+      "fin": null,
+      "lugar": "Biblioteca Pública La Victoria, Calle 37 Bis B Sur # 2-81 Este",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-en-biblioteca-publica-la-victoria-19-enero-de-2027",
+      "lon": -74.09469,
+      "lat": 4.55402,
+      "ubicado": "nombre geográfico de IDECA"
+    },
+    {
+      "titulo": "Construye un cuento entre todas las edades en Biblioteca Pública Usaquén - Servitá",
+      "cuando": "Martes 19 Enero 2027 · 3:00 p. m",
+      "inicio": "2027-01-19",
+      "fin": null,
+      "lugar": "Biblioteca Pública Usaquén - Servitá, Calle 165 # 7 – 52",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-en-biblioteca-publica-usaquen-servita-19-enero-de-2027",
+      "lon": null,
+      "lat": null,
+      "ubicado": null
+    },
+    {
       "titulo": "Mocagua habita la Cinemateca de Bogotá: asiste a esta instalación inmersiva gratis durante enero y febrero de 2027",
       "cuando": "Del Sábado 23 Enero Al Domingo 21 Febrero · Varios horarios",
       "inicio": "2027-01-23",
@@ -400,6 +424,18 @@
       "lugar": "Cinemateca de Bogotá, Carrera Tercera #19-10",
       "gratis": true,
       "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-cinemateca-bogota-laboratorio-fotografico-desde-17-febrero-2027",
+      "lon": -74.06759,
+      "lat": 4.60301,
+      "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
+    },
+    {
+      "titulo": "Conversatorio 'En primer plano' en la Cinemateca de Bogotá ¡Inscríbete!",
+      "cuando": "Jueves 18 Febrero 2027 · 4:00 p. m. a 6:00 p. m",
+      "inicio": "2027-02-18",
+      "fin": null,
+      "lugar": "Cinemateca de Bogotá, carrera tercera #19-10",
+      "gratis": true,
+      "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-cinemateca-bogota-conversatorio-18-febrero-de-2027",
       "lon": -74.06759,
       "lat": 4.60301,
       "ubicado": "nombre conocido, revisado contra la copia de la ciudad"
